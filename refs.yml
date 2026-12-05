@@ -1,0 +1,109 @@
+gadzhinsky-logistics:
+  type: Book
+  title: "Логистика : учебник для бакалавров"
+  author: "Гаджинский, А. М."
+  language: ru
+  edition: 21
+  date: "2021"
+  page-total: 420
+  publisher:
+    name: "Дашков и К"
+    location: "Москва"
+
+radchenko-1c:
+  type: Book
+  title: "1С:Предприятие 8.3. Практическое пособие разработчика. Примеры и типовые приемы"
+  author:
+    - "Радченко, М. Г."
+    - "Хрусталева, Е. Ю."
+  language: ru
+  date: "2020"
+  page-total: 964
+  publisher:
+    name: "1С-Паблишинг"
+    location: "Москва"
+
+tanenbaum-os:
+  type: Book
+  title: "Современные операционные системы"
+  author:
+    - "Таненбаум, Э."
+    - "Бос, Х."
+  language: ru
+  edition: 4
+  date: "2021"
+  page-total: 1120
+  publisher:
+    name: "Питер"
+    location: "Санкт-Петербург"
+
+lutsik-oop:
+  type: Book
+  title: "Объектно-ориентированное программирование на языке C++ : учебное пособие"
+  author:
+    - "Луцик, Ю. А."
+    - "Комличенко, В. Н."
+  language: ru
+  date: "2008"
+  page-total: 266
+  publisher:
+    name: "БГУИР"
+    location: "Минск"
+
+stroustrup-tour:
+  type: Book
+  title: "Язык программирования C++. Краткий курс"
+  author: "Страуструп, Б."
+  language: ru
+  edition: 2
+  date: "2019"
+  page-total: 320
+  publisher:
+    name: "Вильямс"
+    location: "Москва"
+
+deitel-cpp:
+  type: Book
+  title: "Как программировать на C++"
+  author:
+    - "Дейтел, Х."
+    - "Дейтел, П."
+  language: ru
+  edition: 8
+  date: "2021"
+  page-total: 1032
+  publisher:
+    name: "Бином"
+    location: "Москва"
+
+booch-ooad:
+  type: Book
+  title: "Объектно-ориентированный анализ и проектирование с примерами приложений на C++"
+  author: "Буч, Г."
+  language: ru
+  edition: 3
+  date: "2020"
+  page-total: 496
+  publisher:
+    name: "Вильямс"
+    location: "Москва"
+
+schildt-cpp:
+  type: Book
+  title: "C++ : базовый курс"
+  author: "Шилдт, Г."
+  language: ru
+  edition: 3
+  date: "2019"
+  page-total: 620
+  publisher:
+    name: "Диалектика"
+    location: "Москва ; Санкт-Петербург"
+
+vscode-cpp:
+  type: Web
+  title: "Visual Studio Code Documentation : C++ programming with Visual Studio Code"
+  language: en
+  url:
+    value: "https://code.visualstudio.com/docs/languages/cpp"
+    date: "2026-09-20"

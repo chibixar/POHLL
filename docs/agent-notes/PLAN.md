@@ -2,27 +2,21 @@
 
 ## Current status
 
-Refactoring KURSACH to match the `pohll-courceproject-3sem` structure with Belarusian localization in `bsuir-core` (`feat/i18n-be`).
+Refactoring KURSACH to match the `pohll-courceproject-3sem` structure with Belarusian localization (`lang: "be"`) in `bsuir-core` (`feat/i18n-be`) is **complete**.
 
-## Accepted decisions
+## Completed stages
 
-- Report language: Belarusian (`lang: "be"` in `bsuir-core`).
-- `bsuir-core` submodule: remote `git@jiigle.dev:sit/bsuir-core.git` (currently pinned to local `feat/i18n-be` commit until pushed).
-- Obsolete files archived in `archive/` rather than permanently deleted.
-- Flowcharts (section 3.1 + appendices): `InventoryManager::load_all` (`load-all-flow`) and `BinaryTree::removeNode` (`remove-node-flow`), ported from `archive/docx/fig_5_1.svg` and `fig_5_2.svg` to `bsuir-core/src/block-schemes/lib.typ` on A2 portrait with `drawing-sheet`, at most one pair of same-letter connectors per flowchart.
-- Stepwise algorithms (section 3.2): `InventoryManager::add` and `InventoryManager::save_all`.
-- Drawing sheet metadata: author `Мінкевіч`, reviewer `Кавальчук`, group `ЭВМ, гр. 550503`, code `БДУІР КР 6-05-0611-05 316 ПЗ`.
-- Bibliography: `refs.yml` (Hayagriva) + `bsuir-core` CSL, automatic `@key` citations.
-- Code refactoring: `shop/` moved to root (`src/`, `data/`, `CMakeLists.txt`), template implementations in `.tpp`, `main.cpp` split into CLI/menu modules, behavior preserved.
-- `examples/` and `skills/` included.
+- [x] Э0: `AGENTS.md`, `docs/agent-notes/`, `skills/`.
+- [x] Э1: `.gitignore`, archived obsolete files to `archive/`, consolidated `data/` and `task/`, added `bsuir-core` submodule (`feat/i18n-be`, `.gitmodules` URL set to `git@jiigle.dev:sit/bsuir-core.git`).
+- [x] Э2: Moved C++ project to root (`src/`, `CMakeLists.txt`), split templates to `.tpp` (`tree.tpp`, `VectorContainer.tpp`), split CLI out of `main.cpp` into `ConsoleUI.{h,cpp}`, added `examples/algorithms.cpp`, verified build and identical output.
+- [x] Э3: Modular Belarusian Typst report (`main.typ`, `title.typ`, `task-sheet.typ`, `01-literature-review.typ`, `02-functional-design.typ`, `03-program-modules.typ`, `04-results.typ`, `05-appendices.typ`).
+- [x] Э4: Connected Diagramator class diagram (`src/diagramator.json` -> `drawings/classes.typ`) in Appendix А on A1 landscape with `drawing-sheet`.
+- [x] Э5: Ported both ГОСТ 19.701-90 flowcharts (`InventoryManager::load_all` -> `drawings/load-all-flow.{json,typ}` with 1 connector pair `А`; `BinaryTree::removeNode` -> `drawings/remove-node-flow.{json,typ}` with 0 connectors) onto A2 portrait `drawing-sheet` in Appendices Б and В.
+- [x] Э6--Э9: Reformatted section 3.2 stepwise algorithms, added 2.2/2.3 prose, `listings.typ` (Appendix Г reading `src/*.h`), `refs.yml` (Hayagriva + Belarusian CSL `@key` citations), section 4 + conclusion.
+- [x] Э10: Compiled `main.pdf` (38 pages, zero warnings), visually inspected title page, 2-page task sheet, TOC, bibliography, A1 class diagram, and both A2 flowcharts.
 
-## Next steps
+## Remaining student tasks
 
-- [ ] Э0: Notes and `AGENTS.md` + `skills/`.
-- [ ] Э1: `.gitignore`, archive obsolete files, consolidate `data/`, `task/`, add `bsuir-core` submodule.
-- [ ] Э2: Move C++ to `src/`, split templates into `.tpp`, split `main.cpp`, verify build and behavior.
-- [ ] Э3: Modular Typst files (`main.typ`, `title.typ`, `task-sheet.typ`, `01..05-*.typ`, `refs.yml`, `listings.typ`).
-- [ ] Э4: Class diagram (`src/diagramator.json` -> `drawings/classes.typ`).
-- [ ] Э5: Flowcharts (`drawings/load-all-flow.{json,typ}`, `drawings/remove-node-flow.{json,typ}`).
-- [ ] Э6--Э9: Polish 3.2, 2.3 (class descriptions), listings, references, section 4 placeholder.
-- [ ] Э10: Compile `main.pdf`, visually inspect pages and drawings, verify C++ build.
+- Push `feat/i18n-be` in `bsuir-core` (and merge to `main`), then update the `bsuir-core` submodule pointer if needed.
+- Add console screenshots to section 4 (`04-results.typ`, marked with `// TODO`).
+- Optionally re-export `src/diagramator.json` in Diagramator GUI if you want to remove `anonymous_namespace[main.cpp]::EndOfInput` or refine class diagram layout further.
