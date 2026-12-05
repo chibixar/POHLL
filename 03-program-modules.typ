@@ -15,18 +15,21 @@
 
 Уваходныя даныя метаду:
 
-- item -- унікальны ўказальнік на новы кампанент, права ўладання перадаецца метаду, тып #text("std::unique_ptr<Component>")
+item -- унікальны ўказальнік на новы кампанент, права ўладання перадаецца метаду, тып #text("std::unique_ptr<Component>").
 
 Прамежкавыя даныя метаду:
 
-- #text("categories_") -- адлюстраванне загружаных катэгорый, тып #text("std::map<int, CategoryInfo>")
-- #text("sku_tree_") -- бінарнае дрэва пошуку артыкулаў, тып #text("BinaryTree<SkuRecord>")
-- #text("items_") -- кантэйнер кампанентаў, тып #text("VectorContainer<std::unique_ptr<Component>>")
-- cmd -- указальнік на каманду дадання, тып #text("std::unique_ptr<Command>")
+#text("categories_") -- адлюстраванне загружаных катэгорый, тып #text("std::map<int, CategoryInfo>");
+
+#text("sku_tree_") -- бінарнае дрэва пошуку артыкулаў, тып #text("BinaryTree<SkuRecord>");
+
+#text("items_") -- кантэйнер кампанентаў, тып #text("VectorContainer<std::unique_ptr<Component>>");
+
+cmd -- указальнік на каманду дадання, тып #text("std::unique_ptr<Command>").
 
 Выходныя даныя метаду:
 
-- адсутнічаюць (тып void); пры парушэнні ўмоў выкідваецца выключэнне ValidationException або NotFoundException
+адсутнічаюць (тып void); пры парушэнні ўмоў выкідваецца выключэнне ValidationException або NotFoundException.
 
 + Пачатак.
 + Калі ўказальнік item пусты, выкінуць выключэнне ValidationException і перайсці да кроку 9.
@@ -44,17 +47,19 @@
 
 Уваходныя даныя метаду:
 
-- адсутнічаюць параметры; выкарыстоўваецца стан аб'екта: адлюстраванне #text("categories_") тыпу #text("std::map<int, CategoryInfo>") і кантэйнер #text("items_") тыпу #text("VectorContainer<std::unique_ptr<Component>>")
+адсутнічаюць параметры; выкарыстоўваецца стан аб'екта: адлюстраванне #text("categories_") тыпу #text("std::map<int, CategoryInfo>") і кантэйнер #text("items_") тыпу #text("VectorContainer<std::unique_ptr<Component>>").
 
 Прамежкавыя даныя метаду:
 
-- id і info -- ідэнтыфікатар і апісанне бягучай катэгорыі (назва і імя файла), тыпы int і CategoryInfo
-- out -- выходны файлавы паток, тып std::ofstream
-- item -- бягучы элемент кантэйнера #text("items_"), тып #text("std::unique_ptr<Component>&")
+id і info -- ідэнтыфікатар і апісанне бягучай катэгорыі (назва і імя файла), тыпы int і CategoryInfo;
+
+out -- выходны файлавы паток, тып std::ofstream;
+
+item -- бягучы элемент кантэйнера #text("items_"), тып #text("std::unique_ptr<Component>&").
 
 Выходныя даныя метаду:
 
-- адсутнічаюць (тып void); пры немагчымасці запісу выкідваецца выключэнне FileException
+адсутнічаюць (тып void); пры немагчымасці запісу выкідваецца выключэнне FileException.
 
 + Пачатак.
 + Цыкл па парах (id, info) з адлюстравання #text("categories_").

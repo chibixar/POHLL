@@ -7,7 +7,7 @@
 
 #let course-drawing = drawing-sheet.with(
   lang: "be",
-  font: "GOST type B",
+  font: "GOST type A",
   author: [Мінкевіч],
   reviewer: [Кавальчук],
   group: [ЭВМ, гр. 550503],

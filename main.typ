@@ -47,7 +47,13 @@
 
 #no-page-number()
 #heading(numbering: none, outlined: false)[ЗМЕСТ]
-#outline(title: none, depth: 2, indent: auto)
+#{
+  show outline.entry: it => {
+    set grid(align: left + bottom)
+    it
+  }
+  outline(title: none, depth: 2, indent: auto)
+}
 
 = Уводзіны
 

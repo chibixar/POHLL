@@ -11,7 +11,7 @@
   if items.len() == 0 { block(height: 13.50pt) }
   for (t, st, ab) in items { _member(t, st, ab) }
 })
-#let _class(x, y, cw, ch, stereo, name, is-abstract, attrs, methods) = place(dx: x, dy: y, block(
+#let _class(x, y, cw, ch, stereo, name, is-abstract, attrs, methods, hide-attrs: false) = place(dx: x, dy: y, block(
   width: cw, height: ch, stroke: 0.75pt + rgb("#000000"), fill: rgb("#ffffff"), radius: 0.00pt, clip: true, inset: 0.75pt,
   stack(
     block(width: 100%, fill: rgb("#ffffff"), inset: (y: 3.00pt), spacing: 0pt, {
@@ -20,8 +20,8 @@
         text(size: 10.50pt, weight: "bold", style: if is-abstract { "italic" } else { "normal" }, name)
       })
     }),
-    block(width: 100%, height: 0.75pt, fill: rgb("#000000")),
-    _section(attrs),
+    if not hide-attrs { block(width: 100%, height: 0.75pt, fill: rgb("#000000")) },
+    if not hide-attrs { _section(attrs) },
     block(width: 100%, height: 0.75pt, fill: rgb("#000000")),
     _section(methods),
   ),
@@ -36,6 +36,7 @@
     place(line(start: pts.at(i), end: pts.at(i + 1), stroke: (paint: rgb("#000000"), thickness: 0.75pt)))
   }
 }
+#let _open(a, tip, b) = { _edge(a, tip); _edge(tip, b) }
 #let _inherit-head(x, y) = place(polygon(
   fill: white,
   stroke: 0.75pt + rgb("#000000"),
@@ -47,35 +48,48 @@
 #let diagram(scale: 100%) = {
   set text(font: ("Times New Roman", "Liberation Serif"), size: 9.75pt, fill: rgb("#000000"), lang: "be")
   set block(spacing: 0pt)
-  let body = box(width: 1785pt, height: 905pt, {
+  let body = box(width: 1805pt, height: 910pt, {
     // =========================================================================
     // 1. EXCEPTION HIERARCHY (top-left)
     // =========================================================================
-    _class(135pt, 15pt, 155pt, 78pt, "«struct»", "InventoryException", false, (), ())
-    _class(10pt, 140pt, 120pt, 78pt, "«struct»", "FileException", false, (), ())
-    _class(145pt, 140pt, 135pt, 78pt, "«struct»", "ValidationException", false, (), ())
-    _class(295pt, 140pt, 130pt, 78pt, "«struct»", "NotFoundException", false, (), ())
+    _class(125pt, 15pt, 175pt, 84pt, "«struct»", "InventoryException", false, (), (
+      ("+ InventoryException()", false, false),
+      ("+ what(): const char*", false, false),
+    ), hide-attrs: true)
 
-    // Inheritance: Exceptions -> InventoryException (bottom center 212.5, 93)
-    _edge((70pt, 140pt), (70pt, 117pt), (212.5pt, 117pt), (212.5pt, 93pt))
-    _edge((212.5pt, 140pt), (212.5pt, 93pt))
-    _edge((360pt, 140pt), (360pt, 117pt), (212.5pt, 117pt))
-    _inherit-head(212.5pt, 93pt)
+    _class(10pt, 145pt, 125pt, 70pt, "«struct»", "FileException", false, (), (
+      ("+ FileException()", false, false),
+    ), hide-attrs: true)
+
+    _class(148pt, 145pt, 138pt, 70pt, "«struct»", "ValidationException", false, (), (
+      ("+ ValidationException()", false, false),
+    ), hide-attrs: true)
+
+    _class(298pt, 145pt, 132pt, 70pt, "«struct»", "NotFoundException", false, (), (
+      ("+ NotFoundException()", false, false),
+    ), hide-attrs: true)
+
+    // Inheritance: Exceptions -> InventoryException (bottom center 212.5, 99)
+    _edge((72.5pt, 145pt), (72.5pt, 122pt), (212.5pt, 122pt), (212.5pt, 99pt))
+    _edge((217pt, 145pt), (217pt, 122pt))
+    _edge((364pt, 145pt), (364pt, 122pt), (212.5pt, 122pt))
+    _inherit-head(212.5pt, 99pt)
 
     // Services (mid-left, below exceptions)
-    _class(10pt, 255pt, 220pt, 78pt, none, "ComponentFactory", false, (), (
+    _class(10pt, 260pt, 225pt, 56pt, none, "ComponentFactory", false, (), (
       ("+ create(): std::unique_ptr<Component>", true, false),
-    ))
-    _class(245pt, 255pt, 180pt, 92pt, none, "Logger", false, (), (
+    ), hide-attrs: true)
+
+    _class(250pt, 260pt, 180pt, 84pt, none, "Logger", false, (), (
       ("+ set_file(): void", true, false),
       ("+ set_role(): void", true, false),
       ("+ log(): void", true, false),
-    ))
+    ), hide-attrs: true)
 
     // =========================================================================
     // 2. COMPONENT HIERARCHY (3 levels, center-left)
     // =========================================================================
-    _class(465pt, 15pt, 225pt, 358pt, none, "Component", true, (
+    _class(465pt, 15pt, 225pt, 362pt, none, "Component", true, (
       ("# id_: int", false, false),
       ("# article_: std::string", false, false),
       ("# name_: std::string", false, false),
@@ -131,10 +145,10 @@
       ("+ print_row(): void", false, false),
     ))
 
-    // Inheritance: PeripheralDevice & InternalHardware -> Component (bottom center 577.5, 373)
-    _edge((325pt, 430pt), (325pt, 402pt), (577.5pt, 402pt), (577.5pt, 373pt))
-    _edge((800pt, 430pt), (800pt, 402pt), (577.5pt, 402pt))
-    _inherit-head(577.5pt, 373pt)
+    // Inheritance: PeripheralDevice & InternalHardware -> Component (bottom center 577.5, 377)
+    _edge((325pt, 430pt), (325pt, 404pt), (577.5pt, 404pt), (577.5pt, 377pt))
+    _edge((800pt, 430pt), (800pt, 404pt), (577.5pt, 404pt))
+    _inherit-head(577.5pt, 377pt)
 
     // Level 3: 5 concrete components (y = 660, h = 200)
     _class(10pt, 660pt, 198pt, 200pt, none, "Mouse", false, (
@@ -231,14 +245,14 @@
     // =========================================================================
     // 3. COMMAND HIERARCHY (top-right)
     // =========================================================================
-    _class(1355pt, 15pt, 185pt, 106pt, none, "Command", true, (), (
+    _class(1370pt, 15pt, 185pt, 92pt, none, "Command", true, (), (
       ("+ ~Command()", false, false),
       ("+ execute(): void {abstract}", false, true),
       ("+ undo(): void {abstract}", false, true),
       ("+ description(): std::string {abstract}", false, true),
-    ))
+    ), hide-attrs: true)
 
-    _class(1125pt, 165pt, 200pt, 134pt, none, "AddCommand", false, (
+    _class(1130pt, 155pt, 200pt, 134pt, none, "AddCommand", false, (
       ("- items_: Items&", false, false),
       ("- item_: std::unique_ptr<Component>", false, false),
       ("- article_: std::string", false, false),
@@ -249,7 +263,7 @@
       ("+ description(): std::string", false, false),
     ))
 
-    _class(1345pt, 165pt, 205pt, 174pt, none, "EditCommand", false, (
+    _class(1355pt, 155pt, 205pt, 174pt, none, "EditCommand", false, (
       ("- items_: Items&", false, false),
       ("- index_: size_t", false, false),
       ("- field_: int", false, false),
@@ -263,7 +277,7 @@
       ("+ description(): std::string", false, false),
     ))
 
-    _class(1570pt, 165pt, 205pt, 148pt, none, "RemoveCommand", false, (
+    _class(1585pt, 155pt, 205pt, 148pt, none, "RemoveCommand", false, (
       ("- items_: Items&", false, false),
       ("- index_: size_t", false, false),
       ("- article_: std::string", false, false),
@@ -275,11 +289,11 @@
       ("+ description(): std::string", false, false),
     ))
 
-    // Inheritance: AddCommand, EditCommand, RemoveCommand -> Command (bottom center 1447.5, 121)
-    _edge((1225pt, 165pt), (1225pt, 143pt), (1447.5pt, 143pt), (1447.5pt, 121pt))
-    _edge((1447.5pt, 165pt), (1447.5pt, 121pt))
-    _edge((1672.5pt, 165pt), (1672.5pt, 143pt), (1447.5pt, 143pt))
-    _inherit-head(1447.5pt, 121pt)
+    // Inheritance: AddCommand, EditCommand, RemoveCommand -> Command (bottom center 1462.5, 107)
+    _edge((1230pt, 155pt), (1230pt, 131pt), (1462.5pt, 131pt), (1462.5pt, 107pt))
+    _edge((1457.5pt, 155pt), (1457.5pt, 131pt))
+    _edge((1687.5pt, 155pt), (1687.5pt, 131pt), (1462.5pt, 131pt))
+    _inherit-head(1462.5pt, 107pt)
 
     // =========================================================================
     // 4. INVENTORY MANAGER & TEMPLATE CONTAINERS (bottom-right)
@@ -323,7 +337,7 @@
       ("+ modified(): bool", false, false),
     ))
 
-    _class(1390pt, 405pt, 180pt, 286pt, none, "BinaryTree", false, (
+    _class(1405pt, 405pt, 180pt, 286pt, none, "BinaryTree", false, (
       ("- root: Node*", false, false),
       ("- count: int", false, false),
     ), (
@@ -344,9 +358,12 @@
       ("+ size(): int", false, false),
       ("+ isEmpty(): bool", false, false),
     ))
-    _corner(1515pt, 390pt, 65pt, 22pt, "T")
+    _corner(1530pt, 390pt, 65pt, 22pt, "T")
+    // Self-association arrow on BinaryTree (matching reference)
+    _edge((1475pt, 405pt), (1475pt, 393pt), (1391pt, 393pt), (1391pt, 703pt), (1495pt, 703pt), (1495pt, 691pt))
+    _open((1498.6pt, 698.2pt), (1495pt, 691pt), (1491.4pt, 698.2pt))
 
-    _class(1595pt, 405pt, 180pt, 265pt, none, "VectorContainer", false, (
+    _class(1610pt, 405pt, 180pt, 265pt, none, "VectorContainer", false, (
       ("- data_: T*", false, false),
       ("- size_: size_t", false, false),
       ("- cap_: size_t", false, false),
@@ -365,7 +382,7 @@
       ("+ begin(): Iterator", false, false),
       ("+ end(): Iterator", false, false),
     ))
-    _corner(1720pt, 390pt, 65pt, 22pt, "T")
+    _corner(1735pt, 390pt, 65pt, 22pt, "T")
   })
   layout(_ => {
     let m = measure(body)

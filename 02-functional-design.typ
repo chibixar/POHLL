@@ -1,16 +1,16 @@
-// Дапаможная функцыя: табліца-макет файла
+// Дапаможная функцыя: табліца-макет файла (кароткія табліцы не разрываюцца
+// паміж старонкамі; bsuir-core апрацоўвае figure(table(...)) напрамую).
+#show figure.where(kind: table): set block(breakable: false)
+
 #let file-table(caption, cols, head, left-cols: (), size: 9.5pt, ..rows) = figure(
-  {
-    set text(size: size)
-    set par(justify: false)
-    set table(inset: (x: 4pt, y: 4.5pt), stroke: 0.5pt)
-    table(
-      columns: cols,
-      align: (col, row) => if row == 0 or not left-cols.contains(col) { center + horizon } else { left + horizon },
-      table.header(repeat: true, ..head.map(h => [*#h*])),
-      ..rows.pos()
-    )
-  },
+  table(
+    columns: cols,
+    inset: (x: 4pt, y: 4.5pt),
+    stroke: 0.5pt,
+    align: (col, row) => if row == 0 or not left-cols.contains(col) { center + horizon } else { left + horizon },
+    table.header(repeat: true, ..head.map(h => text(size: size)[*#h*])),
+    ..rows.pos().map(r => text(size: size, r))
+  ),
   caption: caption,
   kind: table,
 )
