@@ -1,0 +1,43 @@
+# Session Memory & Handoff (KURSACH)
+
+## Repositories & Branches
+
+- Main project: `/home/chibixar/Documents/Arkadz/BSUIR/2/PNAYAVU/KURSACH` (branch `main`, local commits not pushed).
+- Linked library source: `/home/chibixar/Documents/Arkadz/BSUIR/slav_typst/bsuir-core` (branch `feat/i18n-be`, HEAD `51dfac4`: Belarusian i18n + localized `vedomost` component).
+- Submodule `KURSACH/bsuir-core` is checked out at `51dfac4`, while `.gitmodules` URL is set to `git@jiigle.dev:sit/bsuir-core.git` (ready for remote once `feat/i18n-be` is pushed).
+- Reference project (read-only): `/home/chibixar/Documents/Arkadz/BSUIR/slav_typst/pohll-courceproject-3sem-a64bd3d4`.
+
+## Build & Verify Commands
+
+- C++ build & run:
+  ```bash
+  cd /home/chibixar/Documents/Arkadz/BSUIR/2/PNAYAVU/KURSACH
+  cmake -S . -B build && cmake --build build
+  ./build/shop data
+  ```
+  (Note: running `./build/shop data` appends to `data/logs.txt`; revert with `git checkout -- data/logs.txt` after test runs.)
+- Typst compile:
+  ```bash
+  cd /home/chibixar/Documents/Arkadz/BSUIR/2/PNAYAVU/KURSACH
+  typst compile main.typ main.pdf
+  ```
+- Environment note: `/home/chibixar/Documents` is on a mount not visible inside the default terminal sandbox; shell commands touching this path require `BypassSandbox: true`, while file tools (`read_file`/`edit_file`/`write_file`) work directly.
+
+## Key Design Decisions & Fixes Already Applied
+
+1. **Drawing font**: `bsuir-core` defaults `drawing-sheet` to `"Arial"`, which falls back on Linux. Always pass `font: "GOST type A"` to `drawing-sheet` and `vedomost` (matches reference PDF `GOSTTypeA` and renders Belarusian `і`, `ў` cleanly).
+2. **Appendix layout**: Every graphical appendix (`А`, `Б`, `В`) has a standalone A4 separator page (`#appendix[...]`) BEFORE `#course-drawing(...)`, followed by the clean A1/A2 drawing sheet with stamp (`ПД1`, `ПД2`, `ПД3`). `Ведамасць дакументаў` (`Д1`) sits at the end via `#vedomost(...)`.
+3. **Class diagram (`drawings/classes.typ`)**: Simplified to 18 core classes (no `EndOfInput`, `Node`, `BasicIterator`, `CategoryInfo`, `SkuRecord`), method signatures without parameter lists, exception constructors shown (`hide-attrs: true`), `BinaryTree` self-association arrow, 13 inheritance arrows, 0 crossings, A1 landscape at `scale: 120%`.
+4. **Flowcharts (`drawings/load-all-flow.json`, `drawings/remove-node-flow.json`)**: Rendered via `drawings/flowchart-renderer.typ` on `bsuir-core/src/block-schemes/lib.typ`. `load_all` has 1 connector pair (`А`); `removeNode` has 0 connectors.
+5. **Typography & layout**:
+   - `Уводзіны`: 1 page (p. 5); `1 Агляд літаратуры`: 2 pages (pp. 6--7).
+   - `ЗМЕСТ`: `show outline.entry` sets `grid(align: left + bottom)` so top-level numbers align with headings.
+   - Section 2 tables: `figure(table(...))` directly with `breakable: false` for short tables so none split across pages.
+   - Section 3.2: variable items have no leading `-- ` list bullets (`item -- ...`).
+   - Section 4: 5 real terminal PNG screenshots in `images/` (`01_main_menu.png` .. `05_add_undo.png`).
+
+## Open / Next Items (for Student or Next Session)
+
+- Push `feat/i18n-be` in `slav_typst/bsuir-core` and merge to `main` (then update submodule pointer if merge creates a new commit).
+- Push `KURSACH` `main` branch when satisfied.
+- Final proofread of `main.pdf` (43 pages) before printing/defense.

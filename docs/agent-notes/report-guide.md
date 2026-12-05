@@ -2,39 +2,30 @@
 
 ## Assignment
 
-«Інфармацыйная сістэма па продажы камп'ютарных камплектуючых», semester 3 of «Праграмаванне на мовах высокага ўзроўню» at БДУІР, ФКСіС, кафедра ЭВМ. Student Мінкевіч А. С., group **550503**. Supervisor and consultant А. М. Кавальчук. Document code: `БДУІР КР 6-05-0611-05 316 ПЗ`.
+«Інфармацыйная сістэма па продажы камп'ютарных камплектуючых», semester 3 of «Праграмаванне на мовах высокага ўзроўню» at БДУІР, ФКСіС, кафедра ЭВМ. Student Мінкевіч А. С., group **550503**. Supervisor and consultant А. М. Кавальчук. Document code: `БДУІР КР 6-05-0611-05 316 ПЗ` (drawings `ПД1`--`ПД3`, document list `Д1`).
 
-- `task/Заданне_на_курсавую_працу.docx` governs the report structure.
-- СТП 01-2024 governs formatting.
+## Page budget & structure
 
-## Structure
+- Page 1: Title page (`title.typ`, `lang: "be"`).
+- Pages 2--3: Assignment sheet (`task-sheet.typ`, fits exactly 2 pages, 7-row 100% schedule, defense dates).
+- Page 4: `ЗМЕСТ` (no page number; `show outline.entry` sets `grid(align: left + bottom)` so section digits align with titles).
+- Page 5: `Уводзіны` (1 page).
+- Pages 6--7: `1 Агляд літаратуры` (2 pages: 1.1, 1.2, 1.3; cites all 9 keys in `refs.yml`).
+- Pages 8--11: `2 Функцыянальнае праектаванне` (2.1 with 8 unbreakable `file-table` tables, 2.2, 2.3).
+- Pages 12--14: `3 Распрацоўка праграмных модуляў` (3.1 flowcharts, 3.2 stepwise algorithms without leading dashes on variable items).
+- Pages 15--19: `4 Вынікі працы праграмы` (5 console screenshots in `images/`, `Малюнак 4.1`--`4.5`).
+- Page 20: `Заключэнне`.
+- Page 21: `Спіс выкарыстаных крыніц` (`refs.yml` via Belarusian CSL).
+- Pages 22--43: `05-appendices.typ`:
+  - A4 cover sheet (`#appendix[...]`) BEFORE each drawing sheet (`#course-drawing(...)`), followed by the clean drawing sheet with `font: "GOST type A"`.
+  - Appendix Г: `listings.typ` reading `src/*.h` directly.
+  - Final page: `#vedomost(...)` from `bsuir-core` (GOST 2.104 Form 2, 40 mm stamp, `GOST type A`).
 
-- Title page (`title.typ` using `title-page` from `bsuir-core` with `lang: "be"`).
-- Assignment sheet (`task-sheet.typ`, Belarusian, fits cleanly on 2 pages without footer).
-- Contents (`ЗМЕСТ`, no page number).
-- Introduction (`Уводзіны`).
-- `01-literature-review.typ`:
-  - `1 Агляд літаратуры` (1.1 Агляд аналагаў, 1.2 Агляд інфармацыйных тэхналогій, 1.3 Пастаноўка задачы).
-- `02-functional-design.typ`:
-  - `2 Функцыянальнае праектаванне` (2.1 Структура ўваходных і выходных даных, 2.2 Распрацоўка дыяграмы класаў, 2.3 Апісанне класаў).
-- `03-program-modules.typ`:
-  - `3 Распрацоўка праграмных модуляў` (3.1 Распрацоўка схем алгарытмаў, 3.2 Распрацоўка алгарытмаў).
-- `04-results.typ`:
-  - `4 Вынікі працы праграмы` (plus Кіраўніцтва карыстальніка / Заключэнне).
-- Bibliography (`refs.yml` via `bsuir-core` CSL, Belarusian locale).
-- `05-appendices.typ`:
-  - Appendix А: Class diagram (A1 landscape, `drawing-sheet`).
-  - Appendix Б: Flowchart of `InventoryManager::load_all` (A2 portrait, `drawing-sheet`).
-  - Appendix В: Flowchart of `BinaryTree::removeNode` (A2 portrait, `drawing-sheet`).
-  - Appendix Г: Program listing (`listings.typ` reading `src/`).
-
-## Writing and formatting
+## Writing and Typst conventions
 
 - Language: Belarusian (`lang: "be"`).
-- Normal document typeface (Times New Roman 14 pt) for data types and identifiers -- no Typst backticks in prose.
-- A4, 30 mm left, 15 mm right, 20 mm top/bottom, 1.25 cm paragraph indent, 18 pt line step (`stp.with(lang: "be", line-spacing: 18pt)`).
-- Simple lists use `-`, complex numbered lists use `+` (STP rules after `stp`).
-- Automatic references everywhere: `@key` for sources (`refs.yml`), `@tab-...`, `@fig-...`, `@app-...`.
-- Appendix letters follow СТП (Russian alphabet excluding Ё, З, Й, О, Ч, Ь, Ъ, Ы), with Belarusian words («ДАДАТАК», «абавязковае»).
-- Appendix drawings have no figure captions beneath them.
-- Flowcharts: ГОСТ 19.701-90 via `bsuir-core/src/block-schemes/lib.typ`, fixed symbol sizes (40x20 mm, terminal 40x10 mm, connector 10 mm), at most one pair of same-letter connectors per flowchart.
+- Normal typeface (Times New Roman 14 pt) for data types and identifiers -- no Typst backticks in prose. Wrap identifiers with underscores/angle brackets in `#text("...")` so Typst does not treat `_` as italics or `<...>` as labels.
+- Tables in 2.1 must pass `table(...)` directly into `figure(...)` so `bsuir-core` recognizes them; short tables use `breakable: false` to avoid awkward page splits.
+- Drawing sheets and `vedomost` use `font: "GOST type A"` (system-installed, supports Belarusian `і` and `ў`).
+- Flowcharts: ГОСТ 19.701-90 via `drawings/flowchart-renderer.typ` + `bsuir-core/src/block-schemes/lib.typ`, fixed symbol sizes (40x20 mm, terminal 40x10 mm, connector 10 mm), at most 1 pair of connectors per scheme, non-breaking hyphen `\u2011` in `->` inside narrow diamonds.
+- Class diagram (`drawings/classes.typ`): hand-crafted GOST UML matching the reference style -- 18 core classes, method names without parameter lists, exception constructors shown (`hide-attrs: true`), `BinaryTree` self-association arrow, only clean orthogonal inheritance arrows (0 crossings).
