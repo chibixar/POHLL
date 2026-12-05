@@ -1,4 +1,4 @@
-#import "bsuir-core/lib.typ": appendices, appendix, drawing-sheet
+#import "bsuir-core/lib.typ": appendices, appendix, drawing-sheet, vedomost, vedomost-section
 #import "drawings/classes.typ": diagram
 #import "drawings/load-all-flow.typ": load-all-flow
 #import "drawings/remove-node-flow.typ": remove-node-flow
@@ -11,24 +11,70 @@
   author: [Мінкевіч],
   reviewer: [Кавальчук],
   group: [ЭВМ, гр. 550503],
-  doc-code: [БДУІР КР 6-05-0611-05 316 ПЗ],
 )
 
-#course-drawing(paper: "a1", flipped: true, title: [Дыяграма класаў])[
-  #appendix[Дыяграма класаў] <app-class-diagram>
-  #align(center, diagram(scale: 118%))
+// === ДАДАТАК А ===
+#appendix[Дыяграма класаў] <app-class-diagram>
+
+#course-drawing(
+  paper: "a1",
+  flipped: true,
+  doc-code: [БДУІР КР 6-05-0611-05 316 ПД1],
+  title: [Дыяграма класаў],
+)[
+  #align(center + horizon, diagram(scale: 120%))
 ]
 
-#course-drawing(paper: "a2", title: [Схема алгарытму загрузкі каталога])[
-  #appendix[Схема алгарытму загрузкі каталога] <app-load-all-flow>
-  #align(center, scale(100%, reflow: true, load-all-flow()))
+// === ДАДАТАК Б ===
+#appendix[Схема алгарытму загрузкі каталога] <app-load-all-flow>
+
+#course-drawing(
+  paper: "a2",
+  doc-code: [БДУІР КР 6-05-0611-05 316 ПД2],
+  title: [Схема алгарытму загрузкі каталога],
+)[
+  #align(center + horizon, scale(102%, reflow: true, load-all-flow()))
 ]
 
-#course-drawing(paper: "a2", title: [Схема алгарытму выдалення вузла дрэва])[
-  #appendix[Схема алгарытму выдалення вузла дрэва] <app-remove-node-flow>
-  #align(center, scale(140%, reflow: true, remove-node-flow()))
+// === ДАДАТАК В ===
+#appendix[Схема алгарытму выдалення вузла дрэва] <app-remove-node-flow>
+
+#course-drawing(
+  paper: "a2",
+  doc-code: [БДУІР КР 6-05-0611-05 316 ПД3],
+  title: [Схема алгарытму выдалення вузла дрэва],
+)[
+  #align(center + horizon, scale(142%, reflow: true, remove-node-flow()))
 ]
 
+// === ДАДАТАК Г ===
 #appendix[Лістынг праграмы] <app-listing>
 
 #include "listings.typ"
+
+// === ВЕДАМАСЦЬ ДАКУМЕНТАЎ ===
+#vedomost(
+  lang: "be",
+  font: "GOST type A",
+  doc-code: [БДУІР КР 6-05-0611-05 316 Д1],
+  author: [Мінкевіч],
+  reviewer: [Кавальчук],
+  group: [ЭВМ, гр. 550503],
+  lit: "Т",
+  rows: (
+    ([], [], []),
+    vedomost-section[Графічныя дакументы],
+    ([], [], []),
+    ([БДУІР КР 6-05-0611-05 316 ПД1], [Дыяграма класаў], [А1]),
+    ([], [], []),
+    ([БДУІР КР 6-05-0611-05 316 ПД2], [Схема алгарытму метаду load_all], [А2]),
+    ([], [], []),
+    ([БДУІР КР 6-05-0611-05 316 ПД3], [Схема алгарытму метаду removeNode], [А2]),
+    ([], [], []),
+    vedomost-section[Тэкставыя дакументы],
+    ([], [], []),
+    ([БДУІР КР 6-05-0611-05 316 ПЗ], [Інфармацыйная сістэма па продажы], [#context [#counter(page).final().first() с.]]),
+    ([], [камп'ютарных камплектуючых.], []),
+    ([], [Тлумачальная запіска], []),
+  ),
+)
