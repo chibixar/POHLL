@@ -18,6 +18,7 @@
 ## Project notes
 
 - [Session memory and handoff](docs/agent-notes/MEMORY.md) for quick continuation context, commands, and conventions.
+- [Defense preparation guide](docs/agent-notes/defense.md) for the defense speech, architecture walkthrough, C++/OOP theory, and Q&A.
 - [Plan and TODOs](docs/agent-notes/PLAN.md) for the current stopping point and next steps.
 - [Refactoring plan](docs/agent-notes/REFACTORING-PLAN.md) for the full refactoring specification and accepted decisions.
 - [Report structure, writing, and Typst](docs/agent-notes/report-guide.md) before editing or checking the report.
