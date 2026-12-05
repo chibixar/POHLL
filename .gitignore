@@ -1,0 +1,20 @@
+# Build artifacts
+build/
+shop/build/
+archive/shop-build/
+archive/shop-binary
+*.o
+*.obj
+*.exe
+*.out
+shop/data/shop
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Scratch
+scratch/
