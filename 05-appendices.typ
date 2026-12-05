@@ -7,6 +7,7 @@
 
 #let course-drawing = drawing-sheet.with(
   lang: "be",
+  font: "GOST type B",
   author: [Мінкевіч],
   reviewer: [Кавальчук],
   group: [ЭВМ, гр. 550503],
@@ -15,7 +16,7 @@
 
 #course-drawing(paper: "a1", flipped: true, title: [Дыяграма класаў])[
   #appendix[Дыяграма класаў] <app-class-diagram>
-  #align(center, diagram(scale: 84%))
+  #align(center, diagram(scale: 118%))
 ]
 
 #course-drawing(paper: "a2", title: [Схема алгарытму загрузкі каталога])[
