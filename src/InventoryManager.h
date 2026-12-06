@@ -8,12 +8,14 @@
 #include <string>
 #include <vector>
 
+// Крытэрыі сартавання пазіцый каталога.
 enum class SortKey { Price = 1, Name = 2, Quantity = 3, TotalValue = 4 };
 
+// Індэксны запіс для пошуку тавару па артыкуле ў бінарным дрэве.
 struct SkuRecord
 {
-    std::string article;
-    const Component* component = nullptr;
+    std::string article;                // Унікальны артыкул як ключ параўнання.
+    const Component* component = nullptr; // Невалодаючы ўказальнік на аб'ект тавару.
 
     bool operator<(const SkuRecord& o) const { return article < o.article; }
     bool operator==(const SkuRecord& o) const { return article == o.article; }
@@ -25,6 +27,7 @@ inline std::ostream& operator<<(std::ostream& os, const SkuRecord& r)
     return os;
 }
 
+// Метаданыя зарэгістраванай катэгорыі тавараў і звязанага з ёй файла.
 struct CategoryInfo
 {
     int id = 0;
@@ -32,15 +35,16 @@ struct CategoryInfo
     std::string file;
 };
 
+// Цэнтральны клас кіравання каталогам, пошукам, справаздачамі і гісторыяй змен.
 class InventoryManager
 {
-    std::string dir_;
-    Items items_;
-    std::map<int, CategoryInfo> categories_;
-    std::stack<std::unique_ptr<Command>> history_;
-    bool modified_ = false;
+    std::string dir_;                             // Каталог размяшчэння файлаў даных.
+    Items items_;                                 // Асноўнае сховішча аб'ектаў тавараў.
+    std::map<int, CategoryInfo> categories_;      // Табліца загружаных катэгорый.
+    std::stack<std::unique_ptr<Command>> history_; // Стэк выкананых каманд для адмены.
+    bool modified_ = false;                       // Прыкмета наяўнасці незахаваных змен.
 
-    BinaryTree<SkuRecord> sku_tree_;
+    BinaryTree<SkuRecord> sku_tree_;              // Індэкснае дрэва пошуку па артыкуле.
 
     std::string path(const std::string& file) const;
     bool has_article(const std::string& article) const;

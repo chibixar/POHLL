@@ -40,4 +40,4 @@
 
 - Push `feat/i18n-be` in `slav_typst/bsuir-core` and merge to `main` (then update submodule pointer if merge creates a new commit).
 - Push `KURSACH` `main` branch when satisfied.
-- Final proofread of `main.pdf` (43 pages) before printing/defense.
+- Final proofread of `main.pdf` (80 pages, full listing of all 24 `src/*.{h,tpp,cpp}` files at `10pt` with Belarusian comments) before printing/defense.

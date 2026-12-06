@@ -6,6 +6,7 @@
 
 int main()
 {
+    // Дэманстрацыя работы ўласнага кантэйнера і шаблонных алгарытмаў.
     VectorContainer<int> values;
     values.push_back(42);
     values.push_back(15);
@@ -24,6 +25,7 @@ int main()
         std::cout << ' ' << *it;
     std::cout << "\n";
 
+    // Дэманстрацыя ўстаўкі, выдалення і сіметрычнага абыходу бінарнага дрэва.
     BinaryTree<std::string> skus;
     skus.add("M-001");
     skus.add("CPU-9");

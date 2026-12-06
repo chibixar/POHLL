@@ -4,6 +4,7 @@
 #include "Internals.h"
 #include "Peripherals.h"
 
+// Стварэнне канкрэтнага аб'екта па ідэнтыфікатары катэгорыі або генерацыя выключэння.
 std::unique_ptr<Component> ComponentFactory::create(int category_id)
 {
     switch (category_id)

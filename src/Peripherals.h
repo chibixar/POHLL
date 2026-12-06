@@ -1,10 +1,11 @@
 #pragma once
 #include "Component.h"
 
+// Прамежкавы клас перыферыйных прылад з інтэрфейсам падключэння.
 class PeripheralDevice : public Component
 {
 protected:
-    std::string connection_ = "USB";
+    std::string connection_ = "USB"; // Тып інтэрфейсу падключэння прылады.
 
 public:
     Department department() const override { return Department::Peripheral; }
@@ -19,9 +20,10 @@ public:
     void print_row(std::ostream& os) const override;
 };
 
+// Канкрэтны клас камп'ютарнай мышы з характарыстыкай адчувальнасці сэнсара.
 class Mouse : public PeripheralDevice
 {
-    int dpi_ = 800;
+    int dpi_ = 800; // Максімальная раздзяляльная здольнасць сэнсара.
 
 public:
     int dpi() const { return dpi_; }
@@ -38,9 +40,10 @@ public:
     std::unique_ptr<Component> clone() const override;
 };
 
+// Канкрэтны клас клавіятуры з указаннем тыпу механізма пераключальнікаў.
 class Keyboard : public PeripheralDevice
 {
-    std::string switch_type_ = "Mechanical";
+    std::string switch_type_ = "Mechanical"; // Тып клавішных пераключальнікаў.
 
 public:
     const std::string& switch_type() const { return switch_type_; }
@@ -57,9 +60,10 @@ public:
     std::unique_ptr<Component> clone() const override;
 };
 
+// Канкрэтны клас манітора з частатой абнаўлення экрана.
 class Monitor : public PeripheralDevice
 {
-    int refresh_rate_ = 60;
+    int refresh_rate_ = 60; // Частата абнаўлення кадраў у герцах.
 
 public:
     int refresh_rate() const { return refresh_rate_; }

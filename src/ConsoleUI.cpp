@@ -7,6 +7,7 @@
 
 namespace cli
 {
+// Чытанне радка з кансолі з кантролем закрыцця ўваходнага патоку.
 std::string read_line(const std::string& prompt)
 {
     std::cout << UI::WHITE << prompt << UI::RESET;
@@ -16,6 +17,7 @@ std::string read_line(const std::string& prompt)
     return trim(s);
 }
 
+// Цыклічны запыт цэлага ліку ў зададзеным дыяпазоне да карэктнага ўводу.
 int read_int(const std::string& prompt, int lo, int hi)
 {
     while (true)
@@ -56,6 +58,7 @@ int choose_category(const InventoryManager& mgr)
     return id;
 }
 
+// Падменю прагляду ўсяго каталога і фільтрацыі па катэгорыі, аддзеле або астатку.
 void show_filter_menu(const InventoryManager& mgr)
 {
     std::cout << UI::CYAN << "\n--- View & Filtering Options ---\n" << UI::RESET;
@@ -92,6 +95,7 @@ void show_filter_menu(const InventoryManager& mgr)
     }
 }
 
+// Падменю пошуку тавараў па артыкуле, вытворцу, назве і дыяпазоне кошту.
 void search(const InventoryManager& mgr)
 {
     std::cout << UI::CYAN << "\n--- Search Catalog ---\n" << UI::RESET;
@@ -129,6 +133,7 @@ void search(const InventoryManager& mgr)
     }
 }
 
+// Падменю выбару ключа і алгарытму сартавання каталога.
 void sort_menu(const InventoryManager& mgr)
 {
     std::cout << UI::CYAN << "\n--- Sort Catalog ---\n" << UI::RESET;
@@ -141,6 +146,7 @@ void sort_menu(const InventoryManager& mgr)
     print_table(std::cout, mgr.sorted(static_cast<SortKey>(key), method == 1));
 }
 
+// Пакрокавы дыялог стварэння і валідацыі палёў новага тавару.
 void add_item(InventoryManager& mgr)
 {
     int cat = choose_category(mgr);
@@ -171,6 +177,7 @@ void add_item(InventoryManager& mgr)
     std::cout << UI::GREEN << "Item added successfully.\n" << UI::RESET;
 }
 
+// Дыялог выбару і змянення асобнай характарыстыкі існуючага тавару.
 void edit_item(InventoryManager& mgr)
 {
     std::string article = read_line("Enter SKU to edit: ");
@@ -196,6 +203,7 @@ void print_banner()
     std::cout << UI::RESET;
 }
 
+// Адлюстраванне пунктаў галоўнага меню ў залежнасці ад ролі карыстальніка.
 void print_menu(Role role)
 {
     std::cout << "\n" << UI::MAGENTA << UI::BOLD << "MAIN MENU" << UI::RESET << "\n";

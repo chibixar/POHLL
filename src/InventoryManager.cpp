@@ -15,6 +15,7 @@
 
 namespace
 {
+// Разбіццё радка па зададзеным сімвале-раздзяляльніку з ачысткай прабелаў.
 std::vector<std::string> split(const std::string& line, char sep)
 {
     std::vector<std::string> parts;
@@ -25,6 +26,7 @@ std::vector<std::string> split(const std::string& line, char sep)
     return parts;
 }
 
+// Прывядзенне радка да ніжняга рэгістра для рэгістранезалежнага пошуку.
 std::string lower(std::string s)
 {
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return std::tolower(c); });
@@ -39,6 +41,7 @@ std::string InventoryManager::path(const std::string& file) const
     return dir_.empty() ? file : dir_ + "/" + file;
 }
 
+// Перабудова бінарнага дрэва пошуку пасля змянення складу каталога.
 void InventoryManager::rebuild_tree()
 {
     sku_tree_.clear();
@@ -48,11 +51,13 @@ void InventoryManager::rebuild_tree()
     }
 }
 
+// Хуткая праверка наяўнасці артыкула праз індэкснае бінарнае дрэва.
 bool InventoryManager::has_article(const std::string& article) const
 {
     return sku_tree_.find(SkuRecord{article, nullptr}) != nullptr;
 }
 
+// Пошук парадкавага індэкса тавару ў кантэйнеры па яго артыкуле.
 size_t InventoryManager::index_of(const std::string& article) const
 {
     for (size_t i = 0; i < items_.size(); ++i)
@@ -61,6 +66,7 @@ size_t InventoryManager::index_of(const std::string& article) const
     throw NotFoundException("Item with SKU [" + article + "] was not found.");
 }
 
+// Захаванне выкананай каманды ў стэку гісторыі і абнаўленне індэкса.
 void InventoryManager::push_done(std::unique_ptr<Command> cmd)
 {
     Logger::log(cmd->description());
@@ -69,6 +75,7 @@ void InventoryManager::push_done(std::unique_ptr<Command> cmd)
     rebuild_tree();
 }
 
+// Двухэтапная загрузка спіса катэгорый і ўсіх звязаных файлаў тавараў.
 size_t InventoryManager::load_all()
 {
     std::ifstream cat(path("categories.txt"));
@@ -81,6 +88,7 @@ size_t InventoryManager::load_all()
     history_ = std::stack<std::unique_ptr<Command>>();
     size_t bad = 0;
 
+    // Чытанне маніфеста катэгорый з пропускам пашкоджаных радкоў.
     std::string line;
     while (std::getline(cat, line))
     {
@@ -105,6 +113,7 @@ size_t InventoryManager::load_all()
         }
     }
 
+    // Загрузка і праверка запісаў з кожнага файла катэгорыі.
     for (const auto& [id, info] : categories_)
     {
         std::ifstream in(path(info.file));
@@ -147,6 +156,7 @@ size_t InventoryManager::load_all()
     return bad;
 }
 
+// Запіс бягучага стану каталога па адпаведных файлах катэгорый.
 void InventoryManager::save_all()
 {
     for (const auto& [id, info] : categories_)
@@ -166,6 +176,7 @@ void InventoryManager::save_all()
     Logger::log("Database successfully persisted to storage.");
 }
 
+// Вылічэнне наступнага свабоднага ідэнтыфікатара ў межах абранай катэгорыі.
 int InventoryManager::next_id(int category_id) const
 {
     int max_id = category_id * 100;
@@ -175,6 +186,7 @@ int InventoryManager::next_id(int category_id) const
     return max_id + 1;
 }
 
+// Даданне новай пазіцыі з праверкай унікальнасці артыкула праз шаблон «Каманда».
 void InventoryManager::add(std::unique_ptr<Component> item)
 {
     if (!item)
@@ -203,6 +215,7 @@ void InventoryManager::edit(const std::string& article, int field_no, const std:
     push_done(std::move(cmd));
 }
 
+// Адмена апошняй выкананай аперацыі з вяршыні стэка гісторыі.
 void InventoryManager::undo()
 {
     if (history_.empty())
@@ -302,6 +315,7 @@ std::vector<const Component*> InventoryManager::search_by_price(double lo, doubl
     return result;
 }
 
+// Сартаванне выбаркі каталога ўласным метадам выбару або стандартным алгарытмам.
 std::vector<const Component*> InventoryManager::sorted(SortKey key, bool own_algorithm) const
 {
     auto view = all();
@@ -324,6 +338,7 @@ std::vector<const Component*> InventoryManager::sorted(SortKey key, bool own_alg
     return view;
 }
 
+// Фарміраванне выніковай тэкставай справаздачы з падлікам агульнага кошту склада.
 void InventoryManager::write_report(const std::string& file) const
 {
     std::ofstream out(path(file), std::ios::trunc);
@@ -363,6 +378,7 @@ void InventoryManager::write_report(const std::string& file) const
     Logger::log("Exported formal inventory report: " + file);
 }
 
+// Групоўка пазіцый па катэгорыях і паліморфны таблічны вывад у паток.
 void print_table(std::ostream& os, const std::vector<const Component*>& list)
 {
     if (list.empty())
@@ -393,6 +409,7 @@ void print_table(std::ostream& os, const std::vector<const Component*>& list)
     }
 }
 
+// Вывад падрабязнай карткі асобнага тавару ў рамцы.
 void print_card(std::ostream& os, const Component& item)
 {
     os << UI::CYAN << "┌──────────────────────────────────────────────┐\n";

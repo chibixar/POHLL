@@ -16,9 +16,9 @@
 - Pages 15--19: `4 Вынікі працы праграмы` (5 console screenshots in `images/`, `Малюнак 4.1`--`4.5`).
 - Page 20: `Заключэнне`.
 - Page 21: `Спіс выкарыстаных крыніц` (`refs.yml` via Belarusian CSL).
-- Pages 22--43: `05-appendices.typ`:
+- Pages 22--80: `05-appendices.typ`:
   - A4 cover sheet (`#appendix[...]`) BEFORE each drawing sheet (`#course-drawing(...)`), followed by the clean drawing sheet with `font: "GOST type A"`.
-  - Appendix Г: `listings.typ` reading `src/*.h` directly.
+  - Appendix Г: `listings.typ` reading all 24 files in `src/` (`*.h`, `*.tpp`, `*.cpp`) at `10pt`.
   - Final page: `#vedomost(...)` from `bsuir-core` (GOST 2.104 Form 2, 40 mm stamp, `GOST type A`).
 
 ## Writing and Typst conventions

@@ -6,6 +6,7 @@
 #include <istream>
 #include <ostream>
 
+// Рэалізацыя агульных метадаў для ўнутраных камплектуючых з улікам цеплапакета.
 void InternalHardware::set_tdp(int value)
 {
     check_range(value, MIN_TDP, MAX_TDP, "TDP");
@@ -51,6 +52,7 @@ void InternalHardware::print_row(std::ostream& os) const
     os << "  " << std::left << std::setw(8) << (std::to_string(tdp_) + "W");
 }
 
+// Перавызначэнне метадаў для працэсара з даданнем тактавай частаты.
 void Processor::set_clock_mhz(int value)
 {
     check_range(value, MIN_CLOCK, MAX_CLOCK, "Base Clock");
@@ -100,6 +102,7 @@ void Processor::print_row(std::ostream& os) const
 
 std::unique_ptr<Component> Processor::clone() const { return std::make_unique<Processor>(*this); }
 
+// Перавызначэнне метадаў для аператыўнай памяці з даданнем аб'ёму модуля.
 void RAM::set_capacity_gb(int value)
 {
     check_range(value, MIN_CAPACITY, MAX_CAPACITY, "Module Capacity");

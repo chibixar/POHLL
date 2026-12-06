@@ -1,5 +1,6 @@
 #pragma once
 
+// Пашырэнне буфера з перамяшчэннем існуючых элементаў у новую вобласць памяці.
 template <typename T>
 void VectorContainer<T>::reserve(size_t new_cap)
 {
@@ -13,12 +14,14 @@ void VectorContainer<T>::reserve(size_t new_cap)
     cap_ = new_cap;
 }
 
+// Канструктар перамяшчэння з перадачай валодання буферам.
 template <typename T>
 VectorContainer<T>::VectorContainer(VectorContainer&& o) noexcept
     : data_(std::exchange(o.data_, nullptr)),
       size_(std::exchange(o.size_, 0)),
       cap_(std::exchange(o.cap_, 0)) {}
 
+// Аператар прысвойвання перамяшчэннем з вызваленнем старой памяці.
 template <typename T>
 VectorContainer<T>& VectorContainer<T>::operator=(VectorContainer&& o) noexcept
 {
@@ -38,6 +41,7 @@ VectorContainer<T>::~VectorContainer()
     delete[] data_;
 }
 
+// Даданне элемента ў канец кантэйнера з падваеннем ёмістасці пры неабходнасці.
 template <typename T>
 void VectorContainer<T>::push_back(T value)
 {
@@ -46,6 +50,7 @@ void VectorContainer<T>::push_back(T value)
     data_[size_++] = std::move(value);
 }
 
+// Устаўка элемента на зададзеную пазіцыю са зрухам астатніх элементаў управа.
 template <typename T>
 void VectorContainer<T>::insert(size_t index, T value)
 {
@@ -59,6 +64,7 @@ void VectorContainer<T>::insert(size_t index, T value)
     ++size_;
 }
 
+// Выдаленне элемента па індэксе з вяртаннем яго значэння для падтрымкі адмены.
 template <typename T>
 T VectorContainer<T>::erase(size_t index)
 {

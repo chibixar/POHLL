@@ -4,8 +4,10 @@
 #include <memory>
 #include <string>
 
+// Псеўданім кантэйнера паліморфных указальнікаў на тавары каталога.
 using Items = VectorContainer<std::unique_ptr<Component>>;
 
+// Абстрактны інтэрфейс каманды для падтрымкі выканання і адмены аперацый.
 class Command
 {
 public:
@@ -15,6 +17,7 @@ public:
     virtual std::string description() const = 0;
 };
 
+// Каманда дадання новага тавару ў канец каталога.
 class AddCommand : public Command
 {
     Items& items_;
@@ -30,6 +33,7 @@ public:
     std::string description() const override { return "Add Item [" + article_ + "]"; }
 };
 
+// Каманда выдалення тавару з захаваннем яго пазіцыі для магчымага аднаўлення.
 class RemoveCommand : public Command
 {
     Items& items_;
@@ -46,6 +50,7 @@ public:
     std::string description() const override { return "Remove Item [" + article_ + "]"; }
 };
 
+// Каманда рэдагавання поля тавару з папярэднім рэзервовым кланіраваннем стану.
 class EditCommand : public Command
 {
     Items& items_;
@@ -62,6 +67,7 @@ public:
 
     void execute() override
     {
+        // Рэзервовая копія захоўваецца толькі пасля паспяховай валідацыі новага значэння.
         auto backup = items_[index_]->clone();
         items_[index_]->set_field(field_, value_);
         old_ = std::move(backup);

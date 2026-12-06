@@ -8,6 +8,7 @@
 #include <istream>
 #include <ostream>
 
+// Праверка дапушчальнага тыпу падключэння перыферыйнай прылады.
 void PeripheralDevice::set_connection(const std::string& value)
 {
     static const std::array<std::string, 4> allowed = {"USB", "Wireless", "HDMI", "DisplayPort"};
@@ -55,6 +56,7 @@ void PeripheralDevice::print_row(std::ostream& os) const
     os << "  " << std::left << std::setw(14) << connection_;
 }
 
+// Перавызначэнне метадаў для камп'ютарнай мышы з улікам адчувальнасці сэнсара.
 void Mouse::set_dpi(int value)
 {
     check_range(value, MIN_DPI, MAX_DPI, "Sensor DPI");
@@ -104,6 +106,7 @@ void Mouse::print_row(std::ostream& os) const
 
 std::unique_ptr<Component> Mouse::clone() const { return std::make_unique<Mouse>(*this); }
 
+// Перавызначэнне метадаў для клавіятуры з улікам тыпу пераключальнікаў.
 void Keyboard::set_switch_type(const std::string& value)
 {
     check_text(value, "Switch Type", NAME_LEN);
@@ -153,6 +156,7 @@ void Keyboard::print_row(std::ostream& os) const
 
 std::unique_ptr<Component> Keyboard::clone() const { return std::make_unique<Keyboard>(*this); }
 
+// Перавызначэнне метадаў для манітора з улікам частаты абнаўлення экрана.
 void Monitor::set_refresh_rate(int value)
 {
     check_range(value, MIN_REFRESH, MAX_REFRESH, "Refresh Rate");

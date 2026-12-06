@@ -2,7 +2,7 @@
 
 ## Current status
 
-Full refactoring and report assembly for `KURSACH` are **complete**. `main.pdf` compiles cleanly (43 pages, zero warnings) with Belarusian localization (`lang: "be"`) via `bsuir-core` (`feat/i18n-be`).
+Full refactoring and report assembly for `KURSACH` are **complete**. `main.pdf` compiles cleanly (80 pages, zero warnings) with Belarusian localization (`lang: "be"`) via `bsuir-core` (`feat/i18n-be`).
 
 ## Completed work
 
@@ -22,7 +22,7 @@ Full refactoring and report assembly for `KURSACH` are **complete**. `main.pdf` 
       - Дадатак А (A1 landscape, `ПД1`): redesigned UML class diagram (`drawings/classes.typ`, 18 classes, exception constructors, `BinaryTree` self-arrow, 13 inheritance arrows, 0 crossings).
       - Дадатак Б (A2 portrait, `ПД2`): `InventoryManager::load_all` flowchart (`drawings/load-all-flow.{json,typ}`, 1 connector pair `А`).
       - Дадатак В (A2 portrait, `ПД3`): `BinaryTree::removeNode` flowchart (`drawings/remove-node-flow.{json,typ}`, 0 connectors).
-    - Дадатак Г: program header listings (`listings.typ`).
+    - Дадатак Г: full program source listings (`listings.typ` — all 24 `src/*.{h,tpp,cpp}` files at `10pt`).
     - Final page: `Ведамасць дакументаў` (`Д1`) via `bsuir-core`'s `vedomost` component (GOST 2.104 Form 2, 40 mm stamp, `GOST type A`, automatic page count).
 
 ## Remaining student tasks

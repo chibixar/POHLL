@@ -2,12 +2,13 @@
 #include "InventoryManager.h"
 #include <string>
 
-// Сігнал завяршэння патоку ўводу
+// Сігнал завяршэння патоку ўводу.
 struct EndOfInput {};
 
-// Роля карыстальніка ў сістэме
+// Роля карыстальніка ў сістэме для размежавання правоў доступу.
 enum class Role { Admin = 1, User = 2 };
 
+// Функцыі ўзаемадзеяння з карыстальнікам праз кансольнае меню.
 namespace cli
 {
 std::string read_line(const std::string& prompt);

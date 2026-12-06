@@ -2,6 +2,7 @@
 #include "Component.h"
 #include <memory>
 
+// Фабрыка паліморфнага стварэння аб'ектаў камплектуючых па коду катэгорыі.
 class ComponentFactory
 {
 public:

@@ -2,8 +2,9 @@
 #include <cstddef>
 #include <utility>
 
-// Собственные алгоритмы: требуют от итератора только ++, *, !=, копирование.
+// Уласныя шаблонныя алгарытмы апрацоўкі паслядоўнасцей праз ітэратары.
 
+// Лінейны пошук першага элемента, які задавальняе ўмове прэдыката.
 template <typename It, typename Pred>
 It find_if_own(It first, It last, Pred pred)
 {
@@ -13,6 +14,7 @@ It find_if_own(It first, It last, Pred pred)
     return last;
 }
 
+// Падлік колькасці элементаў дыяпазону, для якіх выконваецца ўмова прэдыката.
 template <typename It, typename Pred>
 size_t count_if_own(It first, It last, Pred pred)
 {
@@ -23,7 +25,7 @@ size_t count_if_own(It first, It last, Pred pred)
     return n;
 }
 
-// Сортировка выбором; less(a, b) == true, если a должен стоять раньше b
+// Уласны алгарытм сартавання метадам выбару з карыстальніцкім кампаратарам.
 template <typename It, typename Less>
 void sort_own(It first, It last, Less less)
 {

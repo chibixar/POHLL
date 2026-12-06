@@ -3,15 +3,16 @@
 #include <stdexcept>
 #include <utility>
 
-// Уласны дынамічны масіў з ітэратарам (падтрымка толькі перамяшчэння)
+// Уласны дынамічны масіў з ітэратарам і падтрымкай семантыкі перамяшчэння.
 template <typename T>
 class VectorContainer
 {
 public:
+    // Шаблонны паслядоўны ітэратар для абыходу элементаў кантэйнера.
     template <typename U>
     class BasicIterator
     {
-        U* p_; // Указальнік на бягучы элемент
+        U* p_; // Указальнік на бягучы элемент.
 
     public:
         explicit BasicIterator(U* p = nullptr) : p_(p) {}
@@ -27,14 +28,16 @@ public:
     using ConstIterator = BasicIterator<const T>;
 
 private:
-    T* data_ = nullptr; // Указальнік на буфер элементаў
-    size_t size_ = 0;   // Бягучая колькасць элементаў
-    size_t cap_ = 0;    // Вылучаная ёмістасць буфера
+    T* data_ = nullptr; // Указальнік на дынамічны буфер элементаў.
+    size_t size_ = 0;   // Бягучая колькасць элементаў.
+    size_t cap_ = 0;    // Вылучаная ёмістасць буфера.
 
+    // Перавылучэнне памяці пры запаўненні буфера.
     void reserve(size_t new_cap);
 
 public:
     VectorContainer() = default;
+    // Забарона капіравання для бяспечнай працы з разумнымі ўказальнікамі.
     VectorContainer(const VectorContainer&) = delete;
     VectorContainer& operator=(const VectorContainer&) = delete;
 

@@ -4,6 +4,7 @@
 #include <sstream>
 #include <string>
 
+// Падлік колькасці сімвалаў у радку фармата UTF-8 без уліку байтаў працягу.
 inline size_t utf8_length(const std::string& s)
 {
     size_t n = 0;
@@ -13,6 +14,7 @@ inline size_t utf8_length(const std::string& s)
     return n;
 }
 
+// Выдаленне прабельных сімвалаў у пачатку і ў канцы радка.
 inline std::string trim(const std::string& s)
 {
     const char* ws = " \t\r\n";
@@ -23,6 +25,7 @@ inline std::string trim(const std::string& s)
     return s.substr(b, e - b + 1);
 }
 
+// Праверка непустога тэкставага поля, даўжыні і адсутнасці сімвала падзельніка.
 inline void check_text(const std::string& v, const std::string& field, size_t max_len)
 {
     if (v.empty())
@@ -33,6 +36,7 @@ inline void check_text(const std::string& v, const std::string& field, size_t ma
         throw ValidationException(field + ": Semicolon (';') is not permitted.");
 }
 
+// Пераўтварэнне радка ў цэлы лік з праверкай лішніх сімвалаў.
 inline int parse_int(const std::string& raw, const std::string& field)
 {
     std::string text = trim(raw);
@@ -45,6 +49,7 @@ inline int parse_int(const std::string& raw, const std::string& field)
     return v;
 }
 
+// Пераўтварэнне радка ў рэчаісны лік з праверкай карэктнасці запісу.
 inline double parse_double(const std::string& raw, const std::string& field)
 {
     std::string text = trim(raw);
@@ -57,6 +62,7 @@ inline double parse_double(const std::string& raw, const std::string& field)
     return v;
 }
 
+// Шаблонная праверка прыналежнасці значэння зададзенаму дыяпазону.
 template <typename T>
 void check_range(T v, T lo, T hi, const std::string& field)
 {
@@ -68,6 +74,7 @@ void check_range(T v, T lo, T hi, const std::string& field)
     }
 }
 
+// Фарматаванне рэчаіснага ліку з фіксаванай колькасцю знакаў пасля коскі.
 inline std::string format_double(double v, int precision)
 {
     std::ostringstream ss;

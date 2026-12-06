@@ -42,11 +42,13 @@ void Component::set_quantity(int value)
     quantity_ = value;
 }
 
+// Спіс назваў базавых рэдагуемых палёў для інтэрактыўнага меню.
 std::vector<std::string> Component::field_names() const
 {
     return {"Price ($)", "Quantity", "Product Name", "Manufacturer"};
 }
 
+// Абнаўленне базавага атрыбута тавару па яго парадкавым нумары.
 void Component::set_field(int field_no, const std::string& value)
 {
     switch (field_no)
@@ -59,6 +61,7 @@ void Component::set_field(int field_no, const std::string& value)
     }
 }
 
+// Выманне чарговага поля з патоку з раздзяляльнікам кропка з коскай.
 std::string read_token(std::istream& is, const std::string& field)
 {
     std::string token;
@@ -67,12 +70,14 @@ std::string read_token(std::istream& is, const std::string& field)
     return trim(token);
 }
 
+// Запіс агульных палёў камплектуючага ў тэкставы паток.
 void Component::serialize(std::ostream& os) const
 {
     os << id_ << ';' << article_ << ';' << name_ << ';' << manufacturer_ << ';'
        << format_double(price_, 2) << ';' << quantity_;
 }
 
+// Паслядоўнае чытанне і праверка агульных атрыбутаў з тэкставага патоку.
 void Component::deserialize(std::istream& is)
 {
     set_id(parse_int(read_token(is, "ID"), "ID"));
@@ -83,6 +88,7 @@ void Component::deserialize(std::istream& is)
     set_quantity(parse_int(read_token(is, "Quantity"), "Quantity"));
 }
 
+// Фарматаваны вывад загалоўка агульных слупкоў табліцы каталога.
 void Component::print_header(std::ostream& os) const
 {
     os << std::left << std::setw(6)  << "ID" 

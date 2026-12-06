@@ -8,6 +8,7 @@
 
 int main(int argc, char* argv[])
 {
+    // Ініцыялізацыя рабочага каталога даных і файла журналіравання.
     std::string dir = argc > 1 ? argv[1] : "data";
     Logger::set_file(dir + "/logs.txt");
     InventoryManager mgr(dir);
@@ -22,12 +23,14 @@ int main(int argc, char* argv[])
         else
             std::cout << UI::GREEN << "Database loaded successfully (" << mgr.size() << " records).\n" << UI::RESET;
 
+        // Выбар ролі карыстальніка для вызначэння даступных аперацый.
         std::cout << "\nSelect Authentication Role:\n";
         std::cout << "  [1] Administrator (Full Management)\n";
         std::cout << "  [2] General User (Read-only)\n";
         Role role = static_cast<Role>(cli::read_int("Role: ", 1, 2));
         Logger::set_role(role == Role::Admin ? "Administrator" : "StandardUser");
 
+        // Галоўны цыкл апрацоўкі каманд меню з лакальным перахопам памылак.
         while (true)
         {
             cli::print_menu(role);
@@ -67,6 +70,7 @@ int main(int argc, char* argv[])
             }
         }
 
+        // Прапанова захаваць змены перад выхадам пры наяўнасці мадыфікацый.
         if (role == Role::Admin && mgr.modified())
         {
             std::string ans = cli::read_line("Unsaved modifications exist. Save before exiting? (y/n): ");

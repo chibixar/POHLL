@@ -4,6 +4,7 @@ template <typename T>
 BinaryTree<T>::Node::Node(const T& value)
     : data(value), left(nullptr), right(nullptr) {}
 
+// Рэкурсіўнае глыбокае капіраванне паддрэва.
 template <typename T>
 typename BinaryTree<T>::Node* BinaryTree<T>::copyNode(const Node* node)
 {
@@ -14,6 +15,7 @@ typename BinaryTree<T>::Node* BinaryTree<T>::copyNode(const Node* node)
     return fresh;
 }
 
+// Рэкурсіўнае вызваленне памяці ўсіх вузлоў паддрэва.
 template <typename T>
 void BinaryTree<T>::clearNode(Node* node)
 {
@@ -25,6 +27,7 @@ void BinaryTree<T>::clearNode(Node* node)
     }
 }
 
+// Рэкурсіўная ўстаўка новага ключа з захаваннем уласцівасці ўпарадкаванасці.
 template <typename T>
 typename BinaryTree<T>::Node* BinaryTree<T>::insertNode(Node* node, const T& value, bool& added)
 {
@@ -43,11 +46,12 @@ typename BinaryTree<T>::Node* BinaryTree<T>::insertNode(Node* node, const T& val
     }
     else
     {
-        added = false;
+        added = false; // Дублікат ключа не дадаецца паўторна.
     }
     return node;
 }
 
+// Пошук вузла з найменшым ключом у левай галіне паддрэва.
 template <typename T>
 typename BinaryTree<T>::Node* BinaryTree<T>::findMin(Node* node) const
 {
@@ -56,6 +60,7 @@ typename BinaryTree<T>::Node* BinaryTree<T>::findMin(Node* node) const
     return node;
 }
 
+// Рэкурсіўнае выдаленне вузла па ключы з апрацоўкай трох выпадкаў нашчадкаў.
 template <typename T>
 typename BinaryTree<T>::Node* BinaryTree<T>::removeNode(Node* node, const T& value, bool& removed)
 {
@@ -76,6 +81,7 @@ typename BinaryTree<T>::Node* BinaryTree<T>::removeNode(Node* node, const T& val
     else
     {
         removed = true;
+        // Выпадак адсутнасці левага або правага паддрэва.
         if (!node->left)
         {
             Node* rightChild = node->right;
@@ -89,6 +95,7 @@ typename BinaryTree<T>::Node* BinaryTree<T>::removeNode(Node* node, const T& val
             return leftChild;
         }
 
+        // Замена выдаляемага вузла найменшым элементам правага паддрэва.
         Node* successor = findMin(node->right);
         node->data = successor->data;
         node->right = removeNode(node->right, successor->data, removed);
@@ -96,6 +103,7 @@ typename BinaryTree<T>::Node* BinaryTree<T>::removeNode(Node* node, const T& val
     return node;
 }
 
+// Рэкурсіўны бінарны пошук вузла па зададзеным значэнні.
 template <typename T>
 const typename BinaryTree<T>::Node* BinaryTree<T>::findNode(const Node* node, const T& value) const
 {
@@ -105,6 +113,7 @@ const typename BinaryTree<T>::Node* BinaryTree<T>::findNode(const Node* node, co
     return node;
 }
 
+// Гарызантальны іерархічны вывад структуры дрэва з водступамі па ўзроўнях.
 template <typename T>
 void BinaryTree<T>::printSideways(const Node* node, int level, std::ostream& os) const
 {
@@ -114,6 +123,7 @@ void BinaryTree<T>::printSideways(const Node* node, int level, std::ostream& os)
     printSideways(node->left, level + 1, os);
 }
 
+// Сіметрычны абыход дрэва для вываду элементаў па ўзрастанні ключоў.
 template <typename T>
 void BinaryTree<T>::printInOrder(const Node* node, std::ostream& os) const
 {

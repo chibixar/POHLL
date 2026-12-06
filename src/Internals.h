@@ -1,10 +1,11 @@
 #pragma once
 #include "Component.h"
 
+// Прамежкавы клас унутраных камплектуючых з паказчыкам цеплавыдзялення.
 class InternalHardware : public Component
 {
 protected:
-    int tdp_ = 65;
+    int tdp_ = 65; // Разліковая цеплавая магутнасць у ватах.
 
 public:
     Department department() const override { return Department::Internal; }
@@ -19,9 +20,10 @@ public:
     void print_row(std::ostream& os) const override;
 };
 
+// Канкрэтны клас цэнтральнага працэсара з базавай тактавай частатой.
 class Processor : public InternalHardware
 {
-    int clock_mhz_ = 3500;
+    int clock_mhz_ = 3500; // Тактавая частата працэсара ў мегагерцах.
 
 public:
     int clock_mhz() const { return clock_mhz_; }
@@ -38,9 +40,10 @@ public:
     std::unique_ptr<Component> clone() const override;
 };
 
+// Канкрэтны клас модуля аператыўнай памяці з аб'ёмам у гігабайтах.
 class RAM : public InternalHardware
 {
-    int capacity_gb_ = 16;
+    int capacity_gb_ = 16; // Аб'ём модуля памяці ў гігабайтах.
 
 public:
     int capacity_gb() const { return capacity_gb_; }

@@ -4,23 +4,25 @@
 #include <iomanip>
 #include <string>
 
-// Шаблоннае бінарнае дрэва пошуку для хуткага пошуку элементаў
+// Шаблоннае бінарнае дрэва пошуку для хуткага доступу да элементаў па ключы.
 template <typename T>
 class BinaryTree
 {
 private:
+    // Унутраная структура вузла дрэва.
     struct Node
     {
-        T data;      // Даныя вузла
-        Node* left;  // Левае паддрэва
-        Node* right; // Правае паддрэва
+        T data;      // Даныя вузла.
+        Node* left;  // Указальнік на левае паддрэва.
+        Node* right; // Указальнік на правае паддрэва.
 
         explicit Node(const T& value);
     };
 
-    Node* root = nullptr; // Корань дрэва
-    int count = 0;        // Колькасць вузлоў
+    Node* root = nullptr; // Корань бінарнага дрэва.
+    int count = 0;        // Агульная колькасць вузлоў у дрэве.
 
+    // Рэкурсіўныя дапаможныя метады працы з паддрэвамі.
     Node* copyNode(const Node* node);
     void clearNode(Node* node);
     Node* insertNode(Node* node, const T& value, bool& added);
