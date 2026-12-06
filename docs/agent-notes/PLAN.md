@@ -19,7 +19,7 @@ Full refactoring and report assembly for `KURSACH` are **complete**. `main.pdf` 
   - `refs.yml`: 9 Hayagriva entries rendered with `bsuir-core` Belarusian CSL.
   - `05-appendices.typ`:
     - A4 separator cover sheet before each graphical appendix (Дадатак А, Б, В), followed by clean drawing sheets (`font: "GOST type A"`):
-      - Дадатак А (A1 landscape, `ПД1`): redesigned UML class diagram (`drawings/classes.typ`, 18 classes, exception constructors, `BinaryTree` self-arrow, 13 inheritance arrows, 0 crossings).
+      - Дадатак А (A1 landscape, `ПД1`): full GOST UML class diagram (`drawings/classes.typ`, all 29 program types including `BasicIterator<U>`, `Node`, `SkuRecord`, `CategoryInfo`, `EndOfInput`, and `Department`/`SortKey`/`Role` enums; orthogonal inheritance, composition, association, and dependency arrows; 0 crossings, 0 overlaps).
       - Дадатак Б (A2 portrait, `ПД2`): `InventoryManager::load_all` flowchart (`drawings/load-all-flow.{json,typ}`, 1 connector pair `А`).
       - Дадатак В (A2 portrait, `ПД3`): `BinaryTree::removeNode` flowchart (`drawings/remove-node-flow.{json,typ}`, 0 connectors).
     - Дадатак Г: full program source listings (`listings.typ` — all 24 `src/*.{h,tpp,cpp}` files at `10pt`).

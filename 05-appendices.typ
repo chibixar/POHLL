@@ -22,7 +22,7 @@
   doc-code: [БДУІР КР 6-05-0611-05 316 ПД1],
   title: [Дыяграма класаў],
 )[
-  #align(center + horizon, diagram(scale: 120%))
+  #align(center + horizon, diagram(scale: 118%))
 ]
 
 // === ДАДАТАК Б ===
