@@ -32,7 +32,7 @@
 #course-drawing(
   paper: "a2",
   grid: true,
-  grid-step: (62mm, 31mm),
+  grid-step: (62mm, 33mm),
   grid-subrows: false,
   grid-row-align: "center",
   grid-origin-align: true,
@@ -46,9 +46,9 @@
 #appendix[Схема алгарытму выдалення вузла дрэва] <app-remove-node-flow>
 
 #course-drawing(
-  paper: "a2",
+  paper: "a3",
   grid: true,
-  grid-step: (62mm, 31mm),
+  grid-step: (63mm, 26.8mm),
   grid-subrows: false,
   grid-row-align: "center",
   grid-origin-align: true,
@@ -80,7 +80,7 @@
     ([], [], []),
     ([БДУІР КР 6-05-0611-05 316 ПД2], [Схема алгарытму метаду load_all], [А2]),
     ([], [], []),
-    ([БДУІР КР 6-05-0611-05 316 ПД3], [Схема алгарытму метаду removeNode], [А2]),
+    ([БДУІР КР 6-05-0611-05 316 ПД3], [Схема алгарытму метаду removeNode], [А3]),
     ([], [], []),
     vedomost-section[Тэкставыя дакументы],
     ([], [], []),

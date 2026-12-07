@@ -14,10 +14,12 @@
     connector: blocks.connector,
   )
   let grid-cfg = data.at("grid", default: none)
+  let unit = if grid-cfg != none { grid-cfg.at("unit", default: 20) * 1mm } else { 20mm }
   let grid = if grid-cfg != none {
     blocks.grid-layout(
       col-step: grid-cfg.colStep * 1mm,
       row-step: grid-cfg.rowStep * 1mm,
+      unit: unit,
     )
   } else { none }
 
@@ -47,11 +49,15 @@
   for item in data.nodes {
     assert(item.id not in nodes, message: "Duplicate node ID: " + item.id)
     let (nx, ny) = resolve-xy(item)
-    nodes.insert(item.id, constructors.at(item.kind)(
-      nx,
-      ny,
-      content(item.text, emphasis: item.at("emphasis", default: none)),
-    ))
+    let body = content(item.text, emphasis: item.at("emphasis", default: none))
+    let built = if item.kind == "connector" {
+      blocks.connector(nx, ny, body, diameter: unit / 2)
+    } else if item.kind == "terminal" {
+      blocks.terminal(nx, ny, body, width: 2 * unit, height: unit / 2)
+    } else {
+      constructors.at(item.kind)(nx, ny, body, width: 2 * unit, height: unit)
+    }
+    nodes.insert(item.id, built)
   }
   let port-point(point) = blocks.port(nodes.at(point.node), point.side)
   let junctions = (:)
@@ -153,7 +159,10 @@
   blocks.scheme(
     width: w,
     height: h,
+    font: data.canvas.at("font", default: "GOST type A"),
     text-size: data.canvas.textSize * 1pt,
+    stroke: data.canvas.at("stroke", default: 0.45) * 1pt,
+    arrow-size: data.canvas.at("arrowSize", default: 2.2) * 1mm,
     debug: debug,
     grid-step: if grid-cfg != none { (grid-cfg.colStep * 1mm, grid-cfg.rowStep * 1mm) } else { none },
     ..items,
