@@ -55,7 +55,7 @@ template <typename T>
 void VectorContainer<T>::insert(size_t index, T value)
 {
     if (index > size_)
-        throw std::out_of_range("VectorContainer::insert: индекс вне диапазона");
+        throw std::out_of_range("VectorContainer::insert: index out of range");
     if (size_ == cap_)
         reserve(cap_ == 0 ? 8 : cap_ * 2);
     for (size_t i = size_; i > index; --i)
@@ -69,7 +69,7 @@ template <typename T>
 T VectorContainer<T>::erase(size_t index)
 {
     if (index >= size_)
-        throw std::out_of_range("VectorContainer::erase: индекс вне диапазона");
+        throw std::out_of_range("VectorContainer::erase: index out of range");
     T removed = std::move(data_[index]);
     for (size_t i = index; i + 1 < size_; ++i)
         data_[i] = std::move(data_[i + 1]);
@@ -81,14 +81,14 @@ T VectorContainer<T>::erase(size_t index)
 template <typename T>
 T& VectorContainer<T>::operator[](size_t i)
 {
-    if (i >= size_) throw std::out_of_range("VectorContainer: индекс вне диапазона");
+    if (i >= size_) throw std::out_of_range("VectorContainer: index out of range");
     return data_[i];
 }
 
 template <typename T>
 const T& VectorContainer<T>::operator[](size_t i) const
 {
-    if (i >= size_) throw std::out_of_range("VectorContainer: индекс вне диапазона");
+    if (i >= size_) throw std::out_of_range("VectorContainer: index out of range");
     return data_[i];
 }
 

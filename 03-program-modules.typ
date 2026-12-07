@@ -19,11 +19,11 @@ item -- унікальны ўказальнік на новы кампанент
 
 Прамежкавыя даныя метаду:
 
-#text("categories_") -- адлюстраванне загружаных катэгорый, тып #text("std::map<int, CategoryInfo>");
+#text("categories_") -- адлюстраванне загружаных катэгорый, тып #text("std::map<int, CategoryInfo>")\;
 
-#text("sku_tree_") -- бінарнае дрэва пошуку артыкулаў, тып #text("BinaryTree<SkuRecord>");
+#text("sku_tree_") -- бінарнае дрэва пошуку артыкулаў, тып #text("BinaryTree<SkuRecord>")\;
 
-#text("items_") -- кантэйнер кампанентаў, тып #text("VectorContainer<std::unique_ptr<Component>>");
+#text("items_") -- кантэйнер кампанентаў, тып #text("VectorContainer<std::unique_ptr<Component>>")\;
 
 cmd -- указальнік на каманду дадання, тып #text("std::unique_ptr<Command>").
 
