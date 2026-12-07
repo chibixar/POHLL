@@ -54,23 +54,23 @@
     { "id": "r7", "points": [{ "node": "cat-loop", "side": "bottom" }, { "node": "cat-empty", "side": "top" }], "arrow": true },
     { "id": "r8", "points": [{ "node": "cat-loop", "side": "left" }, { "colTrack": 0.52, "rowTrack": "F" }, { "colTrack": 0.52, "rowTrack": 0.62 }, { "colTrack": 4, "rowTrack": 0.62 }, { "node": "cat-iter", "side": "top" }], "arrow": true },
     { "id": "r9", "points": [{ "node": "cat-empty", "side": "bottom" }, { "node": "split-cat", "side": "top" }], "arrow": true },
-    { "id": "r10", "points": [{ "node": "cat-empty", "side": "right" }, { "colTrack": 2.48, "rowTrack": "G" }], "arrow": false },
+    { "id": "r10", "points": [{ "node": "cat-empty", "side": "right" }, { "colTrack": 2.45, "rowTrack": "G" }], "arrow": false },
     { "id": "r11", "points": [{ "node": "split-cat", "side": "bottom" }, { "node": "cat-short", "side": "top" }], "arrow": true },
     { "id": "r12", "points": [{ "node": "cat-short", "side": "bottom" }, { "node": "fill-info", "side": "top" }], "arrow": true },
     { "id": "r13", "points": [{ "node": "cat-short", "side": "right" }, { "colTrack": 2, "rowTrack": "J" }, { "node": "cat-catch", "side": "top" }], "arrow": true },
     { "id": "r14", "points": [{ "node": "fill-info", "side": "bottom" }, { "node": "cat-create", "side": "top" }], "arrow": true },
     { "id": "r15", "points": [{ "node": "cat-create", "side": "bottom" }, { "node": "cat-store", "side": "top" }], "arrow": true },
-    { "id": "r16", "points": [{ "node": "cat-store", "side": "bottom" }, { "colTrack": 1, "rowTrack": 12.5 }, { "colTrack": 2.48, "rowTrack": 12.5 }, { "colTrack": 2.48, "rowTrack": 5.5 }, { "junction": "j-cat-loop" }], "arrow": true },
-    { "id": "r17", "points": [{ "node": "cat-catch", "side": "bottom" }, { "colTrack": 2, "rowTrack": 10.5 }, { "colTrack": 2.48, "rowTrack": 10.5 }], "arrow": false },
+    { "id": "r16", "points": [{ "node": "cat-store", "side": "bottom" }, { "colTrack": 1, "rowTrack": 12.5 }, { "colTrack": 2.45, "rowTrack": 12.5 }, { "colTrack": 2.45, "rowTrack": 5.5 }, { "junction": "j-cat-loop" }], "arrow": true },
+    { "id": "r17", "points": [{ "node": "cat-catch", "side": "bottom" }, { "colTrack": 2, "rowTrack": 10.5 }, { "colTrack": 2.45, "rowTrack": 10.5 }], "arrow": false },
 
     { "id": "r18", "points": [{ "node": "cat-iter", "side": "bottom" }, { "node": "open-file", "side": "top" }], "arrow": true },
     { "id": "r19", "points": [{ "node": "cat-iter", "side": "right" }, { "node": "rebuild", "side": "left" }], "arrow": true },
     { "id": "r20", "points": [{ "node": "open-file", "side": "bottom" }, { "node": "file-fail", "side": "top" }], "arrow": true },
     { "id": "r21", "points": [{ "node": "file-fail", "side": "left" }, { "colTrack": 3, "rowTrack": "F" }, { "node": "log-nf", "side": "top" }], "arrow": true },
-    { "id": "r22", "points": [{ "node": "log-nf", "side": "bottom" }, { "colTrack": 3, "rowTrack": 7.5 }, { "colTrack": 2.62, "rowTrack": 7.5 }, { "colTrack": 2.62, "rowTrack": 3.5 }, { "junction": "j-cat-iter" }], "arrow": true },
+    { "id": "r22", "points": [{ "node": "log-nf", "side": "bottom" }, { "colTrack": 3, "rowTrack": 7.5 }, { "colTrack": 2.53, "rowTrack": 7.5 }, { "colTrack": 2.53, "rowTrack": 3.5 }, { "junction": "j-cat-iter" }], "arrow": true },
     { "id": "r23", "points": [{ "node": "file-fail", "side": "bottom" }, { "node": "init-line", "side": "top" }], "arrow": true },
     { "id": "r24", "points": [{ "node": "init-line", "side": "bottom" }, { "node": "line-loop", "side": "top" }], "arrow": true },
-    { "id": "r25", "points": [{ "node": "line-loop", "side": "left" }, { "colTrack": 2.62, "rowTrack": "H" }, { "colTrack": 2.62, "rowTrack": 7.5 }], "arrow": false },
+    { "id": "r25", "points": [{ "node": "line-loop", "side": "left" }, { "colTrack": 2.53, "rowTrack": "H" }, { "colTrack": 2.53, "rowTrack": 7.5 }], "arrow": false },
     { "id": "r26", "points": [{ "node": "line-loop", "side": "bottom" }, { "node": "inc-line", "side": "top" }], "arrow": true },
     { "id": "r27", "points": [{ "node": "inc-line", "side": "bottom" }, { "node": "line-empty", "side": "top" }], "arrow": true },
     { "id": "r28", "points": [{ "node": "line-empty", "side": "bottom" }, { "node": "item-create", "side": "top" }], "arrow": true },
@@ -143,7 +143,7 @@
         { "x": 2.5, "y": 448 },
         { "x": 12, "y": 448 }
       ],
-      "text": "Этап 1 – загрузка маніфеста categories.txt:\n– Палі радка раздзяляюцца сімвалам «;» (id; назва; файл).\n– Некарэктныя радкі (parts.size() < 3, памылка parse_int\n  або невядомы id у ComponentFactory::create) выкідваюць\n  InventoryException, павялічваюць лічыльнік bad і прапускаюцца.\n– Карэктныя катэгорыі захоўваюцца ў categories_ па ключы info.id.\n– Калі categories.txt не адкрываецца, метад выкідвае\n  FileException (пераход па злучальніку А да завяршэння)."
+      "text": "Апрацоўка маніфеста categories.txt:\nпалі радка раздзяляюцца сімвалам «;» (id, назва, файл).\nНекарэктныя радкі (parts.size() < 3, памылка parse_int\nабо невядомы id у ComponentFactory::create) выкідваюць\nInventoryException, павялічваюць bad і прапускаюцца.\nКарэктныя катэгорыі захоўваюцца ў categories_ па info.id.\nПры памылцы адкрыцця файла выкідваецца FileException\n(пераход па злучальніку А да завяршэння метаду)."
     }
   ]
 }
