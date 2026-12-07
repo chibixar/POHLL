@@ -30,10 +30,15 @@
 
 #course-drawing(
   paper: "a2",
+  grid: true,
+  grid-step: (63mm, 31mm),
+  grid-subrows: false,
+  grid-row-align: "center",
+  grid-origin-align: true,
   doc-code: [БДУІР КР 6-05-0611-05 316 ПД2],
   title: [Схема алгарытму загрузкі каталога],
 )[
-  #align(center + horizon, scale(102%, reflow: true, load-all-flow()))
+  #load-all-flow()
 ]
 
 // === ДАДАТАК В ===
@@ -41,10 +46,15 @@
 
 #course-drawing(
   paper: "a2",
+  grid: true,
+  grid-step: (63mm, 31mm),
+  grid-subrows: false,
+  grid-row-align: "center",
+  grid-origin-align: true,
   doc-code: [БДУІР КР 6-05-0611-05 316 ПД3],
   title: [Схема алгарытму выдалення вузла дрэва],
 )[
-  #align(center + horizon, scale(142%, reflow: true, remove-node-flow()))
+  #remove-node-flow()
 ]
 
 // === ДАДАТАК Г ===

@@ -1,7 +1,7 @@
 // Shared renderer for JSON flowchart models using bsuir-core/src/block-schemes/lib.typ.
 #import "../bsuir-core/src/block-schemes/lib.typ" as bsuir-blocks
 
-#let draw-flowchart(data, blocks: bsuir-blocks) = {
+#let draw-flowchart(data, blocks: bsuir-blocks, debug: false) = {
   assert(data.version == 1, message: "Unsupported flowchart version")
   let constructors = (
     terminal: blocks.terminal,
@@ -13,6 +13,14 @@
     "loop-end": blocks.loop-end,
     connector: blocks.connector,
   )
+  let grid-cfg = data.at("grid", default: none)
+  let grid = if grid-cfg != none {
+    blocks.grid-layout(
+      col-step: grid-cfg.colStep * 1mm,
+      row-step: grid-cfg.rowStep * 1mm,
+    )
+  } else { none }
+
   let content(body, emphasis: none) = {
     for (index, line) in body.split("\n").enumerate() {
       if index > 0 { linebreak() }
@@ -24,25 +32,58 @@
       } else { text(line) }
     }
   }
+  let resolve-xy(item) = {
+    if "cell" in item {
+      assert(grid != none, message: "Node uses cell but flowchart has no grid section")
+      let (cx, cy) = (grid.cell)(item.cell.col, item.cell.row)
+      let dx = item.at("dx", default: 0) * 1mm
+      let dy = item.at("dy", default: 0) * 1mm
+      (cx + dx, cy + dy)
+    } else {
+      (item.position.x * 1mm, item.position.y * 1mm)
+    }
+  }
   let nodes = (:)
   for item in data.nodes {
     assert(item.id not in nodes, message: "Duplicate node ID: " + item.id)
+    let (nx, ny) = resolve-xy(item)
     nodes.insert(item.id, constructors.at(item.kind)(
-      item.position.x * 1mm,
-      item.position.y * 1mm,
+      nx,
+      ny,
       content(item.text, emphasis: item.at("emphasis", default: none)),
     ))
   }
   let port-point(point) = blocks.port(nodes.at(point.node), point.side)
   let junctions = (:)
   for item in data.at("junctions", default: ()) {
-    let anchor = if "anchor" in item { port-point(item.anchor) } else { (0mm, 0mm) }
-    junctions.insert(item.id, (anchor.at(0) + item.position.x * 1mm, anchor.at(1) + item.position.y * 1mm))
+    let pt = if "colTrack" in item or "rowTrack" in item {
+      assert(grid != none, message: "Junction uses track but flowchart has no grid section")
+      let x = if "colTrack" in item { (grid.col-track)(item.colTrack) }
+        else if "anchor" in item { port-point(item.anchor).at(0) }
+        else { item.position.x * 1mm }
+      let y = if "rowTrack" in item { (grid.row-track)(item.rowTrack) }
+        else if "anchor" in item { port-point(item.anchor).at(1) }
+        else { item.position.y * 1mm }
+      (x + item.at("dx", default: 0) * 1mm, y + item.at("dy", default: 0) * 1mm)
+    } else {
+      let anchor = if "anchor" in item { port-point(item.anchor) } else { (0mm, 0mm) }
+      (anchor.at(0) + item.position.x * 1mm, anchor.at(1) + item.position.y * 1mm)
+    }
+    junctions.insert(item.id, pt)
   }
   let route-point(point) = {
     if "junction" in point { junctions.at(point.junction) }
     else if "node" in point { port-point(point) }
-    else {
+    else if "colTrack" in point or "rowTrack" in point {
+      assert(grid != none, message: "Route point uses track but flowchart has no grid section")
+      let x = if "colTrack" in point { (grid.col-track)(point.colTrack) }
+        else if "alignX" in point { nodes.at(point.alignX).x }
+        else { point.at("x", default: 0) * 1mm }
+      let y = if "rowTrack" in point { (grid.row-track)(point.rowTrack) }
+        else if "alignY" in point { nodes.at(point.alignY).y }
+        else { point.at("y", default: 0) * 1mm }
+      (x + point.at("dx", default: 0) * 1mm, y + point.at("dy", default: 0) * 1mm)
+    } else {
       let x = if "alignX" in point { nodes.at(point.alignX).x } else { 0mm }
       let y = if "alignY" in point { nodes.at(point.alignY).y } else { 0mm }
       (x + point.x * 1mm, y + point.y * 1mm)
@@ -103,11 +144,18 @@
       height: item.height * 1mm,
     )
   }
+  let (w, h) = if grid != none and "cols" in grid-cfg and "rows" in grid-cfg {
+    (grid.size)(grid-cfg.cols, grid-cfg.rows)
+  } else {
+    (data.canvas.width * 1mm, data.canvas.height * 1mm)
+  }
   set text(hyphenate: false)
   blocks.scheme(
-    width: data.canvas.width * 1mm,
-    height: data.canvas.height * 1mm,
+    width: w,
+    height: h,
     text-size: data.canvas.textSize * 1pt,
+    debug: debug,
+    grid-step: if grid-cfg != none { (grid-cfg.colStep * 1mm, grid-cfg.rowStep * 1mm) } else { none },
     ..items,
   )
 }
