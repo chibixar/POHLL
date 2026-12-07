@@ -11,6 +11,7 @@
   author: [Мінкевіч],
   reviewer: [Кавальчук],
   group: [ЭВМ, гр. 550503],
+  lit: [Т],
 )
 
 // === ДАДАТАК А ===
@@ -31,7 +32,7 @@
 #course-drawing(
   paper: "a2",
   grid: true,
-  grid-step: (63mm, 31mm),
+  grid-step: (62mm, 31mm),
   grid-subrows: false,
   grid-row-align: "center",
   grid-origin-align: true,
@@ -47,7 +48,7 @@
 #course-drawing(
   paper: "a2",
   grid: true,
-  grid-step: (63mm, 31mm),
+  grid-step: (62mm, 31mm),
   grid-subrows: false,
   grid-row-align: "center",
   grid-origin-align: true,

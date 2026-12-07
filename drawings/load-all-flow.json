@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "grid": { "colStep": 63, "rowStep": 31, "cols": 6, "rows": 16 },
+  "grid": { "colStep": 62, "rowStep": 31, "cols": 6, "rows": 16 },
   "canvas": { "textSize": 7.5 },
   "nodes": [
     { "id": "start", "kind": "terminal", "cell": { "col": 1, "row": "A" }, "text": "Пачатак" },
@@ -52,7 +52,7 @@
     { "id": "r5", "points": [{ "node": "cat-fail", "side": "bottom" }, { "node": "init-state", "side": "top" }], "arrow": true },
     { "id": "r6", "points": [{ "node": "init-state", "side": "bottom" }, { "node": "cat-loop", "side": "top" }], "arrow": true },
     { "id": "r7", "points": [{ "node": "cat-loop", "side": "bottom" }, { "node": "cat-empty", "side": "top" }], "arrow": true },
-    { "id": "r8", "points": [{ "node": "cat-loop", "side": "left" }, { "colTrack": 0.58, "rowTrack": "F" }, { "colTrack": 0.58, "rowTrack": 0.65 }, { "colTrack": 4, "rowTrack": 0.65 }, { "node": "cat-iter", "side": "top" }], "arrow": true },
+    { "id": "r8", "points": [{ "node": "cat-loop", "side": "left" }, { "colTrack": 0.56, "rowTrack": "F" }, { "colTrack": 0.56, "rowTrack": 0.65 }, { "colTrack": 4, "rowTrack": 0.65 }, { "node": "cat-iter", "side": "top" }], "arrow": true },
     { "id": "r9", "points": [{ "node": "cat-empty", "side": "bottom" }, { "node": "split-cat", "side": "top" }], "arrow": true },
     { "id": "r10", "points": [{ "node": "cat-empty", "side": "right" }, { "colTrack": 2.48, "rowTrack": "G" }], "arrow": false },
     { "id": "r11", "points": [{ "node": "split-cat", "side": "bottom" }, { "node": "cat-short", "side": "top" }], "arrow": true },
@@ -93,7 +93,7 @@
     { "id": "l1", "anchor": { "node": "cat-fail", "side": "bottom" }, "position": { "x": 7, "y": 1 }, "width": 12, "text": "Не" },
     { "id": "l2", "anchor": { "node": "cat-fail", "side": "right" }, "position": { "x": 16, "y": -5 }, "width": 26, "text": "Так (throw)" },
     { "id": "l3", "anchor": { "node": "cat-loop", "side": "bottom" }, "position": { "x": 7, "y": 1 }, "width": 12, "text": "Так" },
-    { "id": "l4", "anchor": { "node": "cat-loop", "side": "left" }, "position": { "x": -5, "y": -5 }, "width": 10, "text": "Не" },
+    { "id": "l4", "anchor": { "node": "cat-loop", "side": "left" }, "position": { "x": -4, "y": -4.5 }, "width": 8, "text": "Не" },
     { "id": "l5", "anchor": { "node": "cat-empty", "side": "bottom" }, "position": { "x": 7, "y": 1 }, "width": 12, "text": "Не" },
     { "id": "l6", "anchor": { "node": "cat-empty", "side": "right" }, "position": { "x": 10, "y": -5 }, "width": 12, "text": "Так" },
     { "id": "l7", "anchor": { "node": "cat-short", "side": "bottom" }, "position": { "x": 7, "y": 1 }, "width": 12, "text": "Не" },
@@ -118,7 +118,7 @@
       "node": "vars",
       "side": "right",
       "gap": 8,
-      "width": 140,
+      "width": 132,
       "height": 46,
       "text": "Метад InventoryManager::load_all()\ncat, in – уваходныя патокі файлаў, тып std::ifstream.\nline – бягучы радок файла, тып std::string.\nline_no – нумар радка ў файле катэгорыі, тып int.\nparts – палі радка, тып std::vector<std::string>.\ninfo – звесткі пра катэгорыю, тып CategoryInfo.\nitem – створаны кампанент, тып std::unique_ptr<Component>.\nss – паток разбору радка, тып std::istringstream.\nbad – колькасць памылковых радкоў, тып size_t."
     },

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "grid": { "colStep": 63, "rowStep": 31, "cols": 6, "rows": 16 },
+  "grid": { "colStep": 62, "rowStep": 31, "cols": 6, "rows": 16 },
   "canvas": { "textSize": 8 },
   "nodes": [
     { "id": "start", "kind": "terminal", "cell": { "col": 3, "row": "B" }, "text": "Пачатак" },

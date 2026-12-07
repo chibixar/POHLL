@@ -3,8 +3,8 @@
 ## Repositories & Branches
 
 - Main project: `/home/chibixar/Documents/Arkadz/BSUIR/2/PNAYAVU/KURSACH` (branch `main`, local commits not pushed).
-- Linked library source: `/home/chibixar/Documents/Arkadz/BSUIR/slav_typst/bsuir-core` (HEAD `02ea026`: Belarusian i18n + localized `vedomost` + GOST zone-grid alignment for `drawing-sheet` and `block-schemes`).
-- Submodule `KURSACH/bsuir-core` is checked out at `02ea026`, while `.gitmodules` URL is set to `git@jiigle.dev:sit/bsuir-core.git` (ready for remote once pushed).
+- Linked library source: `/home/chibixar/Documents/Arkadz/BSUIR/slav_typst/bsuir-core` (HEAD `2a3ffe1`: Belarusian i18n + localized `vedomost` + GOST zone-grid alignment & `lit` for `drawing-sheet` and `block-schemes`).
+- Submodule `KURSACH/bsuir-core` is checked out at `2a3ffe1`, while `.gitmodules` URL is set to `git@jiigle.dev:sit/bsuir-core.git` (ready for remote once pushed).
 - Reference project (read-only): `/home/chibixar/Documents/Arkadz/BSUIR/slav_typst/pohll-courceproject-3sem-a64bd3d4`.
 
 ## Build & Verify Commands
@@ -28,7 +28,7 @@
 1. **Drawing font**: `bsuir-core` defaults `drawing-sheet` to `"Arial"`, which falls back on Linux. Always pass `font: "GOST type A"` to `drawing-sheet` and `vedomost` (matches reference PDF `GOSTTypeA` and renders Belarusian `і`, `ў` cleanly).
 2. **Appendix layout**: Every graphical appendix (`А`, `Б`, `В`) has a standalone A4 separator page (`#appendix[...]`) BEFORE `#course-drawing(...)`, followed by the clean A1/A2 drawing sheet with stamp (`ПД1`, `ПД2`, `ПД3`). `Ведамасць дакументаў` (`Д1`) sits at the end via `#vedomost(...)`.
 3. **Class diagram (`drawings/classes.typ`)**: Full 29-type GOST UML diagram covering all classes, structs (`InventoryException`, `FileException`, `ValidationException`, `NotFoundException`, `EndOfInput`, `SkuRecord`, `CategoryInfo`, `Node`), nested iterator (`BasicIterator<U>`), and `«enumeration»` boxes (`Department`, `SortKey`, `Role`), with abstract italic `Component` / `PeripheralDevice` / `InternalHardware` / `Command`, inheritance + composition + association + dependency arrows, `Node` self-association loop, 0 crossings, 0 overlaps, A1 landscape at `scale: 118%`.
-4. **Flowcharts (`drawings/load-all-flow.json`, `drawings/remove-node-flow.json`)**: Rendered 1:1 (no `scale()`) via `drawings/flowchart-renderer.typ` on `bsuir-core/src/block-schemes/lib.typ` using `grid-layout(col-step: 63mm, row-step: 31mm)` locked onto `drawing-sheet(paper: "a2", grid: true, grid-step: (63mm, 31mm), grid-subrows: false, grid-row-align: "center", grid-origin-align: true)` (`01`–`06` × `A`–`R`). Every block sits dead-center in its `(col, row)` zone cell in straight rows/columns. `load_all` has 1 connector pair (`А`); `removeNode` has 0 connectors.
+4. **Flowcharts (`drawings/load-all-flow.json`, `drawings/remove-node-flow.json`)**: Rendered 1:1 (no `scale()`) via `drawings/flowchart-renderer.typ` on `bsuir-core/src/block-schemes/lib.typ` using `grid-layout(col-step: 62mm, row-step: 31mm)` locked onto `drawing-sheet(paper: "a2", grid: true, grid-step: (62mm, 31mm), grid-subrows: false, grid-row-align: "center", grid-origin-align: true, lit: [Т])` (`01`–`06` × `A`–`R`, separated top/left axes with outward ticks). Every block sits dead-center in its `(col, row)` zone cell in straight rows/columns. `load_all` has 1 connector pair (`А`); `removeNode` has 0 connectors.
 5. **Typography & layout**:
    - `Уводзіны`: 1 page (p. 5); `1 Агляд літаратуры`: 2 pages (pp. 6--7).
    - `ЗМЕСТ`: `show outline.entry` sets `grid(align: left + bottom)` so top-level numbers align with headings.
