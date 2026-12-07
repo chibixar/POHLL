@@ -119,7 +119,7 @@
 }
 
 #let diagram(scale: 100%) = {
-  set text(font: ("Times New Roman", "Liberation Serif"), size: 9.75pt, fill: rgb("#000000"), lang: "be")
+  set text(font: ("GOST type A", "Times New Roman"), size: 10.5pt, fill: rgb("#000000"), lang: "be")
   set block(spacing: 0pt)
   let body = box(width: 1870pt, height: 915pt, {
     // =========================================================================

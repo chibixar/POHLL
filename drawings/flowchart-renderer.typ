@@ -141,14 +141,27 @@
     ))
   }
   for item in data.comments {
-    items += blocks.attached-comment(
-      nodes.at(item.node),
-      content(item.text),
-      side: item.side,
-      gap: item.gap * 1mm,
-      width: item.width * 1mm,
-      height: item.height * 1mm,
-    )
+    if "leader" in item {
+      let (cx, cy) = resolve-xy(item)
+      let pts = route-geometry(item.leader)
+      items.push(blocks.leader(..pts))
+      items.push(blocks.comment(
+        cx, cy,
+        content(item.text),
+        width: item.width * 1mm,
+        height: item.height * 1mm,
+        side: item.side,
+      ))
+    } else {
+      items += blocks.attached-comment(
+        nodes.at(item.node),
+        content(item.text),
+        side: item.side,
+        gap: item.gap * 1mm,
+        width: item.width * 1mm,
+        height: item.height * 1mm,
+      )
+    }
   }
   let (w, h) = if grid != none and "cols" in grid-cfg and "rows" in grid-cfg {
     (grid.size)(grid-cfg.cols, grid-cfg.rows)

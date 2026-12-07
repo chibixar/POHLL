@@ -12,10 +12,10 @@
     { "id": "greater", "kind": "decision", "cell": { "col": 2, "row": "E" }, "text": "Большае?\nnode\u2011>data\n< value" },
     { "id": "rec-right", "kind": "predefined", "cell": { "col": 3, "row": "F" }, "text": "ф. removeNode()\nВыдаленне ў правым\nпаддрэве node->right" },
     { "id": "found", "kind": "process", "cell": { "col": 2, "row": "F" }, "text": "Элемент знойдзены:\nremoved = true" },
-    { "id": "no-left", "kind": "decision", "cell": { "col": 2, "row": "G" }, "text": "Няма левага нашчадка\n!node->left" },
+    { "id": "no-left", "kind": "decision", "cell": { "col": 2, "row": "G" }, "text": "Няма левага\n!node->left" },
     { "id": "save-right", "kind": "process", "cell": { "col": 3, "row": "H" }, "text": "Захаваць нашчадка:\nrightChild = node->right" },
     { "id": "del-right", "kind": "predefined", "cell": { "col": 3, "row": "J" }, "text": "ф. delete()\nВызваліць вузел node" },
-    { "id": "no-right", "kind": "decision", "cell": { "col": 2, "row": "H" }, "text": "Няма правага нашчадка\n!node->right" },
+    { "id": "no-right", "kind": "decision", "cell": { "col": 2, "row": "H" }, "text": "Няма правага\n!node->right" },
     { "id": "save-left", "kind": "process", "cell": { "col": 1, "row": "J" }, "text": "Захаваць нашчадка:\nleftChild = node->left" },
     { "id": "del-left", "kind": "predefined", "cell": { "col": 1, "row": "K" }, "text": "ф. delete()\nВызваліць вузел node" },
     { "id": "find-min", "kind": "predefined", "cell": { "col": 2, "row": "J" }, "text": "ф. findMin()\nПераемнік successor\nз правага паддрэва" },
@@ -59,12 +59,12 @@
     { "id": "l8", "anchor": { "node": "no-left", "side": "right" }, "position": { "x": 10, "y": -5 }, "width": 12, "text": "Так" },
     { "id": "l9", "anchor": { "node": "no-right", "side": "bottom" }, "position": { "x": 6, "y": 0.3 }, "width": 12, "text": "Не" },
     { "id": "l10", "anchor": { "node": "no-right", "side": "left" }, "position": { "x": -10, "y": -5 }, "width": 12, "text": "Так" },
-    { "id": "l11", "anchor": { "node": "set-false", "side": "bottom" }, "position": { "x": 31, "y": 0.2 }, "width": 36, "text": "вярнуць nullptr" },
-    { "id": "l12", "anchor": { "node": "rec-left", "side": "bottom" }, "position": { "x": -15, "y": 0.2 }, "width": 28, "text": "вярнуць node" },
-    { "id": "l13", "anchor": { "node": "rec-right", "side": "bottom" }, "position": { "x": 31, "y": 0.2 }, "width": 32, "text": "вярнуць node" },
-    { "id": "l14", "anchor": { "node": "del-right", "side": "bottom" }, "position": { "x": 33, "y": 0.2 }, "width": 40, "text": "вярнуць rightChild" },
-    { "id": "l15", "anchor": { "node": "del-left", "side": "bottom" }, "position": { "x": -14, "y": 0.2 }, "width": 32, "text": "вярнуць leftChild" },
-    { "id": "l16", "anchor": { "node": "rec-succ", "side": "bottom" }, "position": { "x": 16, "y": 0.2 }, "width": 30, "text": "вярнуць node" }
+    { "id": "l11", "anchor": { "node": "set-false", "side": "bottom" }, "position": { "x": 31, "y": -0.5 }, "width": 36, "text": "вярнуць nullptr" },
+    { "id": "l12", "anchor": { "node": "rec-left", "side": "bottom" }, "position": { "x": -15, "y": -0.5 }, "width": 24, "text": "вярнуць node" },
+    { "id": "l13", "anchor": { "node": "rec-right", "side": "bottom" }, "position": { "x": 31, "y": -0.5 }, "width": 32, "text": "вярнуць node" },
+    { "id": "l14", "anchor": { "node": "del-right", "side": "bottom" }, "position": { "x": 33, "y": -0.5 }, "width": 40, "text": "вярнуць rightChild" },
+    { "id": "l15", "anchor": { "node": "del-left", "side": "bottom" }, "position": { "x": -14, "y": -0.5 }, "width": 26, "text": "вярнуць leftChild" },
+    { "id": "l16", "anchor": { "node": "rec-succ", "side": "bottom" }, "position": { "x": 18, "y": -0.5 }, "width": 30, "text": "вярнуць node" }
   ],
   "comments": [
     {
@@ -73,7 +73,7 @@
       "side": "right",
       "gap": 6,
       "width": 126,
-      "height": 42,
+      "height": 36,
       "text": "Метад BinaryTree::removeNode()\nnode – бягучы вузел паддрэва, тып Node*.\nvalue – шуканае значэнне, тып T&.\nremoved – прыкмета выдалення, тып bool&.\nleftChild, rightChild – нашчадкі вузла, тып Node*.\nsuccessor – мінімальны вузел правага паддрэва, тып Node*.\nВых. – корань паддрэва пасля выдалення, тып Node*."
     },
     {
