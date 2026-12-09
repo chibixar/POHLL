@@ -2,7 +2,7 @@
 
 ## Assignment
 
-«Інфармацыйная сістэма па продажы камп'ютарных камплектуючых», semester 3 of «Праграмаванне на мовах высокага ўзроўню» at БДУІР, ФКСіС, кафедра ЭВМ. Student Мінкевіч А. С., group **550503**. Supervisor and consultant А. М. Кавальчук. Document code: `БДУІР КР 6-05-0611-05 316 ПЗ` (drawings `ПД1`--`ПД3`, document list `Д1`).
+«Інфармацыйная сістэма па продажы камп'ютарных камплектуючых», semester 3 of «Праграмаванне на мовах высокага ўзроўню» at БДУІР, ФКСіС, кафедра ЭВМ. Student Мінкевіч А. С., group **550503**. Supervisor and consultant А. М. Кавальчук. Document code: `БДУІР КР 6-05-0611-05 315 ПЗ` (drawings `ПД1`--`ПД3`, document list `Д1`).
 
 ## Page budget & structure
 

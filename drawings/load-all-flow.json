@@ -36,7 +36,7 @@
     { "id": "rebuild", "kind": "predefined", "cell": { "col": 6, "row": "D" }, "text": "ф. rebuild_tree()\nПерабудова sku_tree_" },
     { "id": "set-mod", "kind": "process", "cell": { "col": 6, "row": "E" }, "text": "Прысвоіць значэнне\nmodified_ = false" },
     { "id": "log-ok", "kind": "predefined", "cell": { "col": 6, "row": "F" }, "text": "ф. Logger::log()\nКаталог загружаны" },
-    { "id": "conn-a-in", "kind": "connector", "cell": { "col": 5, "row": "G" }, "text": "А" },
+    { "id": "conn-a-in", "kind": "connector", "cell": { "col": 5, "row": "F" }, "text": "А" },
     { "id": "finish", "kind": "terminal", "cell": { "col": 6, "row": "G" }, "text": "Канец" }
   ],
   "junctions": [
@@ -87,7 +87,7 @@
     { "id": "r38", "points": [{ "node": "rebuild", "side": "bottom" }, { "node": "set-mod", "side": "top" }], "arrow": true },
     { "id": "r39", "points": [{ "node": "set-mod", "side": "bottom" }, { "node": "log-ok", "side": "top" }], "arrow": true },
     { "id": "r40", "points": [{ "node": "log-ok", "side": "bottom" }, { "node": "finish", "side": "top" }], "arrow": true },
-    { "id": "r41", "points": [{ "node": "conn-a-in", "side": "right" }, { "node": "finish", "side": "left" }], "arrow": true }
+    { "id": "r41", "points": [{ "node": "conn-a-in", "side": "bottom" }, { "colTrack": 5, "rowTrack": 6.6 }, { "colTrack": 6, "rowTrack": 6.6 }], "arrow": false }
   ],
   "labels": [
     { "id": "l1", "anchor": { "node": "cat-fail", "side": "bottom" }, "position": { "x": 7, "y": 1 }, "width": 12, "text": "Не" },

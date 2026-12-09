@@ -124,6 +124,18 @@
   [07.11.2026 18:32], [Карыстальнік], [Фарміраванне справаздачы inventory_report.txt],
 ) <tab-logs>
 
+Асноўным сховішчам аб'ектаў каталога ў праграме выступае ўласны шаблонны кантэйнер VectorContainer, аб'яўлены ў загалоўкавым файле VectorContainer.h. Кантэйнер рэалізуе дынамічны масіў з падтрымкай семантыкі перамяшчэння, забаронай капіравання і ўласным паслядоўным ітэратарам BasicIterator. Ніжэй прыведзены зыходны код загалоўкавага файла VectorContainer.h:
+
+#block(width: 100%, breakable: true, above: 6pt, below: 6pt, {
+  set par(first-line-indent: 0pt, justify: false, leading: 0.35em)
+  show raw: set text(font: ("Consolas", "DejaVu Sans Mono", "Liberation Mono"), size: 9pt)
+  raw(read("src/VectorContainer.h"), lang: "cpp", block: true)
+})
+
+Рэалізацыя метадаў шаблона вынесена ў файл VectorContainer.tpp, які падключаецца ў канцы VectorContainer.h і выконвае перавылучэнне буфера, перамяшчэнне, даданне, устаўку і выдаленне элементаў з кантролем межаў, а таксама працу ітэратараў. Загалоўкавы файл Command.h падключае VectorContainer.h і Component.h, уводзіць псеўданім Items для захоўвання разумных указальнікаў на кампаненты і перадае спасылку на кантэйнер у класы AddCommand, RemoveCommand і EditCommand для выканання і адмены аперацый.
+
+Файлы InventoryManager.h і InventoryManager.cpp захоўваюць каталог у полі #text("items_") тыпу Items і звязваюць кантэйнер з файламі даных: пры загрузцы запаўняюць яго з файла categories.txt і файлаў катэгорый (mice.txt, keyboards.txt, monitors.txt, processors.txt, ram.txt) праз ComponentFactory, пры захаванні серыялізуюць элементы назад у файлы катэгорый, а пры фарміраванні справаздачы абыходзяць кантэйнер для запісу файла #text("inventory_report.txt"). Пры перабудове індэкса ў файле tree.h элементы #text("items_") перадаюцца ў бінарнае дрэва пошуку BinaryTree, а модулі ConsoleUI.cpp і main.cpp звяртаюцца да даных кантэйнера апасродкавана праз метады InventoryManager.
+
 == Распрацоўка дыяграмы класаў
 
 Дыяграма класаў прыкладання прыведзена ў дадатку @app-class-diagram.
