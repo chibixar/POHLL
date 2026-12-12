@@ -8,7 +8,7 @@
     inset: (x: 4pt, y: 4.5pt),
     stroke: 0.5pt,
     align: (col, row) => if row == 0 or not left-cols.contains(col) { center + horizon } else { left + horizon },
-    table.header(repeat: true, ..head.map(h => text(size: size)[*#h*])),
+    table.header(repeat: true, ..head.map(h => text(size: size, hyphenate: false)[*#h*])),
     ..rows.pos().map(r => text(size: size, r))
   ),
   caption: caption,
@@ -53,7 +53,7 @@
 
 #file-table(
   [Структура і прыклад напаўнення файла mice.txt],
-  (0.55fr, 1fr, 1.6fr, 1.1fr, 0.9fr, 0.9fr, 1.2fr, 0.9fr),
+  (0.5fr, 0.95fr, 1.55fr, 1.05fr, 0.85fr, 1.15fr, 1.2fr, 0.8fr),
   ("ID", "Артыкул", "Найменне", "Вытворца", "Кошт", "Колькасць", "Падключэнне", "DPI"),
   size: 9pt,
   [101], [M-001], [G Pro Wireless], [Logitech], [350.50], [15], [Wireless], [25600],
@@ -63,7 +63,7 @@
 
 #file-table(
   [Структура і прыклад напаўнення файла keyboards.txt],
-  (0.55fr, 1fr, 1.5fr, 1.2fr, 0.9fr, 0.9fr, 1.2fr, 1.3fr),
+  (0.5fr, 0.95fr, 1.45fr, 1.1fr, 0.85fr, 1.15fr, 1.15fr, 1.25fr),
   ("ID", "Артыкул", "Найменне", "Вытворца", "Кошт", "Колькасць", "Падключэнне", "Тып пераключ."),
   size: 9pt,
   [201], [K-012], [Apex Pro TKL], [SteelSeries], [600.00], [8], [USB], [Mechanical],
@@ -73,7 +73,7 @@
 
 #file-table(
   [Структура і прыклад напаўнення файла monitors.txt],
-  (0.55fr, 1fr, 1.6fr, 1.1fr, 0.9fr, 0.9fr, 1.3fr, 1fr),
+  (0.5fr, 0.95fr, 1.55fr, 1.05fr, 0.85fr, 1.15fr, 1.25fr, 1fr),
   ("ID", "Артыкул", "Найменне", "Вытворца", "Кошт", "Колькасць", "Падключэнне", "Частата (Гц)"),
   size: 9pt,
   [301], [MO-05], [UltraGear 27], [LG], [950.00], [5], [HDMI], [144],
@@ -83,7 +83,7 @@
 
 #file-table(
   [Структура і прыклад напаўнення файла processors.txt],
-  (0.55fr, 1fr, 1.7fr, 1fr, 1fr, 1fr, 0.8fr, 1.1fr),
+  (0.5fr, 0.95fr, 1.6fr, 0.95fr, 0.95fr, 1.15fr, 0.85fr, 1.1fr),
   ("ID", "Артыкул", "Найменне", "Вытворца", "Кошт", "Колькасць", "TDP (Вт)", "Частата (МГц)"),
   size: 9pt,
   [401], [CPU-9], [Ryzen 5 5600X], [AMD], [550.00], [20], [65], [3700],
@@ -93,7 +93,7 @@
 
 #file-table(
   [Структура і прыклад напаўнення файла ram.txt],
-  (0.55fr, 1fr, 2fr, 1fr, 0.9fr, 1fr, 0.8fr, 1fr),
+  (0.5fr, 0.95fr, 1.9fr, 0.95fr, 0.85fr, 1.15fr, 0.85fr, 1fr),
   ("ID", "Артыкул", "Найменне", "Вытворца", "Кошт", "Колькасць", "TDP (Вт)", "Аб'ём (ГБ)"),
   size: 9pt,
   [501], [RAM-1], [Vengeance LPX 16GB DDR4], [Corsair], [120.00], [25], [5], [16],
