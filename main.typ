@@ -20,8 +20,8 @@
 // ==========================================
 // ТЭКСТ КУРСАВОЙ ПРАЦЫ
 // ==========================================
-
-#include "task-sheet.typ"
+// Ліст задання (task-sheet.typ, 2 старонкі) друкуецца асобна і падшываецца
+// паміж тытульным лістом (с. 1) і зместам (с. 4).
 
 #show: stp.with(lang: "be", line-spacing: 18pt)
 
@@ -45,12 +45,19 @@
   }
 }
 
+#counter(page).update(4)
 #no-page-number()
 #heading(numbering: none, outlined: false)[ЗМЕСТ]
 #{
   show outline.entry: it => {
-    set grid(align: if it.element.supplement in ([kind-mandatory], [kind-reference]) { left + top } else { left + bottom })
-    it
+    if it.element.has("label") and it.element.label == <app-remove-node-flow> {
+      set grid(align: left + top)
+      show "Дадатак В": pad(top: 1.8pt)[Дадатак В]
+      it
+    } else {
+      set grid(align: left + bottom)
+      it
+    }
   }
   outline(title: none, depth: 2, indent: auto)
 }

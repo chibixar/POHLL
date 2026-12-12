@@ -1,6 +1,10 @@
 // ==========================================
 // ЛІСТ ЗАДАННЯ (форма -- Дадатак Б Палажэння аб курсавым праектаванні БДУІР)
+// Асобны дакумент: typst compile task-sheet.typ task-sheet.pdf
 // ==========================================
+
+#set page(paper: "a4", margin: (left: 30mm, right: 15mm, top: 20mm, bottom: 20mm), footer: none)
+#set text(font: "Times New Roman", size: 14pt, lang: "be", overhang: false)
 
 #let task = (
   faculty: "камп'ютарных сістэм і сетак",
@@ -151,5 +155,3 @@
   #v(1.2em)
   #sign-row([Заданне прыняў да выканання], task.student-short, [(дата і подпіс студэнта)])
 ]
-
-#pagebreak()

@@ -4,9 +4,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 typst compile main.typ main.pdf
+typst compile task-sheet.typ task-sheet.pdf
 
 mkdir -p print
 rm -f print/*.pdf
+cp task-sheet.pdf print/A4_task_sheet.pdf
 
 TOTAL_PAGES=$(pdfinfo main.pdf | awk '/^Pages:/ {print $2}')
 
@@ -63,7 +65,7 @@ pdftk main.pdf cat "$PD2_PAGE" output "$PD2_OUT"
 pdftk main.pdf cat "$PD3_PAGE" output "$PD3_OUT"
 
 echo "Generated print files in print/:"
-for f in print/A4_single.pdf print/A4_duplex_listing.pdf "$PD1_OUT" "$PD2_OUT" "$PD3_OUT"; do
+for f in print/A4_task_sheet.pdf print/A4_single.pdf print/A4_duplex_listing.pdf "$PD1_OUT" "$PD2_OUT" "$PD3_OUT"; do
   cnt=$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')
   sz=$(pdfinfo -f 1 -l 1 "$f" | awk -F'[()]' '/^Page[[:space:]]+1[[:space:]]+size:/ {print $2}')
   printf "  %-30s %3s стр. (%s)\n" "$(basename "$f")" "$cnt" "$sz"
