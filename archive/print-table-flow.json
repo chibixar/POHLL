@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "grid": { "colStep": 36, "rowStep": 18, "unit": 18, "cols": 9, "rows": 11 },
+  "canvas": { "font": "GOST type A", "textSize": 7.8, "zoneSize": 7, "stroke": 0.45, "arrowSize": 2.0 },
+  "nodes": [
+    { "id": "start", "kind": "terminal", "cell": { "col": 4, "row": "A" }, "dy": -4.5, "text": "Пачатак" },
+    { "id": "vars", "kind": "process", "cell": { "col": 4, "row": "B" }, "text": "Ув.: os, list\nПр.: groups, c, id, group\nВых.: табліца ў os" },
+    { "id": "is-empty", "kind": "decision", "cell": { "col": 4, "row": "D" }, "text": "Спіс пусты?\nlist.empty()" },
+    { "id": "print-empty", "kind": "input-output", "cell": { "col": 2, "row": "D" }, "text": "Вывад:\n«No matching\nrecords found.»" },
+    { "id": "init-groups", "kind": "process", "cell": { "col": 4, "row": "F" }, "text": "Стварыць слоўнік\ngroups (std::map)" },
+    { "id": "group-loop", "kind": "decision", "cell": { "col": 4, "row": "H" }, "text": "Ёсць элемент c\nу list" },
+    { "id": "add-group", "kind": "process", "cell": { "col": 4, "row": "K" }, "text": "Дадаць у групу:\ngroups[c->category_id()]\n.push_back(c)" },
+
+    { "id": "cat-loop", "kind": "decision", "cell": { "col": 6, "row": "B" }, "text": "Ёсць група\n(id, group) у groups" },
+    { "id": "print-sec", "kind": "input-output", "cell": { "col": 6, "row": "D" }, "text": "Вывад секцыі:\ncategory_name(),\ngroup.size()" },
+    { "id": "print-hdr", "kind": "predefined", "cell": { "col": 6, "row": "F" }, "text": "ф. print_header(os)\nВывад шапкі табліцы\nкатэгорыі" },
+    { "id": "print-sep", "kind": "input-output", "cell": { "col": 6, "row": "H" }, "text": "Вывад лініі\nраздзяляльніка\n(85 сімвалаў «-»)" },
+    { "id": "finish", "kind": "terminal", "cell": { "col": 6, "row": "L" }, "dy": 4.5, "text": "Канец" },
+
+    { "id": "item-loop", "kind": "decision", "cell": { "col": 8, "row": "B" }, "text": "Ёсць кампанент c\nу group" },
+    { "id": "low-stock", "kind": "decision", "cell": { "col": 8, "row": "D" }, "text": "Астатак <=\nLOW_STOCK?" },
+    { "id": "set-red", "kind": "input-output", "cell": { "col": 8, "row": "F" }, "text": "Усталяваць колер\nUI::RED у паток os" },
+    { "id": "print-row", "kind": "predefined", "cell": { "col": 8, "row": "H" }, "text": "ф. c->print_row(os)\nПаліморфны вывад\nрадка тавара" },
+    { "id": "reset-col", "kind": "input-output", "cell": { "col": 8, "row": "K" }, "text": "Скінуць колер:\nUI::RESET і '\\n'" }
+  ],
+  "junctions": [
+    { "id": "j-group-loop", "colTrack": 4, "rowTrack": "G" },
+    { "id": "j-cat-loop", "colTrack": 6, "rowTrack": "A", "dy": 3 },
+    { "id": "j-item-loop", "colTrack": 8, "rowTrack": "A", "dy": 3 },
+    { "id": "j-print-row", "colTrack": 8, "rowTrack": "G" }
+  ],
+  "routes": [
+    { "id": "r1", "points": [{ "node": "start", "side": "bottom" }, { "node": "vars", "side": "top" }], "arrow": true },
+    { "id": "r2", "points": [{ "node": "vars", "side": "bottom" }, { "node": "is-empty", "side": "top" }], "arrow": true },
+    { "id": "r3", "points": [{ "node": "is-empty", "side": "left" }, { "node": "print-empty", "side": "right" }], "arrow": true },
+    { "id": "r4", "points": [{ "node": "print-empty", "side": "left" }, { "colTrack": 1, "rowTrack": "D" }, { "colTrack": 1, "rowTrack": "L", "dy": 4.5 }, { "node": "finish", "side": "left" }], "arrow": true },
+    { "id": "r5", "points": [{ "node": "is-empty", "side": "bottom" }, { "node": "init-groups", "side": "top" }], "arrow": true },
+    { "id": "r6", "points": [{ "node": "init-groups", "side": "bottom" }, { "node": "group-loop", "side": "top" }], "arrow": true },
+    { "id": "r7", "points": [{ "node": "group-loop", "side": "bottom" }, { "node": "add-group", "side": "top" }], "arrow": true },
+    { "id": "r8", "points": [{ "node": "add-group", "side": "left" }, { "colTrack": 3, "rowTrack": "K", "dx": 4 }, { "colTrack": 3, "rowTrack": "G", "dx": 4 }, { "junction": "j-group-loop" }], "arrow": true },
+    { "id": "r9", "points": [{ "node": "group-loop", "side": "right" }, { "colTrack": 5, "rowTrack": "H", "dx": -6 }, { "colTrack": 5, "rowTrack": "A", "dx": -6, "dy": 3 }, { "colTrack": 6, "rowTrack": "A", "dy": 3 }, { "node": "cat-loop", "side": "top" }], "arrow": true },
+
+    { "id": "r10", "points": [{ "node": "cat-loop", "side": "bottom" }, { "node": "print-sec", "side": "top" }], "arrow": true },
+    { "id": "r11", "points": [{ "node": "cat-loop", "side": "left" }, { "colTrack": 5, "rowTrack": "B", "dx": 8 }, { "colTrack": 5, "rowTrack": "K", "dx": 8 }, { "colTrack": 6, "rowTrack": "K" }, { "node": "finish", "side": "top" }], "arrow": true },
+    { "id": "r12", "points": [{ "node": "print-sec", "side": "bottom" }, { "node": "print-hdr", "side": "top" }], "arrow": true },
+    { "id": "r13", "points": [{ "node": "print-hdr", "side": "bottom" }, { "node": "print-sep", "side": "top" }], "arrow": true },
+    { "id": "r14", "points": [{ "node": "print-sep", "side": "bottom" }, { "colTrack": 6, "rowTrack": "J" }, { "colTrack": 7, "rowTrack": "J" }, { "colTrack": 7, "rowTrack": "A", "dy": 3 }, { "colTrack": 8, "rowTrack": "A", "dy": 3 }, { "node": "item-loop", "side": "top" }], "arrow": true },
+
+    { "id": "r15", "points": [{ "node": "item-loop", "side": "right" }, { "colTrack": 9, "rowTrack": "B" }, { "colTrack": 9, "rowTrack": "A", "dy": -4 }, { "colTrack": 6, "rowTrack": "A", "dy": -4 }, { "junction": "j-cat-loop" }], "arrow": false },
+    { "id": "r16", "points": [{ "node": "item-loop", "side": "bottom" }, { "node": "low-stock", "side": "top" }], "arrow": true },
+    { "id": "r17", "points": [{ "node": "low-stock", "side": "bottom" }, { "node": "set-red", "side": "top" }], "arrow": true },
+    { "id": "r18", "points": [{ "node": "low-stock", "side": "right" }, { "colTrack": 9, "rowTrack": "D" }, { "colTrack": 9, "rowTrack": "G" }, { "junction": "j-print-row" }], "arrow": true },
+    { "id": "r19", "points": [{ "node": "set-red", "side": "bottom" }, { "node": "print-row", "side": "top" }], "arrow": true },
+    { "id": "r20", "points": [{ "node": "print-row", "side": "bottom" }, { "node": "reset-col", "side": "top" }], "arrow": true },
+    { "id": "r21", "points": [{ "node": "reset-col", "side": "left" }, { "colTrack": 7, "rowTrack": "K" }, { "colTrack": 7, "rowTrack": "J" }], "arrow": false }
+  ],
+  "labels": [
+    { "id": "l1", "anchor": { "node": "is-empty", "side": "left" }, "position": { "x": -16, "y": -5 }, "width": 12, "text": "Так" },
+    { "id": "l2", "anchor": { "node": "is-empty", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Не" },
+    { "id": "l3", "anchor": { "node": "group-loop", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l4", "anchor": { "node": "group-loop", "side": "right" }, "position": { "x": 8, "y": -5 }, "width": 12, "text": "Не" },
+    { "id": "l5", "anchor": { "node": "cat-loop", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l6", "anchor": { "node": "cat-loop", "side": "left" }, "position": { "x": -6, "y": -5 }, "width": 10, "text": "Не" },
+    { "id": "l7", "anchor": { "node": "item-loop", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l8", "anchor": { "node": "item-loop", "side": "right" }, "position": { "x": 10, "y": -5 }, "width": 12, "text": "Не" },
+    { "id": "l9", "anchor": { "node": "low-stock", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l10", "anchor": { "node": "low-stock", "side": "right" }, "position": { "x": 10, "y": -5 }, "width": 12, "text": "Не" }
+  ],
+  "comments": [
+    {
+      "id": "c-vars",
+      "node": "vars",
+      "side": "left",
+      "gap": 6,
+      "width": 100,
+      "height": 28,
+      "text": "Функцыя print_table(os, list)\nos – выхадны паток (std::ostream&);\nlist – выбарка кампанентаў (vector<const Component*>);\ngroups – групы па катэгорыях (map<int, vector<...>>);\nc – бягучы кампанент; id, group – пара ў groups."
+    },
+    {
+      "id": "c-poly",
+      "node": "init-groups",
+      "side": "left",
+      "gap": 8,
+      "width": 72,
+      "height": 30,
+      "text": "Паліморфны вывад:\nаб'екты групуюцца па category_id()\nу std::map; для кожнай катэгорыі\nвыклікаюцца віртуальныя print_header()\nі print_row(); астатак <= 3 – чырвоным."
+    }
+  ]
+}

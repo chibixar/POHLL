@@ -50,12 +50,17 @@
     assert(item.id not in nodes, message: "Duplicate node ID: " + item.id)
     let (nx, ny) = resolve-xy(item)
     let body = content(item.text, emphasis: item.at("emphasis", default: none))
+    let zone = if "zone" in item {
+      item.zone
+    } else if "cell" in item and grid != none {
+      (grid.zone-id)(item.cell.col, item.cell.row)
+    } else { none }
     let built = if item.kind == "connector" {
-      blocks.connector(nx, ny, body, diameter: unit / 2)
+      blocks.connector(nx, ny, body, diameter: unit / 2, zone: zone)
     } else if item.kind == "terminal" {
-      blocks.terminal(nx, ny, body, width: 2 * unit, height: unit / 2)
+      blocks.terminal(nx, ny, body, width: 2 * unit, height: unit / 2, zone: zone)
     } else {
-      constructors.at(item.kind)(nx, ny, body, width: 2 * unit, height: unit)
+      constructors.at(item.kind)(nx, ny, body, width: 2 * unit, height: unit, zone: zone)
     }
     nodes.insert(item.id, built)
   }
@@ -174,6 +179,7 @@
     height: h,
     font: data.canvas.at("font", default: "GOST type A"),
     text-size: data.canvas.textSize * 1pt,
+    zone-size: if "zoneSize" in data.canvas { data.canvas.zoneSize * 1pt } else { auto },
     stroke: data.canvas.at("stroke", default: 0.45) * 1pt,
     arrow-size: data.canvas.at("arrowSize", default: 2.2) * 1mm,
     debug: debug,

@@ -1,6 +1,6 @@
 #import "bsuir-core/lib.typ": appendices, appendix, drawing-sheet, vedomost, vedomost-section
 #import "drawings/classes.typ": diagram
-#import "drawings/load-all-flow.typ": load-all-flow
+#import "drawings/sorted-flow.typ": sorted-flow
 #import "drawings/remove-node-flow.typ": remove-node-flow
 
 #show: appendices
@@ -18,42 +18,48 @@
 #appendix[Дыяграма класаў] <app-class-diagram>
 
 #course-drawing(
-  paper: "a1",
+  paper: "a2",
   flipped: true,
   doc-code: [БДУІР КР 6-05-0611-05 315 ПД1],
   title: [Дыяграма класаў],
 )[
-  #align(center + horizon, diagram(scale: 118%))
+  #align(center + horizon, diagram(scale: 84%))
 ]
 
 // === ДАДАТАК Б ===
-#appendix[Схема алгарытму загрузкі каталога] <app-load-all-flow>
+#appendix[Схема алгарытму сартавання каталога sorted] <app-sorted-flow>
 
 #course-drawing(
-  paper: "a2",
+  paper: "a3",
+  flipped: true,
   grid: true,
-  grid-step: (62mm, 33mm),
+  grid-step: (36mm, 18mm),
+  grid-cols: 10,
+  grid-rows: 11,
   grid-subrows: false,
   grid-row-align: "center",
   grid-origin-align: true,
   doc-code: [БДУІР КР 6-05-0611-05 315 ПД2],
-  title: [Схема алгарытму загрузкі каталога],
+  title: [Схема алгарытму сартавання каталога sorted],
 )[
-  #load-all-flow()
+  #sorted-flow()
 ]
 
 // === ДАДАТАК В ===
-#appendix[Схема алгарытму выдалення вузла дрэва] <app-remove-node-flow>
+#appendix[Схема алгарытму выдалення вузла дрэва removeNode] <app-remove-node-flow>
 
 #course-drawing(
   paper: "a3",
+  flipped: true,
   grid: true,
-  grid-step: (63mm, 26.8mm),
+  grid-step: (36mm, 18mm),
+  grid-cols: 10,
+  grid-rows: 11,
   grid-subrows: false,
   grid-row-align: "center",
   grid-origin-align: true,
   doc-code: [БДУІР КР 6-05-0611-05 315 ПД3],
-  title: [Схема алгарытму выдалення вузла дрэва],
+  title: [Схема алгарытму выдалення вузла дрэва removeNode],
 )[
   #remove-node-flow()
 ]
@@ -90,11 +96,11 @@
     ([], [], []),
     vedomost-section[Графічныя дакументы],
     ([], [], []),
-    ([БДУІР КР 6-05-0611-05 315 ПД1], [Дыяграма класаў], [А1]),
+    ([БДУІР КР 6-05-0611-05 315 ПД1], [Дыяграма класаў], [А2]),
     ([], [], []),
-    ([БДУІР КР 6-05-0611-05 315 ПД2], [Схема алгарытму метаду load_all], [А2]),
+    ([БДУІР КР 6-05-0611-05 315 ПД2], [Схема алгарытму сартавання каталога sorted], [А3]),
     ([], [], []),
-    ([БДУІР КР 6-05-0611-05 315 ПД3], [Схема алгарытму метаду removeNode], [А3]),
+    ([БДУІР КР 6-05-0611-05 315 ПД3], [Схема алгарытму выдалення вузла дрэва removeNode], [А3]),
     ([], [], []),
     vedomost-section[Тэкставыя дакументы],
     ([], [], []),
