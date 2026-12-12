@@ -13,23 +13,17 @@
 
 Метад InventoryManager::add дадае новы кампанент у каталог з праверкай катэгорыі і ўнікальнасці артыкула праз шаблон «Каманда».
 
-Уваходныя даныя метаду:
-
-item -- унікальны ўказальнік на новы кампанент, права ўладання перадаецца метаду, тып #text("std::unique_ptr<Component>").
+Уваходныя даныя метаду: item -- унікальны ўказальнік на новы кампанент, права ўладання перадаецца метаду, тып #text("std::unique_ptr<Component>").
 
 Прамежкавыя даныя метаду:
+- #text("categories_") -- адлюстраванне загружаных катэгорый, тып #text("std::map<int, CategoryInfo>")
+- #text("sku_tree_") -- бінарнае дрэва пошуку артыкулаў, тып #text("BinaryTree<SkuRecord>")
+- #text("items_") -- кантэйнер кампанентаў, тып #text("VectorContainer<std::unique_ptr<Component>>")
+- cmd -- указальнік на каманду дадання, тып #text("std::unique_ptr<Command>")
 
-#text("categories_") -- адлюстраванне загружаных катэгорый, тып #text("std::map<int, CategoryInfo>")\;
+Выходныя даныя метаду: абноўлены кантэйнер #text("items_") з дададзеным кампанентам, перабудаванае індэкснае дрэва #text("sku_tree_"), папоўнены стэк каманд #text("history_"), усталяваны ў true сцяг #text("modified_") і запіс аб даданні ў файле часопіса logs.txt (пры парушэнні ўмоў генеруецца выключэнне ValidationException або NotFoundException).
 
-#text("sku_tree_") -- бінарнае дрэва пошуку артыкулаў, тып #text("BinaryTree<SkuRecord>")\;
-
-#text("items_") -- кантэйнер кампанентаў, тып #text("VectorContainer<std::unique_ptr<Component>>")\;
-
-cmd -- указальнік на каманду дадання, тып #text("std::unique_ptr<Command>").
-
-Выходныя даныя метаду:
-
-абноўлены кантэйнер #text("items_") з дададзеным кампанентам, перабудаванае індэкснае дрэва #text("sku_tree_"), папоўнены стэк каманд #text("history_"), усталяваны ў true сцяг #text("modified_") і запіс аб даданні ў файле часопіса logs.txt (пры парушэнні ўмоў генеруецца выключэнне ValidationException або NotFoundException).
+Крокі алгарытму:
 
 + Пачатак.
 + Калі ўказальнік item пусты, згенераваць выключэнне ValidationException і перайсці да кроку 9.
@@ -45,21 +39,16 @@ cmd -- указальнік на каманду дадання, тып #text("st
 #block(breakable: false)[
 Метад #text("InventoryManager::save_all") захоўвае ўсе кампаненты каталога ў адпаведныя тэкставыя файлы катэгорый.
 
-Уваходныя даныя метаду:
-
-адсутнічаюць параметры; выкарыстоўваецца стан аб'екта: адлюстраванне #text("categories_") тыпу #text("std::map<int, CategoryInfo>") і кантэйнер #text("items_") тыпу #text("VectorContainer<std::unique_ptr<Component>>").
+Уваходныя даныя метаду: адсутнічаюць параметры; выкарыстоўваецца стан аб'екта: адлюстраванне #text("categories_") тыпу #text("std::map<int, CategoryInfo>") і кантэйнер #text("items_") тыпу #text("VectorContainer<std::unique_ptr<Component>>").
 
 Прамежкавыя даныя метаду:
+- id і info -- ідэнтыфікатар і апісанне бягучай катэгорыі (назва і імя файла), тыпы int і CategoryInfo
+- out -- выходны файлавы паток, тып std::ofstream
+- item -- бягучы элемент кантэйнера #text("items_"), тып #text("std::unique_ptr<Component>&")
 
-id і info -- ідэнтыфікатар і апісанне бягучай катэгорыі (назва і імя файла), тыпы int і CategoryInfo;
+Выходныя даныя метаду: перазапісаныя тэкставыя файлы катэгорый (mice.txt, keyboards.txt, monitors.txt, processors.txt, ram.txt) з актуальнымі данымі каталога, скінуты ў false сцяг #text("modified_") і запіс аб паспяховым захаванні ў файле часопіса logs.txt (пры немагчымасці запісу генеруецца выключэнне FileException).
 
-out -- выходны файлавы паток, тып std::ofstream;
-
-item -- бягучы элемент кантэйнера #text("items_"), тып #text("std::unique_ptr<Component>&").
-
-Выходныя даныя метаду:
-
-перазапісаныя тэкставыя файлы катэгорый (mice.txt, keyboards.txt, monitors.txt, processors.txt, ram.txt) з актуальнымі данымі каталога, скінуты ў false сцяг #text("modified_") і запіс аб паспяховым захаванні ў файле часопіса logs.txt (пры немагчымасці запісу генеруецца выключэнне FileException).
+Крокі алгарытму:
 
 + Пачатак.
 + Цыкл па парах (id, info) з адлюстравання #text("categories_").
