@@ -49,7 +49,7 @@
 #heading(numbering: none, outlined: false)[ЗМЕСТ]
 #{
   show outline.entry: it => {
-    set grid(align: left + bottom)
+    set grid(align: if it.element.supplement in ([kind-mandatory], [kind-reference]) { left + top } else { left + bottom })
     it
   }
   outline(title: none, depth: 2, indent: auto)
