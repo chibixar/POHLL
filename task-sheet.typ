@@ -14,9 +14,11 @@
   topic: "Інфармацыйная сістэма па продажы камп'ютарных камплектуючых",
   deadline: "15 снежня 2026 г.",
   source-data: [
-    Звязаныя тэкставыя файлы каталога: categories.txt, mice.txt, keyboards.txt,
-    monitors.txt, processors.txt, ram.txt; выхадныя файлы
-    #text("inventory_report.txt") і logs.txt.
+    Звязаныя тэкставыя файлы каталога: categories.txt (спіс катэгорый і іх файлаў),
+    mice.txt (мышы), keyboards.txt (клавіятуры), monitors.txt (маніторы),
+    processors.txt (працэсары), ram.txt (аператыўная памяць); выхадныя файлы:
+    #text("inventory_report.txt") (справаздача па рэштках і кошце склада) і
+    logs.txt (часопіс дзеянняў карыстальнікаў).
   ],
   contents: (
     (0, [Ліст задання]),

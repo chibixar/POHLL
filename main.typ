@@ -41,7 +41,7 @@
   let start = if it.start == auto { 1 } else { it.start }
   for (i, item) in it.children.enumerate() {
     let n = if item.number in (auto, none) { start + i } else { item.number }
-    par(first-line-indent: (amount: 1.25cm, all: true))[#n #item.body]
+    par(first-line-indent: (amount: 1.25cm, all: true))[#n. #item.body]
   }
 }
 
