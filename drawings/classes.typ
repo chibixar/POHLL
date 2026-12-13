@@ -548,10 +548,6 @@
     _edge((1512.5pt, 693.5pt), (1512.5pt, 740pt))
     _arrow-head(1512.5pt, 740pt, "down")
 
-    // Self-association on Node (left, right pointers)
-    _edge((1482pt, 844pt), (1482pt, 868pt), (1543pt, 868pt), (1543pt, 844pt))
-    _arrow-head(1543pt, 844pt, "up")
-
     // Composition: InventoryManager ◆—> BinaryTree
     _comp-diamond(1365pt, 520pt, "right")
     _edge((1374pt, 520pt), (1420pt, 520pt))
