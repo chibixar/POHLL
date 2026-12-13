@@ -1,7 +1,7 @@
 #import "bsuir-core/lib.typ": appendices, appendix, drawing-sheet, vedomost, vedomost-section
 #import "drawings/classes.typ": diagram
 #import "drawings/sorted-flow.typ": sorted-flow
-#import "drawings/remove-node-flow.typ": remove-node-flow
+#import "drawings/load-all-flow.typ": load-all-flow
 
 #show: appendices
 
@@ -46,7 +46,7 @@
 ]
 
 // === ДАДАТАК В ===
-#appendix[Схема алгарытму выдалення вузла дрэва removeNode] <app-remove-node-flow>
+#appendix[Схема алгарытму загрузкі каталога #text("load_all")] <app-load-all-flow>
 
 #course-drawing(
   paper: "a3",
@@ -59,9 +59,9 @@
   grid-row-align: "center",
   grid-origin-align: true,
   doc-code: [БДУІР КР 6-05-0611-05 315 ПД3],
-  title: [Схема алгарытму выдалення вузла дрэва removeNode],
+  title: [Схема алгарытму загрузкі каталога #text("load_all")],
 )[
-  #remove-node-flow()
+  #load-all-flow()
 ]
 
 // === ДАДАТАК Г ===
@@ -100,8 +100,7 @@
     ([], [], []),
     ([БДУІР КР 6-05-0611-05 315 ПД2], [Схема алгарытму сартавання каталога sorted], [А3]),
     ([], [], []),
-    ([БДУІР КР 6-05-0611-05 315 ПД3], [Схема алгарытму выдалення вузла дрэва], [А3]),
-    ([], [removeNode], []),
+    ([БДУІР КР 6-05-0611-05 315 ПД3], [Схема алгарытму загрузкі каталога #text("load_all")], [А3]),
     ([], [], []),
     vedomost-section[Тэкставыя дакументы],
     ([], [], []),

@@ -52,3 +52,4 @@
 - Combined attribute filtering `InventoryManager::filter_by_attributes(...)` added (category, manufacturer, price range, min quantity, peripheral connection interface, internal max TDP), wired as option 5 in `cli::show_filter_menu`, added to `drawings/classes.typ` and section 2.3.3.
 - Section 2.2 rewritten to describe UML notation, all 5 type groups, auxiliary structs/enums, and UML relationships.
 - Section 3.2: `#show enum` moved above `InventoryManager::add` so both `add` and `save_all` use `Крок N.`. `main.pdf` is now 90 pages.
+- PD3 flowchart replaced: `BinaryTree::removeNode` archived to `archive/drawings/`, replaced with `InventoryManager::load_all()` (`drawings/load-all-flow.json`, `drawings/load-all-flow.typ`, 22 GOST blocks, ~85% A3, 0 crossings/overlaps). Updated `05-appendices.typ`, `03-program-modules.typ`, `task-sheet.typ`, `main.typ`, `main.pdf`.

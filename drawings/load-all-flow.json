@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "grid": { "colStep": 36, "rowStep": 18, "unit": 18, "cols": 10, "rows": 11 },
+  "canvas": { "font": "GOST type A", "textSize": 7.6, "zoneSize": 7, "stroke": 0.45, "arrowSize": 2.0 },
+  "nodes": [
+    { "id": "start", "kind": "terminal", "cell": { "col": 2, "row": "A" }, "dy": -4.5, "text": "Пачатак" },
+    { "id": "open-cat", "kind": "process", "cell": { "col": 2, "row": "B" }, "text": "Адкрыць паток cat\nдля path(\"categories.txt\")" },
+    { "id": "cat-ok", "kind": "decision", "cell": { "col": 2, "row": "D" }, "text": "Паток cat\nадкрыты?" },
+    { "id": "throw-cat", "kind": "process", "cell": { "col": 2, "row": "F" }, "text": "Згенераваць выключэнне\nFileException" },
+    { "id": "bad-cat", "kind": "process", "cell": { "col": 2, "row": "H" }, "text": "bad = bad + 1;\nвывесці памылку ў cerr" },
+    { "id": "save-cat", "kind": "process", "cell": { "col": 2, "row": "K" }, "text": "Дадаць катэгорыю:\ncategories_[info.id] = info" },
+
+    { "id": "clear-all", "kind": "process", "cell": { "col": 4, "row": "B" }, "text": "Ачысціць items_, categories_,\nsku_tree_, history_, redo_;\nbad = 0" },
+    { "id": "cat-loop", "kind": "decision", "cell": { "col": 4, "row": "D" }, "text": "Прачытаны радок\nline з cat?" },
+    { "id": "cat-empty", "kind": "decision", "cell": { "col": 4, "row": "F" }, "text": "Радок trim(line)\nпусты?" },
+    { "id": "parse-cat", "kind": "predefined", "cell": { "col": 4, "row": "H" }, "text": "split(line, ';'); >= 3 палі;\nparse_int;\nф. ComponentFactory::create()" },
+    { "id": "cat-err", "kind": "decision", "cell": { "col": 4, "row": "K" }, "text": "Памылка?\nInventoryException" },
+
+    { "id": "outer-loop", "kind": "decision", "cell": { "col": 6, "row": "B" }, "text": "Ёсць катэгорыя\nу categories_?" },
+    { "id": "open-in", "kind": "process", "cell": { "col": 6, "row": "D" }, "text": "Адкрыць паток in\nдля path(info.file);\nline_no = 0" },
+    { "id": "in-ok", "kind": "decision", "cell": { "col": 6, "row": "F" }, "text": "Паток in\nадкрыты?" },
+    { "id": "finalize", "kind": "predefined", "cell": { "col": 6, "row": "K" }, "text": "ф. rebuild_tree();\nmodified_ = false;\nф. Logger::log()" },
+    { "id": "finish", "kind": "terminal", "cell": { "col": 6, "row": "L" }, "dy": 4.5, "text": "Канец" },
+
+    { "id": "log-miss", "kind": "predefined", "cell": { "col": 8, "row": "F" }, "text": "ф. Logger::log()\nФайл катэгорыі не знойдзены" },
+    { "id": "bad-item", "kind": "process", "cell": { "col": 8, "row": "H" }, "text": "bad = bad + 1;\nвывесці памылку ў cerr" },
+
+    { "id": "in-loop", "kind": "decision", "cell": { "col": 10, "row": "B" }, "text": "Прачытаны радок\nline з in?" },
+    { "id": "in-empty", "kind": "decision", "cell": { "col": 10, "row": "D" }, "text": "++line_no;\ntrim(line) пусты?" },
+    { "id": "parse-item", "kind": "predefined", "cell": { "col": 10, "row": "F" }, "text": "ф. ComponentFactory::create();\nitem->deserialize(ss);\nправерыць EOF і has_article" },
+    { "id": "item-err", "kind": "decision", "cell": { "col": 10, "row": "H" }, "text": "Памылка?\nInventoryException" },
+    { "id": "push-item", "kind": "process", "cell": { "col": 10, "row": "K" }, "text": "sku_tree_.add(SkuRecord);\nitems_.push_back(item)" }
+  ],
+  "junctions": [
+    { "id": "j-cat", "colTrack": 4, "rowTrack": "C" }
+  ],
+  "routes": [
+    { "id": "r1", "points": [{ "node": "start", "side": "bottom" }, { "node": "open-cat", "side": "top" }], "arrow": true },
+    { "id": "r2", "points": [{ "node": "open-cat", "side": "bottom" }, { "node": "cat-ok", "side": "top" }], "arrow": true },
+    { "id": "r3", "points": [{ "node": "cat-ok", "side": "bottom" }, { "node": "throw-cat", "side": "top" }], "arrow": true },
+    { "id": "r4", "points": [{ "node": "throw-cat", "side": "left" }, { "colTrack": 1, "rowTrack": "F", "dx": -4 }, { "colTrack": 1, "rowTrack": "L", "dx": -4, "dy": -4.5 }, { "colTrack": 6, "rowTrack": "L", "dy": -4.5 }], "arrow": false },
+    { "id": "r5", "points": [{ "node": "cat-ok", "side": "right" }, { "colTrack": 3, "rowTrack": "D", "dx": -6 }, { "colTrack": 3, "rowTrack": "A", "dx": -6 }, { "colTrack": 4, "rowTrack": "A" }, { "node": "clear-all", "side": "top" }], "arrow": true },
+
+    { "id": "r6", "points": [{ "node": "clear-all", "side": "bottom" }, { "node": "cat-loop", "side": "top" }], "arrow": true },
+    { "id": "r7", "points": [{ "node": "cat-loop", "side": "right" }, { "colTrack": 5, "rowTrack": "D", "dx": -6 }, { "colTrack": 5, "rowTrack": "A", "dx": -6 }, { "colTrack": 6, "rowTrack": "A" }, { "node": "outer-loop", "side": "top" }], "arrow": true },
+    { "id": "r8", "points": [{ "node": "cat-loop", "side": "bottom" }, { "node": "cat-empty", "side": "top" }], "arrow": true },
+    { "id": "r9", "points": [{ "node": "cat-empty", "side": "left" }, { "colTrack": 3, "rowTrack": "F", "dx": 6 }, { "colTrack": 3, "rowTrack": "C", "dx": 6 }, { "junction": "j-cat" }], "arrow": true },
+    { "id": "r10", "points": [{ "node": "cat-empty", "side": "bottom" }, { "node": "parse-cat", "side": "top" }], "arrow": true },
+    { "id": "r11", "points": [{ "node": "parse-cat", "side": "bottom" }, { "node": "cat-err", "side": "top" }], "arrow": true },
+    { "id": "r12", "points": [{ "node": "cat-err", "side": "left" }, { "colTrack": 3, "rowTrack": "K", "dx": -4 }, { "colTrack": 3, "rowTrack": "G", "dx": -4, "dy": 3 }, { "colTrack": 2, "rowTrack": "G", "dy": 3 }, { "node": "bad-cat", "side": "top" }], "arrow": true },
+    { "id": "r13", "points": [{ "node": "cat-err", "side": "bottom" }, { "colTrack": 4, "rowTrack": "L", "dy": -7 }, { "colTrack": 3, "rowTrack": "L", "dx": -10, "dy": -7 }, { "colTrack": 3, "rowTrack": "J", "dx": -10 }, { "colTrack": 2, "rowTrack": "J" }, { "node": "save-cat", "side": "top" }], "arrow": true },
+    { "id": "r14", "points": [{ "node": "save-cat", "side": "left" }, { "colTrack": 1, "rowTrack": "K", "dx": 6 }, { "colTrack": 1, "rowTrack": "G", "dx": 6, "dy": -4 }, { "colTrack": 3, "rowTrack": "G", "dx": 6, "dy": -4 }, { "colTrack": 3, "rowTrack": "F", "dx": 6 }], "arrow": false },
+    { "id": "r14b", "points": [{ "node": "bad-cat", "side": "left" }, { "colTrack": 1, "rowTrack": "H", "dx": 6 }], "arrow": false },
+
+    { "id": "r15", "points": [{ "node": "outer-loop", "side": "left" }, { "colTrack": 5, "rowTrack": "B", "dx": 6 }, { "colTrack": 5, "rowTrack": "K", "dx": 6 }, { "node": "finalize", "side": "left" }], "arrow": true },
+    { "id": "r16", "points": [{ "node": "finalize", "side": "bottom" }, { "node": "finish", "side": "top" }], "arrow": true },
+    { "id": "r17", "points": [{ "node": "outer-loop", "side": "bottom" }, { "node": "open-in", "side": "top" }], "arrow": true },
+    { "id": "r18", "points": [{ "node": "open-in", "side": "bottom" }, { "node": "in-ok", "side": "top" }], "arrow": true },
+    { "id": "r19", "points": [{ "node": "in-ok", "side": "right" }, { "node": "log-miss", "side": "left" }], "arrow": true },
+    { "id": "r20", "points": [{ "node": "log-miss", "side": "right" }, { "colTrack": 9, "rowTrack": "F", "dx": -9 }, { "colTrack": 9, "rowTrack": "A", "dx": -9 }, { "colTrack": 6, "rowTrack": "A" }], "arrow": false },
+    { "id": "r21", "points": [{ "node": "in-ok", "side": "bottom" }, { "colTrack": 6, "rowTrack": "G" }, { "colTrack": 9, "rowTrack": "G" }, { "colTrack": 9, "rowTrack": "B" }, { "node": "in-loop", "side": "left" }], "arrow": true },
+
+    { "id": "r22", "points": [{ "node": "in-loop", "side": "right" }, { "colTrack": 10, "rowTrack": "B", "dx": 22 }, { "colTrack": 10, "rowTrack": "A", "dx": 22 }, { "colTrack": 9, "rowTrack": "A", "dx": -9 }], "arrow": false },
+    { "id": "r23", "points": [{ "node": "in-loop", "side": "bottom" }, { "node": "in-empty", "side": "top" }], "arrow": true },
+    { "id": "r24", "points": [{ "node": "in-empty", "side": "left" }, { "colTrack": 9, "rowTrack": "D" }], "arrow": false },
+    { "id": "r25", "points": [{ "node": "in-empty", "side": "bottom" }, { "node": "parse-item", "side": "top" }], "arrow": true },
+    { "id": "r26", "points": [{ "node": "parse-item", "side": "bottom" }, { "node": "item-err", "side": "top" }], "arrow": true },
+    { "id": "r27", "points": [{ "node": "item-err", "side": "left" }, { "node": "bad-item", "side": "right" }], "arrow": true },
+    { "id": "r28", "points": [{ "node": "bad-item", "side": "bottom" }, { "colTrack": 8, "rowTrack": "K" }], "arrow": false },
+    { "id": "r29", "points": [{ "node": "item-err", "side": "bottom" }, { "node": "push-item", "side": "top" }], "arrow": true },
+    { "id": "r30", "points": [{ "node": "push-item", "side": "left" }, { "colTrack": 7, "rowTrack": "K" }, { "colTrack": 7, "rowTrack": "G" }], "arrow": false }
+  ],
+  "labels": [
+    { "id": "l1", "anchor": { "node": "cat-ok", "side": "right" }, "position": { "x": 6, "y": -5 }, "width": 12, "text": "Так" },
+    { "id": "l2", "anchor": { "node": "cat-ok", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Не" },
+    { "id": "l3", "anchor": { "node": "cat-loop", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l4", "anchor": { "node": "cat-loop", "side": "right" }, "position": { "x": 6, "y": -5 }, "width": 12, "text": "Не" },
+    { "id": "l5", "anchor": { "node": "cat-empty", "side": "left" }, "position": { "x": -10, "y": -5 }, "width": 12, "text": "Так" },
+    { "id": "l6", "anchor": { "node": "cat-empty", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Не" },
+    { "id": "l7", "anchor": { "node": "cat-err", "side": "left" }, "position": { "x": -14, "y": -5 }, "width": 12, "text": "Так" },
+    { "id": "l8", "anchor": { "node": "cat-err", "side": "bottom" }, "position": { "x": 10, "y": -3 }, "width": 12, "text": "Не" },
+    { "id": "l9", "anchor": { "node": "outer-loop", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l10", "anchor": { "node": "outer-loop", "side": "left" }, "position": { "x": -10, "y": -5 }, "width": 12, "text": "Не" },
+    { "id": "l11", "anchor": { "node": "in-ok", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l12", "anchor": { "node": "in-ok", "side": "right" }, "position": { "x": 10, "y": -5 }, "width": 12, "text": "Не" },
+    { "id": "l13", "anchor": { "node": "in-loop", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
+    { "id": "l14", "anchor": { "node": "in-loop", "side": "right" }, "position": { "x": 6, "y": -5 }, "width": 12, "text": "Не" },
+    { "id": "l15", "anchor": { "node": "in-empty", "side": "left" }, "position": { "x": -10, "y": -5 }, "width": 12, "text": "Так" },
+    { "id": "l16", "anchor": { "node": "in-empty", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Не" },
+    { "id": "l17", "anchor": { "node": "item-err", "side": "left" }, "position": { "x": -12, "y": -5 }, "width": 12, "text": "Так" },
+    { "id": "l18", "anchor": { "node": "item-err", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Не" },
+    { "id": "l19", "anchor": { "node": "finish", "side": "top" }, "position": { "x": 16, "y": -4 }, "width": 28, "text": "вярнуць bad" }
+  ],
+  "comments": [
+    {
+      "id": "c-stage2",
+      "node": "open-in",
+      "side": "right",
+      "gap": 6,
+      "width": 52,
+      "height": 26,
+      "text": "Этап 2: абыход катэгорый\nі загрузка тавараў з файлаў\nпраз ComponentFactory."
+    },
+    {
+      "id": "c-summary",
+      "position": { "x": 92, "y": 230 },
+      "side": "right",
+      "width": 156,
+      "height": 34,
+      "leader": [
+        { "node": "finalize", "side": "left" },
+        { "x": 176, "alignY": "finalize", "y": 4 },
+        { "x": 176, "y": 230 },
+        { "x": 170, "y": 230 }
+      ],
+      "text": "Метад InventoryManager::load_all() выконвае двухэтапную\nзагрузку звязаных файлаў каталога. На этапе 1 разбіраецца\ncategories.txt, на этапе 2 — файлы катэгорый. Пашкоджаныя\nрадкі і дублікаты прапускаюцца з падлікам у bad."
+    }
+  ]
+}

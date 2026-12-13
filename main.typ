@@ -57,14 +57,8 @@
 #heading(numbering: none, outlined: false)[ЗМЕСТ]
 #{
   show outline.entry: it => {
-    if it.element.has("label") and it.element.label == <app-remove-node-flow> {
-      set grid(align: left + top)
-      show "Дадатак В": pad(top: 1.8pt)[Дадатак В]
-      it
-    } else {
-      set grid(align: left + bottom)
-      it
-    }
+    set grid(align: left + bottom)
+    it
   }
   outline(title: none, depth: 2, indent: auto)
 }
