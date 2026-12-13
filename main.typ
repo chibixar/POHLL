@@ -27,11 +27,26 @@
 
 // Доўгія ідэнтыфікатары (CamelCase, snake_case, a::b, шаблонныя тыпы) атрымліваюць
 // месцы пераносу, каб радкі з імі не расцягваліся прабеламі пры выраўноўванні па шырыні.
-#show regex("[A-Za-z_][A-Za-z0-9_:<>&()]{5,}"): it => {
-  it.text
+#let break-ident(s) = {
+  s
     .replace(regex("(_+|::|<)([A-Za-z0-9])"), m => m.captures.at(0) + "\u{200B}" + m.captures.at(1))
     .replace(regex("([a-z0-9])([A-Z])"), m => m.captures.at(0) + "\u{200B}" + m.captures.at(1))
 }
+
+#let in-prose = state("in-prose", true)
+#let file-re = regex("^[A-Za-z_][A-Za-z0-9_-]*\\.(?:h|cpp|tpp|txt|log)$")
+#let code-ident-re = regex(
+  "[A-Za-z_][A-Za-z0-9_-]*\\.(?:h|cpp|tpp|txt|log)\\b"
+    + "|operator(?:\\[\\]|->|\\*|\\+\\+|==|!=|<)\\(\\)"
+    + "|(?:[A-Za-z_][A-Za-z0-9_]*::)+[A-Za-z_][A-Za-z0-9_]*(?:<[^>]+>)?(?:\\(\\))?"
+    + "|(?:VectorContainer|BasicIterator|BinaryTree|Menu)<[^>]+>"
+    + "|[A-Za-z_][A-Za-z0-9_]*\\(\\)"
+    + "|\\b(?:Component|PeripheralDevice|InternalHardware|Mouse|Keyboard|Monitor|Processor|VectorContainer|BasicIterator|BinaryTree|Node|SkuRecord|Command|AddCommand|RemoveCommand|EditCommand|InventoryManager|CategoryInfo|ComponentFactory|Menu|Logger|InventoryException|ValidationException|FileException|NotFoundException|Items)\\b"
+)
+
+#show regex("C\\+\\+(?:17)?"): it => it.text.replace("+", "\u{2060}+\u{2060}")
+
+#show regex("[A-Za-z_][A-Za-z0-9_:<>&()]{5,}"): it => break-ident(it.text)
 
 // ====================================================
 // АЎТАМАТЫЧНАЯ ПУНКТУАЦЫЯ ДЛЯ СПІСАЎ (СТП 01-2024)
@@ -55,13 +70,7 @@
 
 #no-page-number()
 #heading(numbering: none, outlined: false)[ЗМЕСТ]
-#{
-  show outline.entry: it => {
-    set grid(align: left + bottom)
-    it
-  }
-  outline(title: none, depth: 2, indent: auto)
-}
+#outline(title: none, depth: 2, indent: auto)
 
 = Уводзіны
 
@@ -78,13 +87,36 @@
 - распрацаваць функцыі дадання, рэдагавання, выдалення, пошуку, сартавання, справаздачнасці і адмены дзеянняў (Undo)
 - забяспечыць апрацоўку выключных сітуацый, журналіраванне і правесці тэсціраванне праграмы
 
-#include "01-literature-review.typ"
+#{
+  show raw: it => {
+    in-prose.update(false)
+    it
+    in-prose.update(true)
+  }
+  show table: it => {
+    in-prose.update(false)
+    it
+    in-prose.update(true)
+  }
+  show heading: it => {
+    in-prose.update(false)
+    it
+    in-prose.update(true)
+  }
+  show code-ident-re: it => context {
+    let s = break-ident(it.text)
+    if in-prose.get() and it.text.match(file-re) == none {
+      emph(s)
+    } else {
+      s
+    }
+  }
 
-#include "02-functional-design.typ"
-
-#include "03-program-modules.typ"
-
-#include "04-results.typ"
+  include "01-literature-review.typ"
+  include "02-functional-design.typ"
+  include "03-program-modules.typ"
+  include "04-results.typ"
+}
 
 #bibliography("refs.yml")
 

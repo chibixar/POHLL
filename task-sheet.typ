@@ -14,11 +14,10 @@
   topic: "Інфармацыйная сістэма па продажы камп'ютарных камплектуючых",
   deadline: "15 снежня 2026 г.",
   source-data: [
-    Звязаныя тэкставыя файлы каталога: categories.txt (спіс катэгорый і іх файлаў),
-    mice.txt (мышы), keyboards.txt (клавіятуры), monitors.txt (маніторы),
-    processors.txt (працэсары), ram.txt (аператыўная памяць); выхадныя файлы:
-    #text("inventory_report.txt") (справаздача па рэштках і кошце склада) і
-    logs.txt (часопіс дзеянняў карыстальнікаў).
+    Аперацыйная сістэма Linux, кампілятар GCC (стандарт C++17), сістэма зборкі CMake,
+    асяроддзе распрацоўкі Visual Studio Code. Звязаныя тэкставыя файлы каталога:
+    categories.txt, mice.txt, keyboards.txt, monitors.txt, processors.txt, ram.txt;
+    выхадныя файлы: #text("inventory_report.txt") і logs.txt.
   ],
   contents: (
     (0, [Ліст задання]),
@@ -42,8 +41,8 @@
   ),
   graphics: (
     [Дыяграма класаў (А2).],
-    [Схема алгарытму сартавання каталога sorted (А3).],
-    [Схема алгарытму загрузкі каталога #text("load_all") (А3).],
+    [Схема алгарытму сартавання каталога InventoryManager::sorted (А3).],
+    [Схема алгарытму загрузкі каталога #text("InventoryManager::load_all") (А3).],
   ),
   consultant: "А. М. Кавальчук",
   issue-date: "15.09.2026 г.",
@@ -86,25 +85,25 @@
     Факультэт #task.faculty
   ]
 
-  #v(0.8em)
+  #v(0.4em)
   #align(right, block(width: 7cm, align(left)[
     ЗАЦВЯРДЖАЮ \
     Загадчык кафедры
-    #v(1em)
+    #v(0.8em)
     #line(length: 100%, stroke: 0.5pt)
     #v(-0.5em)
     #align(center, caption-under[(подпіс)])
-    #v(0.4em)
+    #v(0.3em)
     «#box(width: 1.2cm, stroke: (bottom: 0.5pt))[]»
     #box(width: 3.2cm, stroke: (bottom: 0.5pt))[] #task.year г.
   ]))
 
-  #v(1.2em)
+  #v(0.6em)
   #align(center)[
     *ЗАДАННЕ* \
     па курсавым праектаванні
   ]
-  #v(0.8em)
+  #v(0.5em)
 
   Студэнту #field(task.student)
 
@@ -113,11 +112,18 @@
   #item(3)[Зыходныя даныя да працы #field(task.source-data)]
   #item(4)[
     Змест разлікова-тлумачальнай запіскі (пералік пытанняў, якія падлягаюць распрацоўцы):
-    #block(above: 0.3em, inset: (left: 0.5em))[
-      #set par(leading: 0.2em, spacing: 0pt)
+    #block(above: 0.25em, inset: (left: 0.5em))[
+      #set par(leading: 0.32em, spacing: 0pt)
       #stack(
-        spacing: 0.15em,
-        ..task.contents.map(((level, it)) => pad(left: level * 1.5em, emph(it))),
+        spacing: 0.22em,
+        ..task.contents.enumerate().map(((i, (level, it))) => {
+          let prev = if i > 0 { task.contents.at(i - 1).at(0) } else { 0 }
+          let top-pad = if level == 1 and prev == 0 { 0.2em }
+            else if level == 0 and i >= 12 { 0.2em }
+            else { 0pt }
+          pad(top: top-pad, left: level * 1.8em,
+            underline(offset: 2pt, stroke: 0.5pt, evade: false, emph(it)))
+        }),
       )
     ]
   ]

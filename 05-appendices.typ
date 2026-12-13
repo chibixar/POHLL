@@ -27,7 +27,7 @@
 ]
 
 // === ДАДАТАК Б ===
-#appendix[Схема алгарытму сартавання каталога sorted] <app-sorted-flow>
+#appendix[Схема алгарытму сартавання каталога InventoryManager::sorted] <app-sorted-flow>
 
 #course-drawing(
   paper: "a3",
@@ -40,13 +40,13 @@
   grid-row-align: "center",
   grid-origin-align: true,
   doc-code: [БДУІР КР 6-05-0611-05 315 ПД2],
-  title: [Схема алгарытму сартавання каталога sorted],
+  title: [Схема алгарытму сартавання каталога \ InventoryManager::sorted],
 )[
   #sorted-flow()
 ]
 
 // === ДАДАТАК В ===
-#appendix[Схема алгарытму загрузкі каталога #text("load_all")] <app-load-all-flow>
+#appendix[Схема алгарытму загрузкі каталога #text("InventoryManager::load_all")] <app-load-all-flow>
 
 #course-drawing(
   paper: "a3",
@@ -59,7 +59,7 @@
   grid-row-align: "center",
   grid-origin-align: true,
   doc-code: [БДУІР КР 6-05-0611-05 315 ПД3],
-  title: [Схема алгарытму загрузкі каталога #text("load_all")],
+  title: [Схема алгарытму загрузкі каталога \ #text("InventoryManager::load_all")],
 )[
   #load-all-flow()
 ]
@@ -70,7 +70,7 @@
 // на ліцавых старонках лістынга і 30 мм справа на адваротных.
 #[
   #set page(
-    binding: right,
+    binding: left,
     margin: (inside: 30mm, outside: 15mm, top: 20mm, bottom: 20mm),
     footer: context {
       let p = here().page()
@@ -98,9 +98,11 @@
     ([], [], []),
     ([БДУІР КР 6-05-0611-05 315 ПД1], [Дыяграма класаў], [А2]),
     ([], [], []),
-    ([БДУІР КР 6-05-0611-05 315 ПД2], [Схема алгарытму сартавання каталога sorted], [А3]),
+    ([БДУІР КР 6-05-0611-05 315 ПД2], [Схема алгарытму сартавання каталога], [А3]),
+    ([], [InventoryManager::sorted], []),
     ([], [], []),
-    ([БДУІР КР 6-05-0611-05 315 ПД3], [Схема алгарытму загрузкі каталога #text("load_all")], [А3]),
+    ([БДУІР КР 6-05-0611-05 315 ПД3], [Схема алгарытму загрузкі каталога], [А3]),
+    ([], [#text("InventoryManager::load_all")], []),
     ([], [], []),
     vedomost-section[Тэкставыя дакументы],
     ([], [], []),

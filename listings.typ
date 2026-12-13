@@ -1,11 +1,13 @@
 #let code-font = ("Consolas", "DejaVu Sans Mono", "Liberation Mono")
-#let code-size = 10pt
-// Колькасць знакаў Consolas 10 пт у полі шырынёй 165 мм.
-#let columns = 85
+#let code-size = 11pt
+// Колькасць знакаў Consolas 11 пт у полі шырынёй 165 мм.
+#let columns = 76
 
 #let format-listing(source) = {
   let trailing-comment = regex("^([ \\t]*)([^ \\t/\"'][^/\"']*?)[ \\t]+(//.*)$")
   source.split("\n").map(line => {
+    // Памяншаем 4-прабельныя водступы да 2 прабелаў з захаваннем укладзенасці.
+    let line = line.replace(regex("^(    )+"), m => "  " * calc.quo(m.text.len(), 4))
     let comment = line.match(trailing-comment)
     if comment == none { return line }
 

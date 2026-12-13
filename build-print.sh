@@ -42,9 +42,13 @@ if (( LISTING_START % 2 != 0 )); then
   echo "Warning: Appendix G starts on odd page $LISTING_START; update binding in 05-appendices.typ to 'binding: left'." >&2
 fi
 
-# Collect all single-sided A4 pages (everything except large drawings and duplex listing)
+# Collect all single-sided A4 pages (exclude task sheet pp. 2-3 printed duplex on 1 sheet,
+# large drawings PD1-PD3, and duplex Appendix G listing)
 SINGLE_RANGES=()
 for ((p = 1; p <= TOTAL_PAGES; p++)); do
+  if (( p == 2 || p == 3 )); then
+    continue
+  fi
   if [[ "$p" == "$PD1_PAGE" || "$p" == "$PD2_PAGE" || "$p" == "$PD3_PAGE" ]]; then
     continue
   fi

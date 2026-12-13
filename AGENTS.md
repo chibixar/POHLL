@@ -11,7 +11,7 @@
 ## Report
 
 - Write concise, impersonal Belarusian (`lang: "be"`). Keep open design questions in the notes. Include technical details the student has agreed to and can explain.
-- Use the document's normal typeface for data types and identifiers. Do not use Typst backtick markup to display them in monospace.
+- Highlight C++ class and method names in report prose with italics (via the `main.typ` prose rule). Do not use Typst backtick markup to display them in monospace.
 - Use the assignment sheet (`task/Заданне_на_курсавую_працу.docx`) for the report structure and СТП 01-2024 for formatting. Read the report guide before editing Typst.
 - Use Typst labels and references for sources (`refs.yml` + `@key`), figures, tables, and appendices. Use `--` for an en dash, `- ` for a simple list item, and a single hyphen inside words.
 

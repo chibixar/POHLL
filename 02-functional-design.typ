@@ -43,7 +43,7 @@
   (0.7fr, 1.4fr, 1.3fr, 2.4fr),
   ("ID", "Назва катэгорыі", "Файл захоўвання", "Апісанне"),
   left-cols: (3,),
-  size: 10.5pt,
+  size: 12pt,
   [1], [Мышы], [mice.txt], [Правадныя і бесправадныя мышы],
   [2], [Клавіятуры], [keyboards.txt], [Механічныя і мембранныя клавіятуры],
   [3], [Маніторы], [monitors.txt], [Дысплеі розных дыяганаляў і частот],
@@ -117,7 +117,7 @@
   (1.3fr, 1.2fr, 2.8fr),
   ("Дата і час", "Роля", "Выкананае дзеянне"),
   left-cols: (2,),
-  size: 10.5pt,
+  size: 12pt,
   [07.11.2026 18:30], [Сістэма], [Загрузка дадзеных з файлаў катэгорый],
   [07.11.2026 18:30], [Адміністратар], [Даданне RAM-9],
   [07.11.2026 18:31], [Адміністратар], [Адмена: Даданне RAM-9],
@@ -126,20 +126,40 @@
 
 Асноўнай уласнай структурай даных, праз якую праграма правярае ўнікальнасць артыкулаў і выконвае хуткі пошук тавараў, з'яўляецца шаблоннае бінарнае дрэва пошуку BinaryTree, аб'яўленае ў загалоўкавым файле tree.h. Вузлы дрэва захоўваюць запісы SkuRecord, якія змяшчаюць артыкул тавару (ключ параўнання) і невалодаючы ўказальнік на аб'ект Component. Дрэва падтрымлівае даданне і выдаленне значэння, пошук па ключы, вывад у выглядзе дрэва і ў выглядзе адсартаванага спіса, ачыстку, падлік вузлоў і праверку на пустату. Ніжэй прыведзены зыходны код загалоўкавага файла tree.h:
 
+#let compact-indent(src) = src.split("\n").map(l => l.replace(regex("^(    )+"), m => "  " * calc.quo(m.text.len(), 4))).join("\n")
+
 #block(width: 100%, breakable: true, above: 6pt, below: 6pt, {
   set par(first-line-indent: 0pt, justify: false, leading: 0.35em)
-  show raw: set text(font: ("Consolas", "DejaVu Sans Mono", "Liberation Mono"), size: 9pt)
-  raw(read("src/tree.h"), lang: "cpp", block: true)
+  show raw: set text(font: ("Consolas", "DejaVu Sans Mono", "Liberation Mono"), size: 11pt)
+  raw(compact-indent(read("src/tree.h")), lang: "cpp", block: true)
 })
 
-Рэалізацыя метадаў шаблона вынесена ў файл tree.tpp, які падключаецца ў канцы tree.h: рэкурсіўная ўстаўка вузла, пошук, выдаленне вузла з апрацоўкай трох выпадкаў (адсутнасць левага паддрэва, адсутнасць правага паддрэва, наяўнасць абодвух паддрэў), абыходы дрэва для вываду, а таксама капіраванне і ачыстка паддрэў. Бінарнае дрэва #text("sku_tree_") утрымліваецца ў класе InventoryManager і перабудоўваецца з кантэйнера #text("items_") метадам #text("rebuild_tree") пасля кожнага змянення каталога (даданне, выдаленне, рэдагаванне, адмена і паўторнае выкананне дзеяння). Метады #text("has_article"), #text("find_by_article_bst") і #text("display_sku_tree") працуюць праз гэтае дрэва, а модулі ConsoleUI.cpp і main.cpp звяртаюцца да яго апасродкавана праз InventoryManager. Самі аб'екты каталога захоўваюцца ў кантэйнеры #text("items_") (псеўданім Items у файле Command.h), які аб'яўлены на аснове ўласнага шаблоннага масіва VectorContainer.
+Рэалізацыя метадаў шаблона вынесена ў файл tree.tpp, які падключаецца ў канцы tree.h: рэкурсіўная ўстаўка вузла, пошук, выдаленне вузла з апрацоўкай трох выпадкаў (адсутнасць левага паддрэва, адсутнасць правага паддрэва, наяўнасць абодвух паддрэў), абыходы дрэва для вываду, а таксама капіраванне і ачыстка паддрэў. Бінарнае дрэва #text("sku_tree_") утрымліваецца ў класе InventoryManager і перабудоўваецца з кантэйнера #text("items_") метадам #text("rebuild_tree()") пасля кожнага змянення каталога (даданне, выдаленне, рэдагаванне, адмена і паўторнае выкананне дзеяння). Метады #text("has_article()"), #text("find_by_article_bst()") і #text("display_sku_tree()") працуюць праз гэтае дрэва, а модулі ConsoleUI.cpp і main.cpp звяртаюцца да яго апасродкавана праз InventoryManager.
+
+Самі аб'екты каталога захоўваюцца ў кантэйнеры #text("items_") (псеўданім Items у файле Command.h), пабудаваным на аснове ўласнага шаблоннага дынамічнага масіва VectorContainer з укладзеным ітэратарам BasicIterator. Загалоўкавы файл кантэйнера і ітэратара VectorContainer.h прыведзены ніжэй:
+
+#block(width: 100%, breakable: true, above: 6pt, below: 6pt, {
+  set par(first-line-indent: 0pt, justify: false, leading: 0.35em)
+  show raw: set text(font: ("Consolas", "DejaVu Sans Mono", "Liberation Mono"), size: 11pt)
+  raw(compact-indent(read("src/VectorContainer.h")), lang: "cpp", block: true)
+})
+
+Для апрацоўкі паслядоўнасцей праз ітэратары распрацаваны ўласныя шаблонныя алгарытмы пошуку, падліку і сартавання ў загалоўкавым файле Algorithms.h:
+
+#block(width: 100%, breakable: true, above: 6pt, below: 6pt, {
+  set par(first-line-indent: 0pt, justify: false, leading: 0.35em)
+  show raw: set text(font: ("Consolas", "DejaVu Sans Mono", "Liberation Mono"), size: 11pt)
+  raw(compact-indent(read("src/Algorithms.h")), lang: "cpp", block: true)
+})
+
+Разам з уласнымі структурамі даных і алгарытмамі ў праграме выкарыстоўваюцца сродкі стандартнай бібліятэкі STL: кантэйнеры #text("std::vector") (для захоўвання выбарак тавараў, спіса пунктаў меню і назваў палёў), #text("std::map") (для табліцы загружаных катэгорый у InventoryManager), #text("std::stack") (для стэкаў #text("history_") і #text("redo_") сістэмы адмены і паўторнага выканання дзеянняў), #text("std::string") (для тэкставых палёў і радкоў файлаў), а таксама стандартныя алгарытмы #text("std::sort") (для стандартнага сартавання каталога ў #text("InventoryManager::sorted()")) і #text("std::transform") (для прывядзення радкоў да ніжняга рэгістра пры пошуку без уліку рэгістра).
 
 == Распрацоўка дыяграмы класаў
 
 Дыяграма класаў прыкладання прыведзена ў дадатку @app-class-diagram.
 
 У аснове архітэктуры сістэмы ляжаць пяць узаемазвязаных груп тыпаў:
-- іерархія камплектуючых: базавы абстрактны клас Component, прамежкавыя класы PeripheralDevice і InternalHardware і пяць канкрэтных класаў (Mouse, Keyboard, Monitor, Processor, RAM), якія ўтвараюць тры ўзроўні наследавання
+- іерархія камплектуючых: базавы абстрактны клас Component, прамежкавыя класы PeripheralDevice і InternalHardware і пяць канкрэтных класаў (Mouse, Keyboard, Monitor, Processor, _RAM_), якія ўтвараюць тры ўзроўні наследавання
 - уласныя структуры даных і алгарытмы: шаблонны кантэйнер VectorContainer з ітэратарам BasicIterator, бінарнае дрэва пошуку BinaryTree з вузлом Node і шаблонныя алгарытмы модуля Algorithms.h
 - іерархія каманд (шаблон «Каманда»): абстрактны клас Command і яго рэалізацыі AddCommand, EditCommand, RemoveCommand для адмены і паўторнага выканання аперацый
 - іерархія выключэнняў: базавы клас InventoryException (ад #text("std::runtime_error")) і спадчыннікі FileException, ValidationException, NotFoundException
@@ -147,19 +167,17 @@
 
 == Апісанне класаў
 
-Ніжэй прыведзена апісанне класаў праграмы: для кожнага класа вызначаны прызначэнне, палі і метады. Назвы палёў і метадаў прыведзены так, як яны запісаны ў праграмным кодзе; параметры метадаў апушчаны. Поўны лістынг праграмы прадстаўлены ў дадатку @app-listing.
-
-=== Іерархія тавараў
+Ніжэй прыведзена апісанне класаў праграмы: для кожнага класа вызначаны прызначэнне, даныя (тып і імя поля) і метады. Назвы палёў і метадаў прыведзены так, як яны запісаны ў праграмным кодзе; параметры метадаў апушчаны. Поўны лістынг праграмы прадстаўлены ў дадатку @app-listing.
 
 Клас Component -- абстрактны базавы клас таварнай пазіцыі, які вызначае агульныя ўласцівасці ўсіх камплектуючых і паліморфны інтэрфейс працы з імі.
 
-Палі класа:
-- #text("id_") -- нумар запісу ў межах катэгорыі
-- #text("article_") -- унікальны складскі артыкул
-- #text("name_") -- найменне і мадэль вырабу
-- #text("manufacturer_") -- вытворца
-- #text("price_") -- кошт адзінкі тавару
-- #text("quantity_") -- колькасць на складзе
+Даныя класа:
+- #text("int id_") -- нумар запісу ў межах катэгорыі
+- #text("std::string article_") -- унікальны складскі артыкул
+- #text("std::string name_") -- найменне і мадэль вырабу
+- #text("std::string manufacturer_") -- вытворца
+- #text("double price_") -- кошт адзінкі тавару
+- #text("int quantity_") -- колькасць на складзе
 
 Метады класа:
 - #text("id()"), #text("article()"), #text("name()"), #text("manufacturer()"), #text("price()"), #text("quantity()") -- вяртаюць значэнні палёў
@@ -173,41 +191,75 @@
 
 Клас PeripheralDevice -- прамежкавы клас перыферыйных прылад, які расшырае Component інтэрфейсам падключэння.
 
-Палі класа:
-- #text("connection_") -- тып інтэрфейсу падключэння
+Даныя класа:
+- #text("std::string connection_") -- тып інтэрфейсу падключэння
 
 Метады класа:
 - #text("connection()"), #text("set_connection()") -- чытанне і праверка значэння поля
 - #text("department()") -- вяртае аддзел Peripheral
 - #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()"), #text("print_row()") -- дапаўняюць базавую рэалізацыю полем падключэння
 
-Клас InternalHardware -- прамежкавы клас унутраных камплектуючых.
+Клас InternalHardware -- прамежкавы клас унутраных камплектуючых, які расшырае Component параметрам энергаспажывання.
 
-Палі класа:
-- #text("tdp_") -- энергаспажыванне ў ватах
+Даныя класа:
+- #text("int tdp_") -- энергаспажыванне ў ватах
 
 Метады класа:
 - #text("tdp()"), #text("set_tdp()") -- чытанне і праверка значэння поля
 - #text("department()") -- вяртае аддзел Internal
 - #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()"), #text("print_row()") -- дапаўняюць базавую рэалізацыю полем TDP
 
-Канкрэтныя класы Mouse, Keyboard, Monitor, Processor і RAM рэалізуюць чыста віртуальныя метады базавага класа і захоўваюць уласныя характарыстыкі:
-- Mouse (наследуе PeripheralDevice): поле #text("dpi_") -- адчувальнасць сэнсара; метады #text("dpi()"), #text("set_dpi()")
-- Keyboard (наследуе PeripheralDevice): поле #text("switch_type_") -- тып пераключальнікаў; метады #text("switch_type()"), #text("set_switch_type()")
-- Monitor (наследуе PeripheralDevice): поле #text("refresh_rate_") -- частата абнаўлення; метады #text("refresh_rate()"), #text("set_refresh_rate()")
-- Processor (наследуе InternalHardware): поле #text("clock_mhz_") -- тактавая частата; метады #text("clock_mhz()"), #text("set_clock_mhz()")
-- RAM (наследуе InternalHardware): поле #text("capacity_gb_") -- аб'ём модуля; метады #text("capacity_gb()"), #text("set_capacity_gb()")
+Клас Mouse наследуе PeripheralDevice і апісвае камп'ютарную мыш.
 
-Кожны з гэтых класаў таксама перавызначае метады #text("category_id()"), #text("category_name()"), #text("clone()"), #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()") і #text("print_row()") для ўліку ўласнага поля.
+Даныя класа:
+- #text("int dpi_") -- адчувальнасць сэнсара ў DPI
 
-=== Кантэйнер і бінарнае дрэва
+Метады класа:
+- #text("dpi()"), #text("set_dpi()") -- чытанне і ўстаноўка адчувальнасці сэнсара
+- #text("category_id()"), #text("category_name()"), #text("clone()"), #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()"), #text("print_row()") -- рэалізацыя віртуальных метадаў з улікам поля #text("dpi_")
+
+Клас Keyboard наследуе PeripheralDevice і апісвае клавіятуру.
+
+Даныя класа:
+- #text("std::string switch_type_") -- тып пераключальнікаў
+
+Метады класа:
+- #text("switch_type()"), #text("set_switch_type()") -- чытанне і ўстаноўка тыпу пераключальнікаў
+- #text("category_id()"), #text("category_name()"), #text("clone()"), #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()"), #text("print_row()") -- рэалізацыя віртуальных метадаў з улікам поля #text("switch_type_")
+
+Клас Monitor наследуе PeripheralDevice і апісвае манітор.
+
+Даныя класа:
+- #text("int refresh_rate_") -- частата абнаўлення ў герцах
+
+Метады класа:
+- #text("refresh_rate()"), #text("set_refresh_rate()") -- чытанне і ўстаноўка частаты абнаўлення
+- #text("category_id()"), #text("category_name()"), #text("clone()"), #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()"), #text("print_row()") -- рэалізацыя віртуальных метадаў з улікам поля #text("refresh_rate_")
+
+Клас Processor наследуе InternalHardware і апісвае працэсар.
+
+Даныя класа:
+- #text("int clock_mhz_") -- тактавая частата ў мегагерцах
+
+Метады класа:
+- #text("clock_mhz()"), #text("set_clock_mhz()") -- чытанне і ўстаноўка тактавай частаты
+- #text("category_id()"), #text("category_name()"), #text("clone()"), #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()"), #text("print_row()") -- рэалізацыя віртуальных метадаў з улікам поля #text("clock_mhz_")
+
+Клас _RAM_ наследуе InternalHardware і апісвае модуль аператыўнай памяці.
+
+Даныя класа:
+- #text("int capacity_gb_") -- аб'ём модуля ў гігабайтах
+
+Метады класа:
+- #text("capacity_gb()"), #text("set_capacity_gb()") -- чытанне і ўстаноўка аб'ёму модуля
+- #text("category_id()"), #text("category_name()"), #text("clone()"), #text("field_names()"), #text("set_field()"), #text("serialize()"), #text("deserialize()"), #text("print_header()"), #text("print_row()") -- рэалізацыя віртуальных метадаў з улікам поля #text("capacity_gb_")
 
 Клас VectorContainer -- шаблонны дынамічны масіў з падтрымкай семантыкі перамяшчэння і забаронай капіравання, неабходны для захоўвання #text("std::unique_ptr<Component>").
 
-Палі класа:
-- #text("data_") -- указальнік на дынамічны буфер
-- #text("size_") -- колькасць элементаў
-- #text("cap_") -- ёмістасць буфера
+Даныя класа:
+- #text("T* data_") -- указальнік на дынамічны буфер
+- #text("size_t size_") -- колькасць элементаў
+- #text("size_t cap_") -- ёмістасць буфера
 
 Метады класа:
 - #text("reserve()") -- перавылучае буфер пры яго запаўненні
@@ -216,10 +268,10 @@
 - #text("size()"), #text("empty()"), #text("data()") -- вяртаюць памер, прыкмету пустаты і ўказальнік на буфер
 - #text("begin()"), #text("end()") -- вяртаюць ітэратары абыходу
 
-Укладзены клас BasicIterator -- шаблонны паслядоўны ітэратар.
+Укладзены клас BasicIterator -- шаблонны паслядоўны ітэратар кантэйнера VectorContainer.
 
-Палі класа:
-- #text("p_") -- указальнік на бягучы элемент
+Даныя класа:
+- #text("U* p_") -- указальнік на бягучы элемент
 
 Метады класа:
 - #text("operator*()"), #text("operator->()") -- доступ да элемента
@@ -228,9 +280,9 @@
 
 Клас BinaryTree -- шаблоннае бінарнае дрэва пошуку.
 
-Палі класа:
-- #text("root") -- корань дрэва (укладзеная структура Node з палямі #text("data"), #text("left"), #text("right"))
-- #text("count") -- колькасць вузлоў
+Даныя класа:
+- #text("Node* root") -- корань дрэва (укладзеная структура Node з палямі #text("T data"), #text("Node* left"), #text("Node* right"))
+- #text("int count") -- колькасць вузлоў
 
 Метады класа:
 - #text("add()"), #text("remove()") -- даданне і выдаленне значэння (рэкурсіўныя #text("insertNode()"), #text("removeNode()"), #text("findMin()"))
@@ -240,16 +292,14 @@
 - #text("size()"), #text("isEmpty()") -- колькасць вузлоў і прыкмета пустаты
 - канструктар капіравання, аператар прысвойвання і дэструктар -- глыбокае капіраванне і вызваленне памяці (#text("copyNode()"))
 
-Структура SkuRecord -- запіс індэкса дрэва.
+Структура SkuRecord -- запіс індэкса бінарнага дрэва.
 
-Палі структуры:
-- #text("article") -- артыкул (ключ параўнання)
-- #text("component") -- невалодаючы ўказальнік на тавар
+Даныя структуры:
+- #text("std::string article") -- артыкул (ключ параўнання)
+- #text("const Component* component") -- невалодаючы ўказальнік на тавар
 
 Метады структуры:
 - #text("operator<()"), #text("operator==()") -- параўнанне запісаў па артыкуле
-
-=== Шаблон «Каманда» і кіраванне каталогам
 
 Клас Command -- абстрактны інтэрфейс каманды, якая можа быць выканана і адменена.
 
@@ -260,10 +310,10 @@
 
 Клас AddCommand дадае тавар у канец каталога.
 
-Палі класа:
-- #text("items_") -- спасылка на кантэйнер тавараў
-- #text("item_") -- уладальны указальнік на новы тавар
-- #text("article_") -- артыкул для часопіса
+Даныя класа:
+- #text("Items& items_") -- спасылка на кантэйнер тавараў
+- #text("std::unique_ptr<Component> item_") -- уладальны ўказальнік на новы тавар
+- #text("std::string article_") -- артыкул для часопіса
 
 Метады класа:
 - #text("execute()") -- перадае тавар у кантэйнер
@@ -272,11 +322,11 @@
 
 Клас RemoveCommand выдаляе тавар з захаваннем яго пазіцыі.
 
-Палі класа:
-- #text("items_") -- спасылка на кантэйнер тавараў
-- #text("index_") -- пазіцыя тавару
-- #text("article_") -- артыкул для часопіса
-- #text("removed_") -- выдалены тавар
+Даныя класа:
+- #text("Items& items_") -- спасылка на кантэйнер тавараў
+- #text("size_t index_") -- пазіцыя тавару
+- #text("std::string article_") -- артыкул для часопіса
+- #text("std::unique_ptr<Component> removed_") -- выдалены тавар
 
 Метады класа:
 - #text("execute()") -- выдаляе тавар і захоўвае яго ў #text("removed_")
@@ -285,15 +335,15 @@
 
 Клас EditCommand змяняе поле тавару.
 
-Палі класа:
-- #text("items_") -- спасылка на кантэйнер тавараў
-- #text("index_") -- пазіцыя тавару
-- #text("field_") -- нумар поля
-- #text("value_") -- новае значэнне
-- #text("article_") -- артыкул для часопіса
-- #text("old_") -- рэзервовая копія тавару да змянення
+Даныя класа:
+- #text("Items& items_") -- спасылка на кантэйнер тавараў
+- #text("size_t index_") -- пазіцыя тавару
+- #text("int field_") -- нумар поля
+- #text("std::string value_") -- новае значэнне
+- #text("std::string article_") -- артыкул для часопіса
+- #text("std::unique_ptr<Component> old_") -- рэзервовая копія тавару да змянення
 
-Метады класа:
+#block(sticky: true, above: 0pt, below: 4pt)[Метады класа:]
 - #text("execute()") -- кланіруе тавар у #text("old_") і змяняе поле
 - #text("undo()") -- аднаўляе тавар з #text("old_")
 - #text("description()") -- апісанне аперацыі
@@ -302,14 +352,14 @@
 
 Клас InventoryManager -- цэнтральны клас кіравання каталогам, пошукам, справаздачамі і гісторыяй змен.
 
-Палі класа:
-- #text("dir_") -- каталог файлаў даных
-- #text("items_") -- кантэйнер тавараў
-- #text("categories_") -- табліца загружаных катэгорый
-- #text("history_") -- стэк выкананых каманд для адмены
-- #text("redo_") -- стэк адмененых каманд для паўторнага выканання
-- #text("modified_") -- прыкмета незахаваных змен
-- #text("sku_tree_") -- бінарнае дрэва артыкулаў
+Даныя класа:
+- #text("std::string dir_") -- каталог файлаў даных
+- #text("Items items_") -- кантэйнер тавараў
+- #text("std::map<int, CategoryInfo> categories_") -- табліца загружаных катэгорый
+- #text("std::stack<std::unique_ptr<Command>> history_") -- стэк выкананых каманд для адмены
+- #text("std::stack<std::unique_ptr<Command>> redo_") -- стэк адмененых каманд для паўторнага выканання
+- #text("bool modified_") -- прыкмета незахаваных змен
+- #text("BinaryTree<SkuRecord> sku_tree_") -- бінарнае дрэва артыкулаў
 
 Метады класа:
 - #text("load_all()"), #text("save_all()") -- загрузка каталога з файлаў і яго захаванне
@@ -326,17 +376,23 @@
 - #text("write_report()") -- фарміраванне справаздачы па рэштках
 - #text("next_id()"), #text("index_of()"), #text("path()"), #text("size()"), #text("modified()") -- дапаможныя метады
 
-Структура CategoryInfo захоўвае ідэнтыфікатар, назву і імя файла катэгорыі (палі #text("id"), #text("name"), #text("file")).
+Структура CategoryInfo захоўвае апісанне адной катэгорыі тавараў.
 
-=== Дапаможныя класы і інтэрфейс
+Даныя структуры:
+- #text("int id") -- ідэнтыфікатар катэгорыі
+- #text("std::string name") -- назва катэгорыі
+- #text("std::string file") -- імя файла катэгорыі
 
-Клас ComponentFactory утрымлівае статычны метад #text("create()"), які па ідэнтыфікатары катэгорыі стварае адпаведны аб'ект тавару.
+Клас ComponentFactory -- фабрычны клас для стварэння аб'ектаў тавараў па ідэнтыфікатары катэгорыі.
+
+Метады класа:
+- #text("create()") -- статычны метад, які па ідэнтыфікатары катэгорыі стварае адпаведны аб'ект тавару
 
 Шаблонны клас #text("Menu<Context>") (файл Menu.h) -- кансольнае меню, у якім кожны пункт звязвае тэкставы надпіс з дзеяннем над аб'ектам тыпу Context (у праграме -- InventoryManager).
 
-Палі класа:
-- #text("title_") -- загаловак меню
-- #text("items_") -- вектар пунктаў; пункт змяшчае надпіс, дзеянне #text("std::function<void(Context&)>") і прыкмету даступнасці толькі адміністратару
+Даныя класа:
+- #text("std::string title_") -- загаловак меню
+- #text("std::vector<Item> items_") -- вектар пунктаў (укладзеная структура Item з палямі #text("std::string title"), #text("Action action"), #text("bool admin_only"))
 
 Метады класа:
 - #text("add()") -- дадае пункт у меню
