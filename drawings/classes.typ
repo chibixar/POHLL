@@ -121,7 +121,7 @@
 #let diagram(scale: 100%) = {
   set text(font: ("GOST type A", "Times New Roman"), size: 10.5pt, fill: rgb("#000000"), lang: "be")
   set block(spacing: 0pt)
-  let body = box(width: 1870pt, height: 915pt, {
+  let body = box(width: 1870pt, height: 960pt, {
     // =========================================================================
     // 1. EXCEPTION HIERARCHY, CLI SIGNALS, SERVICES & DEPARTMENT (top-left)
     // =========================================================================
@@ -174,6 +174,19 @@
       ("+ set_role(): void", true, false),
       ("+ log(): void", true, false),
     ), hide-attrs: true)
+
+    // Menu<Context>: шаблонны клас кансольнага меню (y = 455..625, x = 15..193)
+    _class(15pt, 455pt, 178pt, auto, none, "Menu", false, (
+      ("- title_: std::string", false, false),
+      ("- items_: std::vector<Item>", false, false),
+    ), (
+      ("+ Menu()", false, false),
+      ("+ add(): void", false, false),
+      ("+ count(): size_t", false, false),
+      ("+ print(): void", false, false),
+      ("+ run(): void", false, false),
+    ))
+    _corner(125pt, 443pt, 68pt, 22pt, "Context")
 
     // Department: h = 70.25pt (y = 320..390.25)
     _class(296pt, 320pt, 165pt, auto, "«enumeration»", "Department", false, (
@@ -430,12 +443,13 @@
     // =========================================================================
     // 5. INVENTORY MANAGER & TEMPLATE CONTAINERS + NESTED TYPES (bottom-right)
     // =========================================================================
-    // InventoryManager: h = 509pt (y = 385..894)
+    // InventoryManager: h = ~549pt (y = 385..934)
     _class(1120pt, 385pt, 245pt, auto, none, "InventoryManager", false, (
       ("- dir_: std::string", false, false),
       ("- items_: Items", false, false),
       ("- categories_: std::map<int, CategoryInfo>", false, false),
       ("- history_: std::stack<std::unique_ptr<Command>>", false, false),
+      ("- redo_: std::stack<std::unique_ptr<Command>>", false, false),
       ("- modified_: bool", false, false),
       ("- sku_tree_: BinaryTree<SkuRecord>", false, false),
     ), (
@@ -453,6 +467,7 @@
       ("+ remove(): void", false, false),
       ("+ edit(): void", false, false),
       ("+ undo(): void", false, false),
+      ("+ redo(): void", false, false),
       ("+ find_by_article(): const Component&", false, false),
       ("+ find_by_article_bst(): const Component*", false, false),
       ("+ display_sku_tree(): void", false, false),
@@ -460,6 +475,7 @@
       ("+ filter_by_category(): std::vector<...>", false, false),
       ("+ filter_by_department(): std::vector<...>", false, false),
       ("+ filter_low_stock(): std::vector<...>", false, false),
+      ("+ filter_by_attributes(): std::vector<...>", false, false),
       ("+ search_by_manufacturer(): std::vector<...>", false, false),
       ("+ search_by_name(): std::vector<...>", false, false),
       ("+ search_by_price(): std::vector<...>", false, false),
@@ -467,6 +483,7 @@
       ("+ write_report(): void", false, false),
       ("+ size(): size_t", false, false),
       ("+ can_undo(): bool", false, false),
+      ("+ can_redo(): bool", false, false),
       ("+ modified(): bool", false, false),
     ))
 

@@ -1,10 +1,40 @@
 #include "ConsoleUI.h"
 #include "InventoryManager.h"
 #include "Logger.h"
+#include "Menu.h"
 #include "constants.h"
 #include "exceptions.h"
 #include <iostream>
 #include <string>
+
+namespace
+{
+// Стварэнне галоўнага меню: агульныя пункты ідуць першымі, адміністрацыйныя -- пасля іх.
+Menu<InventoryManager> build_menu()
+{
+    auto done = [](const char* text) { std::cout << UI::GREEN << text << UI::RESET << "\n"; };
+
+    Menu<InventoryManager> menu("MAIN MENU");
+    menu.add("Catalog & View Filters (Categories / Depts / Stock)", [](InventoryManager& m) { cli::show_filter_menu(m); });
+    menu.add("Search Items (SKU, Name, Price, Brand)", [](InventoryManager& m) { cli::search(m); });
+    menu.add("Sort Catalog (Custom vs STL)", [](InventoryManager& m) { cli::sort_menu(m); });
+    menu.add("Display Article Binary Search Tree (Data Structure)", [](InventoryManager& m) { m.display_sku_tree(std::cout); });
+    menu.add("Export Inventory Audit Report", [done](InventoryManager& m) {
+        m.write_report("inventory_report.txt");
+        done("Report saved to inventory_report.txt");
+    });
+    menu.add("Add New Product", [](InventoryManager& m) { cli::add_item(m); }, true);
+    menu.add("Edit Product Details", [](InventoryManager& m) { cli::edit_item(m); }, true);
+    menu.add("Remove Product", [done](InventoryManager& m) {
+        m.remove(cli::read_line("Enter SKU to remove: "));
+        done("Product removed.");
+    }, true);
+    menu.add("Undo Last Action", [done](InventoryManager& m) { m.undo(); done("Previous action reverted."); }, true);
+    menu.add("Redo Undone Action", [done](InventoryManager& m) { m.redo(); done("Undone action restored."); }, true);
+    menu.add("Save Changes to Disk", [done](InventoryManager& m) { m.save_all(); done("All files saved to disk."); }, true);
+    return menu;
+}
+}
 
 int main(int argc, char* argv[])
 {
@@ -30,39 +60,21 @@ int main(int argc, char* argv[])
         Role role = static_cast<Role>(cli::read_int("Role: ", 1, 2));
         Logger::set_role(role == Role::Admin ? "Administrator" : "StandardUser");
 
+        bool admin = (role == Role::Admin);
+        Menu<InventoryManager> menu = build_menu();
+
         // Галоўны цыкл апрацоўкі каманд меню з лакальным перахопам памылак.
         while (true)
         {
-            cli::print_menu(role);
-            int max_choice = (role == Role::Admin) ? 10 : 5;
+            menu.print(admin);
+            int max_choice = admin ? MENU_MAX : static_cast<int>(menu.count(false));
             int action = cli::read_int("\nSelect Action: ", MENU_EXIT, max_choice);
             if (action == MENU_EXIT)
                 break;
 
             try
             {
-                switch (action)
-                {
-                case 1: cli::show_filter_menu(mgr); break;
-                case 2: cli::search(mgr); break;
-                case 3: cli::sort_menu(mgr); break;
-                case 4: mgr.display_sku_tree(std::cout); break;
-                case 5: mgr.write_report("inventory_report.txt");
-                        std::cout << UI::GREEN << "Report saved to inventory_report.txt\n" << UI::RESET;
-                        break;
-                case 6: cli::add_item(mgr); break;
-                case 7: cli::edit_item(mgr); break;
-                case 8: mgr.remove(cli::read_line("Enter SKU to remove: "));
-                        std::cout << UI::GREEN << "Product removed.\n" << UI::RESET;
-                        break;
-                case 9: mgr.undo();
-                        std::cout << UI::GREEN << "Previous action reverted.\n" << UI::RESET;
-                        break;
-                case 10: mgr.save_all();
-                         std::cout << UI::GREEN << "All files saved to disk.\n" << UI::RESET;
-                         break;
-                default: break;
-                }
+                menu.run(action, admin, mgr);
             }
             catch (const InventoryException& e)
             {
@@ -71,7 +83,7 @@ int main(int argc, char* argv[])
         }
 
         // Прапанова захаваць змены перад выхадам пры наяўнасці мадыфікацый.
-        if (role == Role::Admin && mgr.modified())
+        if (admin && mgr.modified())
         {
             std::string ans = cli::read_line("Unsaved modifications exist. Save before exiting? (y/n): ");
             if (ans == "y" || ans == "Y")

@@ -52,6 +52,7 @@
   "src/Command.h",
   "src/InventoryManager.h",
   "src/InventoryManager.cpp",
+  "src/Menu.h",
   "src/ConsoleUI.h",
   "src/ConsoleUI.cpp",
   "src/main.cpp",

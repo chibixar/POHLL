@@ -16,7 +16,6 @@ int read_int(const std::string& prompt, int lo, int hi);
 double read_double(const std::string& prompt);
 
 void print_banner();
-void print_menu(Role role);
 
 int choose_category(const InventoryManager& mgr);
 void show_filter_menu(const InventoryManager& mgr);

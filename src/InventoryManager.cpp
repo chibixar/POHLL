@@ -1,7 +1,9 @@
 #include "InventoryManager.h"
 #include "Algorithms.h"
 #include "ComponentFactory.h"
+#include "Internals.h"
 #include "Logger.h"
+#include "Peripherals.h"
 #include "constants.h"
 #include "exceptions.h"
 #include "validation.h"
@@ -71,6 +73,7 @@ void InventoryManager::push_done(std::unique_ptr<Command> cmd)
 {
     Logger::log(cmd->description());
     history_.push(std::move(cmd));
+    redo_ = std::stack<std::unique_ptr<Command>>(); // Новае дзеянне робіць адмененыя непрыдатнымі.
     modified_ = true;
     rebuild_tree();
 }
@@ -86,6 +89,7 @@ size_t InventoryManager::load_all()
     categories_.clear();
     sku_tree_.clear();
     history_ = std::stack<std::unique_ptr<Command>>();
+    redo_ = std::stack<std::unique_ptr<Command>>();
     size_t bad = 0;
 
     // Чытанне маніфеста катэгорый з пропускам пашкоджаных радкоў.
@@ -226,6 +230,21 @@ void InventoryManager::undo()
     rebuild_tree();
     modified_ = true;
     Logger::log("Reverted: " + cmd->description());
+    redo_.push(std::move(cmd));
+}
+
+// Паўторнае выкананне апошняй адмененай аперацыі з вяршыні стэка redo_.
+void InventoryManager::redo()
+{
+    if (redo_.empty())
+        throw InventoryException("Redo history is empty. Nothing to redo.");
+    auto cmd = std::move(redo_.top());
+    redo_.pop();
+    cmd->execute();
+    rebuild_tree();
+    modified_ = true;
+    Logger::log("Redone: " + cmd->description());
+    history_.push(std::move(cmd));
 }
 
 const Component& InventoryManager::find_by_article(const std::string& article) const
@@ -281,6 +300,52 @@ std::vector<const Component*> InventoryManager::filter_low_stock(int threshold) 
     for (const auto& item : items_)
         if (item->quantity() <= threshold)
             result.push_back(item.get());
+    return result;
+}
+
+// Камбінаваная фільтрацыя каталога па некалькіх атрыбутах тавару і яго падкласаў.
+std::vector<const Component*> InventoryManager::filter_by_attributes(
+    int category_id,
+    const std::string& manufacturer,
+    double min_price,
+    double max_price,
+    int min_qty,
+    const std::string& connection,
+    int max_tdp) const
+{
+    if (min_price >= 0.0 && max_price >= 0.0 && min_price > max_price)
+        throw ValidationException("Minimum price cannot exceed maximum price.");
+
+    std::string brand_needle = lower(manufacturer);
+    std::string conn_needle = lower(connection);
+    std::vector<const Component*> result;
+
+    for (const auto& item : items_)
+    {
+        if (category_id > 0 && item->category_id() != category_id)
+            continue;
+        if (!brand_needle.empty() && lower(item->manufacturer()).find(brand_needle) == std::string::npos)
+            continue;
+        if (min_price >= 0.0 && item->price() < min_price)
+            continue;
+        if (max_price >= 0.0 && item->price() > max_price)
+            continue;
+        if (min_qty >= 0 && item->quantity() < min_qty)
+            continue;
+        if (!conn_needle.empty())
+        {
+            const auto* p = dynamic_cast<const PeripheralDevice*>(item.get());
+            if (!p || lower(p->connection()).find(conn_needle) == std::string::npos)
+                continue;
+        }
+        if (max_tdp >= 0)
+        {
+            const auto* h = dynamic_cast<const InternalHardware*>(item.get());
+            if (!h || h->tdp() > max_tdp)
+                continue;
+        }
+        result.push_back(item.get());
+    }
     return result;
 }
 

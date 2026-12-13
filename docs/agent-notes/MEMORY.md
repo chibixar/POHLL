@@ -41,3 +41,14 @@
 - Push `feat/i18n-be` in `slav_typst/bsuir-core` and merge to `main` (then update submodule pointer if merge creates a new commit).
 - Push `KURSACH` `main` branch when satisfied.
 - Final proofread of `main.pdf` (80 pages, full listing of all 24 `src/*.{h,tpp,cpp}` files at `10pt` with Belarusian comments) before printing/defense.
+## Update 2026-12-13 (review feedback)
+- Redo added: InventoryManager::redo(), стэк redo_ (ачышчаецца ў push_done), меню: 10 = Redo, 11 = Save, MENU_MAX = 11.
+- Report: на тытуле «Студэнт гр. 550503» злева; крокі алгарытмаў -- «Крок N.» з аб'ектам першым; 2.3 -- клас -> палі -> метады (пустыя дужкі); у 2.1 лістынг tree.h (BinaryTree) замест VectorContainer; у заключэнні сістэмныя патрабаванні.
+- Дыяграма класаў -- без сеткі; схемы алгарытмаў -- з сеткай.
+- Screenshots updated (`images/01_main_menu.png`, `images/05_add_undo.png` with Undo+Redo, new `images/06_attr_filter.png`); `04-results.typ` updated; `main.pdf` is 91 pages.
+- Template `Menu<Context>` added in `src/Menu.h`, wired in `src/main.cpp`, added to `drawings/classes.typ`, `listings.typ`, and section 2.3.4; `cli::print_menu` removed.
+- Zone grid axes in `bsuir-core/src/drawing-sheet.typ` updated to thicker line (`1.2mm`) with outward-only ticks (`tick-in: 0mm`, `tick-out: 2.5mm`).
+- `main.typ`: added `#include "task-sheet.typ"` between title page and ЗМЕСТ (pages 2–3, unnumbered); added zero-width break opportunities in long identifiers to eliminate stretched spaces in justified prose. `main.pdf` is now 88 pages.
+- Combined attribute filtering `InventoryManager::filter_by_attributes(...)` added (category, manufacturer, price range, min quantity, peripheral connection interface, internal max TDP), wired as option 5 in `cli::show_filter_menu`, added to `drawings/classes.typ` and section 2.3.3.
+- Section 2.2 rewritten to describe UML notation, all 5 type groups, auxiliary structs/enums, and UML relationships.
+- Section 3.2: `#show enum` moved above `InventoryManager::add` so both `add` and `save_all` use `Крок N.`. `main.pdf` is now 90 pages.

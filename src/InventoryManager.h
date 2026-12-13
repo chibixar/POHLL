@@ -42,6 +42,7 @@ class InventoryManager
     Items items_;                                 // Асноўнае сховішча аб'ектаў тавараў.
     std::map<int, CategoryInfo> categories_;      // Табліца загружаных катэгорый.
     std::stack<std::unique_ptr<Command>> history_; // Стэк выкананых каманд для адмены.
+    std::stack<std::unique_ptr<Command>> redo_;   // Стэк адмененых каманд для паўторнага выканання.
     bool modified_ = false;                       // Прыкмета наяўнасці незахаваных змен.
 
     BinaryTree<SkuRecord> sku_tree_;              // Індэкснае дрэва пошуку па артыкуле.
@@ -65,6 +66,7 @@ public:
     void remove(const std::string& article);
     void edit(const std::string& article, int field_no, const std::string& value);
     void undo();
+    void redo();
 
     const Component& find_by_article(const std::string& article) const;
     const Component* find_by_article_bst(const std::string& article) const;
@@ -74,6 +76,14 @@ public:
     std::vector<const Component*> filter_by_category(int category_id) const;
     std::vector<const Component*> filter_by_department(Department dept) const;
     std::vector<const Component*> filter_low_stock(int threshold) const;
+    std::vector<const Component*> filter_by_attributes(
+        int category_id,
+        const std::string& manufacturer,
+        double min_price,
+        double max_price,
+        int min_qty,
+        const std::string& connection,
+        int max_tdp) const;
     std::vector<const Component*> search_by_manufacturer(const std::string& text) const;
     std::vector<const Component*> search_by_name(const std::string& text) const;
     std::vector<const Component*> search_by_price(double lo, double hi) const;
@@ -83,6 +93,7 @@ public:
 
     size_t size() const { return items_.size(); }
     bool can_undo() const { return !history_.empty(); }
+    bool can_redo() const { return !redo_.empty(); }
     bool modified() const { return modified_; }
 };
 

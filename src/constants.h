@@ -17,7 +17,7 @@ namespace UI {
 
 // Межы пунктаў галоўнага меню.
 inline constexpr int MENU_EXIT = 0;
-inline constexpr int MENU_MAX  = 10;
+inline constexpr int MENU_MAX  = 11;
 
 // Максімальная даўжыня тэкставых палёў у сімвалах.
 inline constexpr int ARTICLE_LEN = 16;

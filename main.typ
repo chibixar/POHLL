@@ -8,6 +8,8 @@
 
 #course-project-title()
 
+#include "task-sheet.typ"
+
 #show math.equation: it => {
   show ".": ","
   if it.block { pad(y: 0.5em, it) } else { it }
@@ -20,10 +22,16 @@
 // ==========================================
 // ТЭКСТ КУРСАВОЙ ПРАЦЫ
 // ==========================================
-// Ліст задання (task-sheet.typ, 2 старонкі) друкуецца асобна і падшываецца
-// паміж тытульным лістом (с. 1) і зместам (с. 4).
 
 #show: stp.with(lang: "be", line-spacing: 18pt)
+
+// Доўгія ідэнтыфікатары (CamelCase, snake_case, a::b, шаблонныя тыпы) атрымліваюць
+// месцы пераносу, каб радкі з імі не расцягваліся прабеламі пры выраўноўванні па шырыні.
+#show regex("[A-Za-z_][A-Za-z0-9_:<>&()]{5,}"): it => {
+  it.text
+    .replace(regex("(_+|::|<)([A-Za-z0-9])"), m => m.captures.at(0) + "\u{200B}" + m.captures.at(1))
+    .replace(regex("([a-z0-9])([A-Z])"), m => m.captures.at(0) + "\u{200B}" + m.captures.at(1))
+}
 
 // ====================================================
 // АЎТАМАТЫЧНАЯ ПУНКТУАЦЫЯ ДЛЯ СПІСАЎ (СТП 01-2024)
@@ -45,7 +53,6 @@
   }
 }
 
-#counter(page).update(4)
 #no-page-number()
 #heading(numbering: none, outlined: false)[ЗМЕСТ]
 #{

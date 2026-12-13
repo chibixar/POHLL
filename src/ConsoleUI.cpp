@@ -58,15 +58,16 @@ int choose_category(const InventoryManager& mgr)
     return id;
 }
 
-// Падменю прагляду ўсяго каталога і фільтрацыі па катэгорыі, аддзеле або астатку.
+// Падменю прагляду ўсяго каталога і фільтрацыі па катэгорыі, аддзеле, астатку або атрыбутах.
 void show_filter_menu(const InventoryManager& mgr)
 {
     std::cout << UI::CYAN << "\n--- View & Filtering Options ---\n" << UI::RESET;
     std::cout << "1. Display All Items\n"
               << "2. Filter by Category (Mouse, RAM, etc.)\n"
               << "3. Filter by Department (Peripherals vs Internals)\n"
-              << "4. View Low Stock Items (<= " << LOW_STOCK_THRESHOLD << " units)\n";
-    int choice = read_int("Select view filter (0 to cancel): ", 0, 4);
+              << "4. View Low Stock Items (<= " << LOW_STOCK_THRESHOLD << " units)\n"
+              << "5. Filter by Attributes (Brand, Price, Stock, Interface / TDP)\n";
+    int choice = read_int("Select view filter (0 to cancel): ", 0, 5);
     switch (choice)
     {
     case 1:
@@ -90,6 +91,38 @@ void show_filter_menu(const InventoryManager& mgr)
         std::cout << UI::YELLOW << "\nItems needing restock:\n" << UI::RESET;
         print_table(std::cout, mgr.filter_low_stock(LOW_STOCK_THRESHOLD));
         break;
+    case 5:
+    {
+        std::cout << UI::CYAN << "\n--- Attribute Filter (press Enter to skip any field) ---\n" << UI::RESET;
+        std::cout << "Categories (0 = any):";
+        for (const auto& [id, info] : mgr.categories())
+            std::cout << "  [" << id << "] " << info.name;
+        std::cout << "\n";
+
+        std::string raw = read_line("Category ID (0 or Enter for any): ");
+        int cat_id = raw.empty() ? 0 : parse_int(raw, "Category ID");
+        if (cat_id != 0 && !mgr.categories().count(cat_id))
+            throw NotFoundException("Category does not exist.");
+
+        std::string brand = read_line("Manufacturer contains: ");
+
+        raw = read_line("Min Price ($): ");
+        double min_price = raw.empty() ? -1.0 : parse_double(raw, "Min Price");
+
+        raw = read_line("Max Price ($): ");
+        double max_price = raw.empty() ? -1.0 : parse_double(raw, "Max Price");
+
+        raw = read_line("Min Quantity on stock: ");
+        int min_qty = raw.empty() ? -1 : parse_int(raw, "Min Quantity");
+
+        std::string conn = read_line("Connection interface (peripherals, e.g. USB / Wireless / HDMI): ");
+
+        raw = read_line("Max TDP in Watts (internal hardware): ");
+        int max_tdp = raw.empty() ? -1 : parse_int(raw, "Max TDP");
+
+        print_table(std::cout, mgr.filter_by_attributes(cat_id, brand, min_price, max_price, min_qty, conn, max_tdp));
+        break;
+    }
     default:
         break;
     }
@@ -201,28 +234,5 @@ void print_banner()
     std::cout << "     PC HARDWARE INVENTORY & WAREHOUSE SYSTEM        \n";
     std::cout << "=====================================================\n";
     std::cout << UI::RESET;
-}
-
-// Адлюстраванне пунктаў галоўнага меню ў залежнасці ад ролі карыстальніка.
-void print_menu(Role role)
-{
-    std::cout << "\n" << UI::MAGENTA << UI::BOLD << "MAIN MENU" << UI::RESET << "\n";
-    std::cout << " 1. Catalog & View Filters (Categories / Depts / Stock)\n";
-    std::cout << " 2. Search Items (SKU, Name, Price, Brand)\n";
-    std::cout << " 3. Sort Catalog (Custom vs STL)\n";
-    std::cout << " 4. Display Article Binary Search Tree (Data Structure)\n";
-    std::cout << " 5. Export Inventory Audit Report\n";
-
-    if (role == Role::Admin)
-    {
-        std::cout << UI::YELLOW;
-        std::cout << " 6. Add New Product\n";
-        std::cout << " 7. Edit Product Details\n";
-        std::cout << " 8. Remove Product\n";
-        std::cout << " 9. Undo Last Action\n";
-        std::cout << "10. Save Changes to Disk\n";
-        std::cout << UI::RESET;
-    }
-    std::cout << " 0. Exit System\n";
 }
 }
