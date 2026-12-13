@@ -10,24 +10,25 @@
 
 #show enum: it => {
   for (i, item) in it.children.enumerate() {
-    par(first-line-indent: (amount: 1.25cm, all: true))[Крок #(i + 1). #item.body]
+    par(first-line-indent: (amount: 1.25cm, all: true))[*Крок #(i + 1).* #item.body]
   }
 }
 
-#block(breakable: false)[
 == Распрацоўка алгарытмаў
 
-Метад InventoryManager::add дадае новы кампанент у каталог з праверкай катэгорыі і ўнікальнасці артыкула праз шаблон «Каманда».
+=== Алгарытм дадання кампанента ў каталог
 
-Уваходныя даныя метаду: item -- унікальны ўказальнік на новы кампанент, права ўладання перадаецца метаду, тып #text("std::unique_ptr<Component>").
+Метад #text("InventoryManager::add(std::unique_ptr<Component> item)"). Дадае новы кампанент у каталог з праверкай катэгорыі і ўнікальнасці артыкула праз шаблон «Каманда».
 
-Прамежкавыя даныя метаду:
+*Уваходныя даныя:* item -- унікальны ўказальнік на новы кампанент, права ўладання перадаецца метаду, тып #text("std::unique_ptr<Component>").
+
+*Прамежкавыя даныя:*
 - #text("categories_") -- адлюстраванне загружаных катэгорый, тып #text("std::map<int, CategoryInfo>")
 - #text("sku_tree_") -- бінарнае дрэва пошуку артыкулаў, тып #text("BinaryTree<SkuRecord>")
 - #text("items_") -- кантэйнер кампанентаў, тып #text("VectorContainer<std::unique_ptr<Component>>")
 - cmd -- указальнік на каманду дадання, тып #text("std::unique_ptr<Command>")
 
-Выходныя даныя метаду: абноўлены кантэйнер #text("items_") з дададзеным кампанентам, перабудаванае індэкснае дрэва #text("sku_tree_"), папоўнены стэк каманд #text("history_") і ачышчаны стэк #text("redo_"), усталяваны ў true сцяг #text("modified_") і запіс аб даданні ў файле часопіса logs.txt (пры парушэнні ўмоў генеруецца выключэнне ValidationException або NotFoundException).
+*Выходныя даныя:* метад не вяртае значэння (void); абнаўляе кантэйнер #text("items_"), перабудоўвае індэкснае дрэва #text("sku_tree_"), папаўняе стэк каманд #text("history_"), ачышчае стэк #text("redo_"), усталёўвае ў true сцяг #text("modified_") і дадае запіс у файл часопіса logs.txt (пры парушэнні ўмоў генеруецца выключэнне ValidationException або NotFoundException).
 
 + Пачатак.
 + Указальнік item правяраецца на роўнасць nullptr; пры пустым значэнні генеруецца выключэнне ValidationException і выконваецца пераход да кроку 9.
@@ -38,19 +39,19 @@
 + Каманда cmd выконваецца выклікам #text("cmd->execute()"), які дадае кампанент у канец кантэйнера #text("items_").
 + Каманда cmd перадаецца ў метад #text("push_done"): запіс аб даданні фіксуецца ў часопісе, каманда змяшчаецца ў стэк #text("history_"), стэк #text("redo_") ачышчаецца, сцяг #text("modified_") атрымлівае значэнне true, а дрэва #text("sku_tree_") перабудоўваецца праз #text("rebuild_tree()").
 + Канец.
-]
 
-#block(breakable: false)[
-Метад #text("InventoryManager::save_all") захоўвае ўсе кампаненты каталога ў адпаведныя тэкставыя файлы катэгорый.
+=== Алгарытм захавання каталога ў файлы катэгорый
 
-Уваходныя даныя метаду: адсутнічаюць параметры; выкарыстоўваецца стан аб'екта: адлюстраванне #text("categories_") тыпу #text("std::map<int, CategoryInfo>") і кантэйнер #text("items_") тыпу #text("VectorContainer<std::unique_ptr<Component>>").
+Метад #text("InventoryManager::save_all()"). Захоўвае ўсе кампаненты каталога ў адпаведныя тэкставыя файлы катэгорый.
 
-Прамежкавыя даныя метаду:
+*Уваходныя даныя:* параметры адсутнічаюць; выкарыстоўваецца стан аб'екта: адлюстраванне #text("categories_") тыпу #text("std::map<int, CategoryInfo>") і кантэйнер #text("items_") тыпу #text("VectorContainer<std::unique_ptr<Component>>").
+
+*Прамежкавыя даныя:*
 - id і info -- ідэнтыфікатар і апісанне бягучай катэгорыі (назва і імя файла), тыпы int і CategoryInfo
 - out -- выходны файлавы паток, тып std::ofstream
 - item -- бягучы элемент кантэйнера #text("items_"), тып #text("std::unique_ptr<Component>&")
 
-Выходныя даныя метаду: перазапісаныя тэкставыя файлы катэгорый (mice.txt, keyboards.txt, monitors.txt, processors.txt, ram.txt) з актуальнымі данымі каталога, скінуты ў false сцяг #text("modified_") і запіс аб паспяховым захаванні ў файле часопіса logs.txt (пры немагчымасці запісу генеруецца выключэнне FileException).
+*Выходныя даныя:* метад не вяртае значэння (void); перазапісвае тэкставыя файлы катэгорый (mice.txt, keyboards.txt, monitors.txt, processors.txt, ram.txt), скідвае ў false сцяг #text("modified_") і фіксуе запіс аб захаванні ў файле часопіса logs.txt (пры немагчымасці запісу генеруецца выключэнне FileException).
 
 + Пачатак.
 + Адлюстраванне #text("categories_") абыходзіцца цыклам па парах (id, info).
@@ -64,4 +65,3 @@
 + Прыкмета незахаваных змен #text("modified_") атрымлівае значэнне false.
 + Паведамленне аб паспяховым захаванні базы запісваецца праз Logger::log.
 + Канец.
-]

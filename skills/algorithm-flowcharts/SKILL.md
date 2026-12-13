@@ -5,7 +5,7 @@ description: Create or review programming flowcharts with bsuir-core using the s
 
 # Algorithm flowcharts
 
-Use for programming flowcharts, not numbered textual algorithms. Follow the current assignment and the student's instructions. In this project use Russian and the report's normal typeface for identifiers; do not use Typst backtick markup.
+Use for programming flowcharts, not numbered textual algorithms. Follow the current assignment and the student's instructions. In this project use Belarusian (`lang: "be"`) and the report's normal typeface for identifiers; do not use Typst backtick markup.
 
 ## Sources and algorithm
 
@@ -18,16 +18,20 @@ For this student's course project the instructor expects most substantive action
 ## Wording and detail
 
 - Show the meaningful initialization, conditions, branches, iteration, operations, calls and result of the chosen method. Do not hide essential behavior in ellipses or copy whole source fragments.
-- Start with a variables block when relevant: input, intermediate and output data. In the marketplace project use «Вх.», «Пр.» and «Вых.» in the data block as applicable. Give each variable its own line in a compact attached comment in the order «identifier -- meaning, тип X», for example «product -- текущий товар, тип Product*». Omit the C++ qualifier const from displayed types in the marketplace report. Retain pointers, references and template arguments. Keep identifiers and types in the normal typeface. Distinguish inputs, outputs and local state accurately. Use the same identifiers inside action and decision blocks. Specify the traversal order when it determines what «first» and «next» mean.
+- Start with an initial variables comment (`Ув.:`, `Пр.:`, `Вых.:`) attached to the first substantive block (never to the `Канец` terminal). Describe each variable with its meaning and type in the same style as the stepwise algorithms. Keep identifiers and types in the normal typeface and use the exact same identifiers inside action, loop, and decision blocks.
+- For all loops, ALWAYS use paired GOST 19.701-90 loop-limit symbols (`loop-start` and `loop-end`), not a decision diamond with a manual back-arrow. Every loop must have its own distinct parameter matching the source code (e.g., `i`, `cat_line`, `id`, `rec_line`): start block `Цыкл з параметрам <param>\n<умова/дыяпазон>`, end block `Канец цыклу па <param>`.
+- Per the assignment note, main algorithms chosen for flowcharts must NOT be trivial container add/delete/view methods (prefer multi-stage business logic such as `sorted` or `load_all`).
+- Do not put redundant stage labels (e.g., «Этап 2») in side comments; keep comment text focused on what the block does.
 - For calls use the predefined-process symbol and «ф. name()» followed by the purpose or result. Preserve actual names and case; identify the owning class in the block or an attached comment when needed. Explain important arguments and returns. Proposed function names must be recorded as provisional.
 - Write conditions without question marks; label every outgoing branch next to its line and show all applicable paths. Keep pointer depth, types, bounds and data relationships consistent with the code or agreed draft. Use one language for prose.
 
 ## Layout and verification
 
 - Plan the flow and every exit before placing nodes. Prefer a compact top-to-bottom main path and one common end. Put related nodes close enough to avoid excessive empty space and long lines, leaving room for labels, loops and comments. Do not stretch a scheme just to fill the page; select a suitable canvas and sheet, respecting reserved frame space.
-- Respect the dimensions enforced by the current library. At present ordinary symbols are 40 × 20 mm, terminals 40 × 10 mm and connectors 10 mm across. Do not override node sizes to accommodate text. Use concise wording, line breaks or an attached comment; adjust font size only as needed and keep it readable at the final printed size. Decision text must fit inside the diamond, and call text between its inner bars. Choose page size rather than scaling symbols when more space is needed.
-- Use ports and orthogonal routes; minimize unnecessary detours and crossings while maintaining clear direction, branch labels and merges. Do not draw through nodes, comments or text. For the marketplace drawings use at most one continuation (one pair of same-letter connectors) per flowchart. Reserve it for the transition that most benefits from it. Put adjacent calls on the same path and merge branches with a shared destination. Put an arrow on the returning segment at the junction before a loop condition so the direction is visible even when the shared segment already has an arrow. For a longer drawing that appears to require a second pair, rework the layout and consult the student if it still cannot fit legibly. If coordinates or block dimensions change, recalculate ports, bends, merge points, labels and comment leaders rather than blindly scaling the drawing.
-- Use library comment facilities: a solid open bracket and dashed attachment line, never a control-flow line. Frames and title blocks are needed for course drawings but are deferred until requested. Do not add captions under appendix drawings when project rules prohibit them.
+- Respect the GOST aspect ratio `height = width / 2` for all standard blocks (`process`, `decision`, `predefined`, `loop-start`, `loop-end`: `2 * unit × unit`, e.g., `36 × 18 mm` on the A3 `10 × 11` grid; terminals `2 * unit × unit / 2`, e.g., `36 × 9 mm`). Keep blocks aligned to grid column centers without arbitrary horizontal offsets.
+- Arrowheads are placed ONLY where a flow line enters a block — never where a line merges into another line at a T-junction. Into the `Канец` terminal, flow must enter ONLY from the top center (merge exception/alternative exits into the vertical trunk cleanly above the arrowhead so lines never overlap the arrowhead). Never exit a process block from its top edge (top is input; bottom/side is output).
+- Zone grid (`drawing-sheet`): flowcharts use `grid: true, grid-subrows: false` with thick axes (`1.2mm`), outward-only ticks (`tick-in: 0mm, tick-out: 2.5mm`), and axis ends padded by `tick-stroke / 2` so outer ticks meet the axes flush. Class diagrams use `grid: false`.
+- Use library comment facilities: a solid open bracket and dashed attachment line, never a control-flow line, and never attach a comment to the `Канец` terminal. Do not add captions under appendix drawings when project rules prohibit them.
 ## Required second pass
 
 After laying out the scheme, compile the complete report. Review the rendered pages as if seeing the drawing for the first time.

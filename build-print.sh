@@ -56,7 +56,7 @@ done
 
 PD1_OUT="print/${PD1_SIZE}_PD1_classes.pdf"
 PD2_OUT="print/${PD2_SIZE}_PD2_sorted.pdf"
-PD3_OUT="print/${PD3_SIZE}_PD3_remove_node.pdf"
+PD3_OUT="print/${PD3_SIZE}_PD3_load_all.pdf"
 
 pdftk main.pdf cat "${SINGLE_RANGES[@]}" output print/A4_single.pdf
 pdftk main.pdf cat "${LISTING_START}-${LISTING_END}" output print/A4_duplex_listing.pdf

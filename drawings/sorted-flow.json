@@ -18,15 +18,13 @@
     { "id": "call-std", "kind": "predefined", "cell": { "col": 6, "row": "F" }, "text": "ф. std::sort()\nСтандартнае сартаванне\nview па кампаратары less" },
     { "id": "finish", "kind": "terminal", "cell": { "col": 6, "row": "L" }, "dy": 4.5, "text": "Канец" },
 
-    { "id": "init-i", "kind": "process", "cell": { "col": 8, "row": "B" }, "text": "Пачатак sort_own:\ni = view.begin()" },
-    { "id": "loop-i", "kind": "decision", "cell": { "col": 8, "row": "D" }, "text": "Ёсць элементы?\ni != view.end()" },
-    { "id": "find-min", "kind": "process", "cell": { "col": 8, "row": "F" }, "text": "smallest = i; цыкл j = i + 1:\nпошук мін. у [i+1, end)\nпа кампаратары less" },
-    { "id": "need-swap", "kind": "decision", "cell": { "col": 8, "row": "H" }, "text": "Знойдзены меншы?\nsmallest != i" },
-    { "id": "do-swap", "kind": "predefined", "cell": { "col": 8, "row": "K" }, "text": "ф. std::swap()\nАбмяняць *i і *smallest" }
+    { "id": "loop-i", "kind": "loop-start", "cell": { "col": 8, "row": "B" }, "text": "Цыкл з параметрам i\nад view.begin() да view.end()" },
+    { "id": "find-min", "kind": "process", "cell": { "col": 8, "row": "D" }, "text": "smallest = i; цыкл j = i + 1:\nпошук мін. у [i+1, end)\nпа кампаратары less" },
+    { "id": "need-swap", "kind": "decision", "cell": { "col": 8, "row": "F" }, "text": "Знойдзены меншы?\nsmallest != i" },
+    { "id": "do-swap", "kind": "predefined", "cell": { "col": 8, "row": "H" }, "text": "ф. std::swap()\nАбмяняць *i і *smallest" },
+    { "id": "loop-i-end", "kind": "loop-end", "cell": { "col": 8, "row": "K" }, "text": "Канец цыклу па i" }
   ],
-  "junctions": [
-    { "id": "j-loop-i", "colTrack": 8, "rowTrack": "C" }
-  ],
+  "junctions": [],
   "routes": [
     { "id": "r1", "points": [{ "node": "start", "side": "bottom" }, { "node": "vars", "side": "top" }], "arrow": true },
     { "id": "r2", "points": [{ "node": "vars", "side": "bottom" }, { "node": "is-price", "side": "top" }], "arrow": true },
@@ -44,15 +42,14 @@
     { "id": "r13", "points": [{ "node": "get-view", "side": "bottom" }, { "node": "is-own", "side": "top" }], "arrow": true },
     { "id": "r14", "points": [{ "node": "is-own", "side": "bottom" }, { "node": "call-std", "side": "top" }], "arrow": true },
     { "id": "r15", "points": [{ "node": "call-std", "side": "bottom" }, { "node": "finish", "side": "top" }], "arrow": true },
-    { "id": "r16", "points": [{ "node": "is-own", "side": "right" }, { "colTrack": 7, "rowTrack": "D", "dx": -6 }, { "colTrack": 7, "rowTrack": "B", "dx": -6 }, { "node": "init-i", "side": "left" }], "arrow": true },
+    { "id": "r16", "points": [{ "node": "is-own", "side": "right" }, { "colTrack": 7, "rowTrack": "D" }, { "colTrack": 7, "rowTrack": "B" }, { "node": "loop-i", "side": "left" }], "arrow": true },
 
-    { "id": "r17", "points": [{ "node": "init-i", "side": "bottom" }, { "node": "loop-i", "side": "top" }], "arrow": true },
-    { "id": "r18", "points": [{ "node": "loop-i", "side": "left" }, { "colTrack": 7, "rowTrack": "D", "dx": 6 }, { "colTrack": 7, "rowTrack": "L", "dx": 6, "dy": -3 }, { "colTrack": 6, "rowTrack": "L", "dy": -3 }], "arrow": false },
     { "id": "r19", "points": [{ "node": "loop-i", "side": "bottom" }, { "node": "find-min", "side": "top" }], "arrow": true },
     { "id": "r20", "points": [{ "node": "find-min", "side": "bottom" }, { "node": "need-swap", "side": "top" }], "arrow": true },
     { "id": "r21", "points": [{ "node": "need-swap", "side": "bottom" }, { "node": "do-swap", "side": "top" }], "arrow": true },
-    { "id": "r22", "points": [{ "node": "do-swap", "side": "right" }, { "colTrack": 9, "rowTrack": "K" }, { "colTrack": 9, "rowTrack": "C" }, { "junction": "j-loop-i" }], "arrow": true },
-    { "id": "r23", "points": [{ "node": "need-swap", "side": "right" }, { "colTrack": 9, "rowTrack": "H" }], "arrow": false }
+    { "id": "r22", "points": [{ "node": "do-swap", "side": "bottom" }, { "node": "loop-i-end", "side": "top" }], "arrow": true },
+    { "id": "r23", "points": [{ "node": "need-swap", "side": "right" }, { "colTrack": 9, "rowTrack": "F" }, { "colTrack": 9, "rowTrack": "J" }, { "colTrack": 8, "rowTrack": "J" }], "arrow": false },
+    { "id": "r24", "points": [{ "node": "loop-i-end", "side": "bottom" }, { "colTrack": 8, "rowTrack": "L", "dy": -3 }, { "colTrack": 6, "rowTrack": "L", "dy": -3 }], "arrow": false }
   ],
   "labels": [
     { "id": "l1", "anchor": { "node": "is-price", "side": "left" }, "position": { "x": -16, "y": -5 }, "width": 12, "text": "Так" },
@@ -63,8 +60,6 @@
     { "id": "l6", "anchor": { "node": "is-total", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Не" },
     { "id": "l7", "anchor": { "node": "is-own", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Не" },
     { "id": "l8", "anchor": { "node": "is-own", "side": "right" }, "position": { "x": 6, "y": -5 }, "width": 10, "text": "Так" },
-    { "id": "l9", "anchor": { "node": "loop-i", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
-    { "id": "l10", "anchor": { "node": "loop-i", "side": "left" }, "position": { "x": -6, "y": -5 }, "width": 10, "text": "Не" },
     { "id": "l11", "anchor": { "node": "need-swap", "side": "bottom" }, "position": { "x": 6, "y": 4 }, "width": 12, "text": "Так" },
     { "id": "l12", "anchor": { "node": "need-swap", "side": "right" }, "position": { "x": 10, "y": -5 }, "width": 12, "text": "Не" },
     { "id": "l14", "anchor": { "node": "finish", "side": "top" }, "position": { "x": 16, "y": -8 }, "width": 28, "text": "вярнуць view" }
@@ -76,8 +71,8 @@
       "side": "left",
       "gap": 6,
       "width": 100,
-      "height": 28,
-      "text": "Метад InventoryManager::sorted().\nkey – крытэрый сартавання (SortKey: Price, Name,\nTotalValue, Quantity); own_algorithm – выбар sort_own (bool);\nview – вектар указальнікаў (vector<const Component*>);\nless – лямбда-кампаратар; i, j, smallest – ітэратары."
+      "height": 30,
+      "text": "Ув.: key – крытэрый сартавання (SortKey);\nown_algorithm – выбар алгарытму sort_own (bool).\nПр.: less – лямбда-кампаратар; i, j, smallest – ітэратары.\nВых.: view – адсартаваны спіс указальнікаў,\nтып vector<const Component*>."
     },
     {
       "id": "c-sort",
@@ -90,12 +85,30 @@
     },
     {
       "id": "c-algo",
-      "node": "init-i",
+      "node": "loop-i",
       "side": "right",
       "gap": 6,
       "width": 64,
       "height": 26,
       "text": "Уласны алгарытм sort_own выконвае\nсартаванне выбарам за O(n²) з крокам\nітэратара ++i; std::sort — за O(n log n)."
+    },
+    {
+      "id": "c-find-min",
+      "node": "find-min",
+      "side": "right",
+      "gap": 6,
+      "width": 64,
+      "height": 24,
+      "text": "Унутраны пошук мінімуму\nў неадсартаванай частцы\n[i + 1, end) па кампаратары less."
+    },
+    {
+      "id": "c-loop-end",
+      "node": "loop-i-end",
+      "side": "right",
+      "gap": 6,
+      "width": 64,
+      "height": 22,
+      "text": "Пасля завяршэння цыклу па i\nвектар view адсартаваны\nпа абраным ключы key."
     },
     {
       "id": "c-summary",

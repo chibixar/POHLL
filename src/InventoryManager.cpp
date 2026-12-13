@@ -93,12 +93,12 @@ size_t InventoryManager::load_all()
     size_t bad = 0;
 
     // Чытанне маніфеста катэгорый з пропускам пашкоджаных радкоў.
-    std::string line;
-    while (std::getline(cat, line))
+    std::string cat_line;
+    while (std::getline(cat, cat_line))
     {
-        if (trim(line).empty())
+        if (trim(cat_line).empty())
             continue;
-        auto parts = split(line, ';');
+        auto parts = split(cat_line, ';');
         try
         {
             if (parts.size() < 3)
@@ -128,15 +128,16 @@ size_t InventoryManager::load_all()
         }
 
         int line_no = 0;
-        while (std::getline(in, line))
+        std::string rec_line;
+        while (std::getline(in, rec_line))
         {
             ++line_no;
-            if (trim(line).empty())
+            if (trim(rec_line).empty())
                 continue;
             try
             {
                 auto item = ComponentFactory::create(id);
-                std::istringstream ss(line);
+                std::istringstream ss(rec_line);
                 item->deserialize(ss);
                 if (ss.peek() != std::char_traits<char>::eof())
                     throw FileException("Extraneous tokens at end of record");
