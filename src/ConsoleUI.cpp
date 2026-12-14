@@ -5,6 +5,7 @@
 #include "validation.h"
 #include <algorithm>
 #include <iostream>
+#include <set>
 #include <sstream>
 
 namespace cli
@@ -95,32 +96,49 @@ void show_filter_menu(const InventoryManager& mgr)
         break;
     case 5:
     {
-        std::cout << UI::CYAN << "\n--- Attribute Filter (press Enter to skip any field) ---\n" << UI::RESET;
-        std::cout << "Categories (0 or Enter = any):";
+        std::cout << UI::CYAN << "\n--- Multi-Parameter Attribute Filter ---\n" << UI::RESET;
+        std::cout << "Available filter parameters:\n";
+        std::cout << "  [1]  Category (";
+        bool first_cat = true;
         for (const auto& [id, info] : mgr.categories())
-            std::cout << "  [" << id << "] " << info.name;
-        std::cout << "\n";
-
-        FilterCriteria f;
-        std::string raw = read_line("Category ID(s) (e.g. 1 or 1,2; 0 or Enter for any): ");
-        if (!raw.empty() && raw != "0")
         {
-            std::replace(raw.begin(), raw.end(), ',', ' ');
-            std::istringstream ss(raw);
-            std::string tok;
-            while (ss >> tok)
-            {
-                int id = parse_int(tok, "Category ID");
-                if (id == 0)
-                {
-                    f.category_ids.clear();
-                    break;
-                }
-                if (!mgr.categories().count(id))
-                    throw NotFoundException("Category does not exist: " + tok);
-                f.category_ids.push_back(id);
-            }
+            if (!first_cat) std::cout << ", ";
+            std::cout << id << "=" << info.name;
+            first_cat = false;
         }
+        std::cout << ")\n"
+                  << "  [2]  ID\n"
+                  << "  [3]  SKU\n"
+                  << "  [4]  Product Name\n"
+                  << "  [5]  Manufacturer\n"
+                  << "  [6]  Price Range ($)\n"
+                  << "  [7]  Stock Range\n"
+                  << "  [8]  Interface (Peripherals: USB / Wireless / HDMI / DisplayPort)\n"
+                  << "  [9]  DPI Range (Mice)\n"
+                  << "  [10] Switch Type (Keyboards)\n"
+                  << "  [11] Refresh Rate Range in Hz (Monitors)\n"
+                  << "  [12] TDP Range in Watts (Internals)\n"
+                  << "  [13] Clock Speed Range in MHz (Processors)\n"
+                  << "  [14] RAM Capacity Range in GB (RAM)\n";
+
+        std::string sel = read_line("Select parameter numbers to filter by (e.g. 1,5,6 or 5 9; 0 to cancel): ");
+        if (sel.empty() || sel == "0")
+            break;
+
+        std::replace(sel.begin(), sel.end(), ',', ' ');
+        std::istringstream sel_ss(sel);
+        std::set<int> chosen;
+        std::string tok;
+        while (sel_ss >> tok)
+        {
+            int p = parse_int(tok, "Parameter number");
+            if (p == 0)
+                return;
+            check_range(p, 1, 14, "Parameter number");
+            chosen.insert(p);
+        }
+        if (chosen.empty())
+            break;
 
         auto opt_int = [](const std::string& prompt, const char* label) -> int
         {
@@ -132,49 +150,76 @@ void show_filter_menu(const InventoryManager& mgr)
             std::string s = read_line(prompt);
             return s.empty() ? -1.0 : parse_double(s, label);
         };
-        auto has_cat = [&](int cat_id)
-        {
-            return f.category_ids.empty() ||
-                   std::find(f.category_ids.begin(), f.category_ids.end(), cat_id) != f.category_ids.end();
-        };
 
-        f.id           = opt_int("ID: ", "ID");
-        f.article      = read_line("SKU contains: ");
-        f.name         = read_line("Product Name contains: ");
-        f.manufacturer = read_line("Manufacturer contains: ");
-        f.min_price    = opt_double("Min Price ($): ", "Min Price");
-        f.max_price    = opt_double("Max Price ($): ", "Max Price");
-        f.min_qty      = opt_int("Min Stock: ", "Min Stock");
-        f.max_qty      = opt_int("Max Stock: ", "Max Stock");
-
-        if (has_cat(CAT_MOUSE) || has_cat(CAT_KEYBOARD) || has_cat(CAT_MONITOR))
-            f.connection = read_line("Interface contains (USB / Wireless / HDMI / DisplayPort): ");
-        if (has_cat(CAT_MOUSE))
+        FilterCriteria f;
+        for (int p : chosen)
         {
-            f.min_dpi = opt_int("Min DPI: ", "Min DPI");
-            f.max_dpi = opt_int("Max DPI: ", "Max DPI");
-        }
-        if (has_cat(CAT_KEYBOARD))
-            f.switch_type = read_line("Switch Type contains: ");
-        if (has_cat(CAT_MONITOR))
-        {
-            f.min_refresh = opt_int("Min Refresh Rate (Hz): ", "Min Refresh Rate");
-            f.max_refresh = opt_int("Max Refresh Rate (Hz): ", "Max Refresh Rate");
-        }
-        if (has_cat(CAT_PROCESSOR) || has_cat(CAT_RAM))
-        {
-            f.min_tdp = opt_int("Min TDP (W): ", "Min TDP");
-            f.max_tdp = opt_int("Max TDP (W): ", "Max TDP");
-        }
-        if (has_cat(CAT_PROCESSOR))
-        {
-            f.min_clock = opt_int("Min Clock Speed (MHz): ", "Min Clock Speed");
-            f.max_clock = opt_int("Max Clock Speed (MHz): ", "Max Clock Speed");
-        }
-        if (has_cat(CAT_RAM))
-        {
-            f.min_capacity = opt_int("Min RAM Capacity (GB): ", "Min RAM Capacity");
-            f.max_capacity = opt_int("Max RAM Capacity (GB): ", "Max RAM Capacity");
+            switch (p)
+            {
+            case 1:
+            {
+                std::string raw = read_line("Category ID(s) (e.g. 1 or 1,2): ");
+                std::replace(raw.begin(), raw.end(), ',', ' ');
+                std::istringstream ss(raw);
+                std::string cid_tok;
+                while (ss >> cid_tok)
+                {
+                    int id = parse_int(cid_tok, "Category ID");
+                    if (!mgr.categories().count(id))
+                        throw NotFoundException("Category does not exist: " + cid_tok);
+                    f.category_ids.push_back(id);
+                }
+                break;
+            }
+            case 2:
+                f.id = parse_int(read_line("ID: "), "ID");
+                break;
+            case 3:
+                f.article = read_line("SKU contains: ");
+                break;
+            case 4:
+                f.name = read_line("Product Name contains: ");
+                break;
+            case 5:
+                f.manufacturer = read_line("Manufacturer contains: ");
+                break;
+            case 6:
+                f.min_price = opt_double("Min Price ($) (Enter for any): ", "Min Price");
+                f.max_price = opt_double("Max Price ($) (Enter for any): ", "Max Price");
+                break;
+            case 7:
+                f.min_qty = opt_int("Min Stock (Enter for any): ", "Min Stock");
+                f.max_qty = opt_int("Max Stock (Enter for any): ", "Max Stock");
+                break;
+            case 8:
+                f.connection = read_line("Interface contains (USB / Wireless / HDMI / DisplayPort): ");
+                break;
+            case 9:
+                f.min_dpi = opt_int("Min DPI (Enter for any): ", "Min DPI");
+                f.max_dpi = opt_int("Max DPI (Enter for any): ", "Max DPI");
+                break;
+            case 10:
+                f.switch_type = read_line("Switch Type contains: ");
+                break;
+            case 11:
+                f.min_refresh = opt_int("Min Refresh Rate in Hz (Enter for any): ", "Min Refresh Rate");
+                f.max_refresh = opt_int("Max Refresh Rate in Hz (Enter for any): ", "Max Refresh Rate");
+                break;
+            case 12:
+                f.min_tdp = opt_int("Min TDP in W (Enter for any): ", "Min TDP");
+                f.max_tdp = opt_int("Max TDP in W (Enter for any): ", "Max TDP");
+                break;
+            case 13:
+                f.min_clock = opt_int("Min Clock Speed in MHz (Enter for any): ", "Min Clock Speed");
+                f.max_clock = opt_int("Max Clock Speed in MHz (Enter for any): ", "Max Clock Speed");
+                break;
+            case 14:
+                f.min_capacity = opt_int("Min RAM Capacity in GB (Enter for any): ", "Min RAM Capacity");
+                f.max_capacity = opt_int("Max RAM Capacity in GB (Enter for any): ", "Max RAM Capacity");
+                break;
+            default:
+                break;
+            }
         }
 
         print_table(std::cout, mgr.filter_by_attributes(f));
