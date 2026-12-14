@@ -281,6 +281,30 @@ void sort_menu(const InventoryManager& mgr)
     print_table(std::cout, mgr.sorted(static_cast<SortKey>(key), method == 1));
 }
 
+// Падменю выбару і візуалізацыі глабальнага дрэва артыкулаў або дрэў па катэгорыях.
+void show_tree_menu(const InventoryManager& mgr)
+{
+    std::cout << UI::CYAN << "\n--- Binary Search Trees ---\n" << UI::RESET;
+    std::cout << "1. Global SKU Index Tree (all products, sorted by SKU)\n";
+
+    std::vector<int> cat_ids;
+    int option = 2;
+    for (const auto& [id, info] : mgr.categories())
+    {
+        std::cout << option++ << ". " << info.name << " Tree (sorted by "
+                  << InventoryManager::category_tree_metric_name(id) << ")\n";
+        cat_ids.push_back(id);
+    }
+
+    int choice = read_int("Select tree to display (0 to cancel): ", 0, static_cast<int>(cat_ids.size()) + 1);
+    if (choice == 0)
+        return;
+    if (choice == 1)
+        mgr.display_sku_tree(std::cout);
+    else
+        mgr.display_category_tree(cat_ids[static_cast<size_t>(choice - 2)], std::cout);
+}
+
 // Пакрокавы дыялог стварэння і валідацыі палёў новага тавару.
 void add_item(InventoryManager& mgr)
 {

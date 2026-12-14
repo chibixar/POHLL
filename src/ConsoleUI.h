@@ -21,6 +21,7 @@ int choose_category(const InventoryManager& mgr);
 void show_filter_menu(const InventoryManager& mgr);
 void search(const InventoryManager& mgr);
 void sort_menu(const InventoryManager& mgr);
+void show_tree_menu(const InventoryManager& mgr);
 void add_item(InventoryManager& mgr);
 void edit_item(InventoryManager& mgr);
 }

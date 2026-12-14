@@ -41,7 +41,7 @@
     + "|(?:[A-Za-z_][A-Za-z0-9_]*::)+[A-Za-z_][A-Za-z0-9_]*(?:<[^>]+>)?(?:\\(\\))?"
     + "|(?:VectorContainer|BasicIterator|BinaryTree|Menu)<[^>]+>"
     + "|[A-Za-z_][A-Za-z0-9_]*\\(\\)"
-    + "|\\b(?:Component|PeripheralDevice|InternalHardware|Mouse|Keyboard|Monitor|Processor|VectorContainer|BasicIterator|BinaryTree|Node|SkuRecord|Command|AddCommand|RemoveCommand|EditCommand|InventoryManager|CategoryInfo|ComponentFactory|Menu|Logger|InventoryException|ValidationException|FileException|NotFoundException|Items)\\b"
+    + "|\\b(?:Component|PeripheralDevice|InternalHardware|Mouse|Keyboard|Monitor|Processor|VectorContainer|BasicIterator|BinaryTree|Node|SkuRecord|MetricRecord|FilterCriteria|Command|AddCommand|RemoveCommand|EditCommand|InventoryManager|CategoryInfo|ComponentFactory|Menu|Logger|InventoryException|ValidationException|FileException|NotFoundException|Items)\\b"
 )
 
 #show regex("C\\+\\+(?:17)?"): it => it.text.replace("+", "\u{2060}+\u{2060}")

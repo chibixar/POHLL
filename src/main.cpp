@@ -18,7 +18,7 @@ Menu<InventoryManager> build_menu()
     menu.add("Catalog & View Filters (Categories / Depts / Stock)", [](InventoryManager& m) { cli::show_filter_menu(m); });
     menu.add("Search Items (SKU, Name, Price, Brand)", [](InventoryManager& m) { cli::search(m); });
     menu.add("Sort Catalog (Custom vs STL)", [](InventoryManager& m) { cli::sort_menu(m); });
-    menu.add("Display Article Binary Search Tree (Data Structure)", [](InventoryManager& m) { m.display_sku_tree(std::cout); });
+    menu.add("Display Binary Search Trees (SKU / Per-Category)", [](InventoryManager& m) { cli::show_tree_menu(m); });
     menu.add("Export Inventory Audit Report", [done](InventoryManager& m) {
         m.write_report("inventory_report.txt");
         done("Report saved to inventory_report.txt");

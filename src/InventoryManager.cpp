@@ -34,6 +34,19 @@ std::string lower(std::string s)
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return std::tolower(c); });
     return s;
 }
+// Фарміраванне індэкснага запісу для дрэва катэгорыі па яе ключавой характарыстыцы.
+MetricRecord make_metric_record(const Component& item)
+{
+    if (const auto* m = dynamic_cast<const Mouse*>(&item))
+        return {static_cast<double>(m->dpi()), std::to_string(m->dpi()) + " DPI", item.article(), &item};
+    if (const auto* mon = dynamic_cast<const Monitor*>(&item))
+        return {static_cast<double>(mon->refresh_rate()), std::to_string(mon->refresh_rate()) + " Hz", item.article(), &item};
+    if (const auto* cpu = dynamic_cast<const Processor*>(&item))
+        return {static_cast<double>(cpu->clock_mhz()), std::to_string(cpu->clock_mhz()) + " MHz", item.article(), &item};
+    if (const auto* ram = dynamic_cast<const RAM*>(&item))
+        return {static_cast<double>(ram->capacity_gb()), std::to_string(ram->capacity_gb()) + " GB", item.article(), &item};
+    return {item.price(), "$" + format_double(item.price(), 2), item.article(), &item};
+}
 }
 
 InventoryManager::InventoryManager(std::string data_dir) : dir_(std::move(data_dir)) {}
@@ -43,13 +56,16 @@ std::string InventoryManager::path(const std::string& file) const
     return dir_.empty() ? file : dir_ + "/" + file;
 }
 
-// Перабудова бінарнага дрэва пошуку пасля змянення складу каталога.
+// Перабудова бінарных дрэў пошуку пасля змянення складу каталога.
 void InventoryManager::rebuild_tree()
 {
     sku_tree_.clear();
+    category_trees_.clear();
     for (size_t i = 0; i < items_.size(); ++i)
     {
-        sku_tree_.add(SkuRecord{items_[i]->article(), items_[i].get()});
+        const Component* ptr = items_[i].get();
+        sku_tree_.add(SkuRecord{ptr->article(), ptr});
+        category_trees_[ptr->category_id()].add(make_metric_record(*ptr));
     }
 }
 
@@ -88,6 +104,7 @@ size_t InventoryManager::load_all()
     items_ = Items();
     categories_.clear();
     sku_tree_.clear();
+    category_trees_.clear();
     history_ = std::stack<std::unique_ptr<Command>>();
     redo_ = std::stack<std::unique_ptr<Command>>();
     size_t bad = 0;
@@ -264,9 +281,41 @@ const Component* InventoryManager::find_by_article_bst(const std::string& articl
 
 void InventoryManager::display_sku_tree(std::ostream& os) const
 {
-    os << UI::CYAN << "--- Visual Binary Search Tree (SKU Index) ---\n" << UI::RESET;
+    os << UI::CYAN << "--- Visual Binary Search Tree (Global SKU Index) ---\n" << UI::RESET;
     sku_tree_.print(os);
     os << UI::GRAY << "Tree Node Count: " << sku_tree_.size() << UI::RESET << "\n";
+}
+
+std::string InventoryManager::category_tree_metric_name(int category_id)
+{
+    switch (category_id)
+    {
+    case CAT_MOUSE:     return "DPI";
+    case CAT_KEYBOARD:  return "Price";
+    case CAT_MONITOR:   return "Refresh Rate";
+    case CAT_PROCESSOR: return "Clock Speed";
+    case CAT_RAM:       return "Capacity";
+    default:            return "Price";
+    }
+}
+
+void InventoryManager::display_category_tree(int category_id, std::ostream& os) const
+{
+    auto cat_it = categories_.find(category_id);
+    if (cat_it == categories_.end())
+        throw NotFoundException("Category does not exist.");
+
+    os << UI::CYAN << "--- Visual Binary Search Tree: " << cat_it->second.name
+       << " (sorted by " << category_tree_metric_name(category_id) << ") ---\n" << UI::RESET;
+    auto tree_it = category_trees_.find(category_id);
+    if (tree_it == category_trees_.end() || tree_it->second.isEmpty())
+    {
+        os << "(Empty Tree)\n";
+        os << UI::GRAY << "Tree Node Count: 0" << UI::RESET << "\n";
+        return;
+    }
+    tree_it->second.print(os);
+    os << UI::GRAY << "Tree Node Count: " << tree_it->second.size() << UI::RESET << "\n";
 }
 
 std::vector<const Component*> InventoryManager::all() const

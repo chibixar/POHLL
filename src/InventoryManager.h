@@ -27,6 +27,30 @@ inline std::ostream& operator<<(std::ostream& os, const SkuRecord& r)
     return os;
 }
 
+// Індэксны запіс для пабудовы бінарнага дрэва катэгорыі па ключавой лікавай характарыстыцы.
+struct MetricRecord
+{
+    double metric = 0.0;                  // Значэнне ключавой характарыстыкі катэгорыі.
+    std::string label;                    // Адфарматаваны подпіс значэння (напр. "20000 DPI").
+    std::string article;                  // Артыкул для развязвання роўных значэнняў.
+    const Component* component = nullptr; // Невалодаючы ўказальнік на тавар.
+
+    bool operator<(const MetricRecord& o) const
+    {
+        return metric != o.metric ? metric < o.metric : article < o.article;
+    }
+    bool operator==(const MetricRecord& o) const
+    {
+        return metric == o.metric && article == o.article;
+    }
+};
+
+inline std::ostream& operator<<(std::ostream& os, const MetricRecord& r)
+{
+    os << "[" << r.label << " | " << r.article << "]";
+    return os;
+}
+
 // Метаданыя зарэгістраванай катэгорыі тавараў і звязанага з ёй файла.
 struct CategoryInfo
 {
@@ -71,7 +95,8 @@ class InventoryManager
     std::stack<std::unique_ptr<Command>> redo_;   // Стэк адмененых каманд для паўторнага выканання.
     bool modified_ = false;                       // Прыкмета наяўнасці незахаваных змен.
 
-    BinaryTree<SkuRecord> sku_tree_;              // Індэкснае дрэва пошуку па артыкуле.
+    BinaryTree<SkuRecord> sku_tree_;                        // Глабальнае індэкснае дрэва пошуку па артыкуле.
+    std::map<int, BinaryTree<MetricRecord>> category_trees_; // Дрэвы па катэгорыях па ўласнай ключавой характарыстыцы.
 
     std::string path(const std::string& file) const;
     bool has_article(const std::string& article) const;
@@ -97,6 +122,8 @@ public:
     const Component& find_by_article(const std::string& article) const;
     const Component* find_by_article_bst(const std::string& article) const;
     void display_sku_tree(std::ostream& os) const;
+    void display_category_tree(int category_id, std::ostream& os) const;
+    static std::string category_tree_metric_name(int category_id);
 
     std::vector<const Component*> all() const;
     std::vector<const Component*> filter_by_category(int category_id) const;
