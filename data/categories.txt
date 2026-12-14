@@ -1,5 +1,5 @@
-1;Мышы;mice.txt;Правадныя і бесправадныя мышы
-2;Клавіятуры;keyboards.txt;Механічныя і мембранныя клавіятуры
-3;Маніторы;monitors.txt;Дысплеі розных дыяганаляў і частот
-4;Працэсары;processors.txt;Цэнтральныя працэсары (CPU) для ПК
-5;Аператыўная памяць;ram.txt;Модулі аператыўнай памяці
+1;Mice;mice.txt;Wired and wireless mice
+2;Keyboards;keyboards.txt;Mechanical and membrane keyboards
+3;Monitors;monitors.txt;Displays of various sizes and refresh rates
+4;Processors;processors.txt;Central processing units (CPU) for PCs
+5;RAM;ram.txt;Random access memory modules

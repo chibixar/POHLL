@@ -35,6 +35,32 @@ struct CategoryInfo
     std::string file;
 };
 
+// Параметры камбінаванай фільтрацыі каталога па любых атрыбутах тавараў.
+struct FilterCriteria
+{
+    std::vector<int> category_ids; // Пусты спіс азначае ўсе катэгорыі.
+    int id = -1;
+    std::string article;
+    std::string name;
+    std::string manufacturer;
+    double min_price = -1.0;
+    double max_price = -1.0;
+    int min_qty = -1;
+    int max_qty = -1;
+    std::string connection;
+    int min_dpi = -1;
+    int max_dpi = -1;
+    std::string switch_type;
+    int min_refresh = -1;
+    int max_refresh = -1;
+    int min_tdp = -1;
+    int max_tdp = -1;
+    int min_clock = -1;
+    int max_clock = -1;
+    int min_capacity = -1;
+    int max_capacity = -1;
+};
+
 // Цэнтральны клас кіравання каталогам, пошукам, справаздачамі і гісторыяй змен.
 class InventoryManager
 {
@@ -76,14 +102,7 @@ public:
     std::vector<const Component*> filter_by_category(int category_id) const;
     std::vector<const Component*> filter_by_department(Department dept) const;
     std::vector<const Component*> filter_low_stock(int threshold) const;
-    std::vector<const Component*> filter_by_attributes(
-        int category_id,
-        const std::string& manufacturer,
-        double min_price,
-        double max_price,
-        int min_qty,
-        const std::string& connection,
-        int max_tdp) const;
+    std::vector<const Component*> filter_by_attributes(const FilterCriteria& criteria) const;
     std::vector<const Component*> search_by_manufacturer(const std::string& text) const;
     std::vector<const Component*> search_by_name(const std::string& text) const;
     std::vector<const Component*> search_by_price(double lo, double hi) const;

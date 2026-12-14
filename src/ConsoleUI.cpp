@@ -3,7 +3,9 @@
 #include "constants.h"
 #include "exceptions.h"
 #include "validation.h"
+#include <algorithm>
 #include <iostream>
+#include <sstream>
 
 namespace cli
 {
@@ -66,7 +68,7 @@ void show_filter_menu(const InventoryManager& mgr)
               << "2. Filter by Category (Mouse, RAM, etc.)\n"
               << "3. Filter by Department (Peripherals vs Internals)\n"
               << "4. View Low Stock Items (<= " << LOW_STOCK_THRESHOLD << " units)\n"
-              << "5. Filter by Attributes (Brand, Price, Stock, Interface / TDP)\n";
+              << "5. Filter by Any Attributes (Multi-Parameter Filter)\n";
     int choice = read_int("Select view filter (0 to cancel): ", 0, 5);
     switch (choice)
     {
@@ -94,33 +96,88 @@ void show_filter_menu(const InventoryManager& mgr)
     case 5:
     {
         std::cout << UI::CYAN << "\n--- Attribute Filter (press Enter to skip any field) ---\n" << UI::RESET;
-        std::cout << "Categories (0 = any):";
+        std::cout << "Categories (0 or Enter = any):";
         for (const auto& [id, info] : mgr.categories())
             std::cout << "  [" << id << "] " << info.name;
         std::cout << "\n";
 
-        std::string raw = read_line("Category ID (0 or Enter for any): ");
-        int cat_id = raw.empty() ? 0 : parse_int(raw, "Category ID");
-        if (cat_id != 0 && !mgr.categories().count(cat_id))
-            throw NotFoundException("Category does not exist.");
+        FilterCriteria f;
+        std::string raw = read_line("Category ID(s) (e.g. 1 or 1,2; 0 or Enter for any): ");
+        if (!raw.empty() && raw != "0")
+        {
+            std::replace(raw.begin(), raw.end(), ',', ' ');
+            std::istringstream ss(raw);
+            std::string tok;
+            while (ss >> tok)
+            {
+                int id = parse_int(tok, "Category ID");
+                if (id == 0)
+                {
+                    f.category_ids.clear();
+                    break;
+                }
+                if (!mgr.categories().count(id))
+                    throw NotFoundException("Category does not exist: " + tok);
+                f.category_ids.push_back(id);
+            }
+        }
 
-        std::string brand = read_line("Manufacturer contains: ");
+        auto opt_int = [](const std::string& prompt, const char* label) -> int
+        {
+            std::string s = read_line(prompt);
+            return s.empty() ? -1 : parse_int(s, label);
+        };
+        auto opt_double = [](const std::string& prompt, const char* label) -> double
+        {
+            std::string s = read_line(prompt);
+            return s.empty() ? -1.0 : parse_double(s, label);
+        };
+        auto has_cat = [&](int cat_id)
+        {
+            return f.category_ids.empty() ||
+                   std::find(f.category_ids.begin(), f.category_ids.end(), cat_id) != f.category_ids.end();
+        };
 
-        raw = read_line("Min Price ($): ");
-        double min_price = raw.empty() ? -1.0 : parse_double(raw, "Min Price");
+        f.id           = opt_int("ID: ", "ID");
+        f.article      = read_line("SKU contains: ");
+        f.name         = read_line("Product Name contains: ");
+        f.manufacturer = read_line("Manufacturer contains: ");
+        f.min_price    = opt_double("Min Price ($): ", "Min Price");
+        f.max_price    = opt_double("Max Price ($): ", "Max Price");
+        f.min_qty      = opt_int("Min Stock: ", "Min Stock");
+        f.max_qty      = opt_int("Max Stock: ", "Max Stock");
 
-        raw = read_line("Max Price ($): ");
-        double max_price = raw.empty() ? -1.0 : parse_double(raw, "Max Price");
+        if (has_cat(CAT_MOUSE) || has_cat(CAT_KEYBOARD) || has_cat(CAT_MONITOR))
+            f.connection = read_line("Interface contains (USB / Wireless / HDMI / DisplayPort): ");
+        if (has_cat(CAT_MOUSE))
+        {
+            f.min_dpi = opt_int("Min DPI: ", "Min DPI");
+            f.max_dpi = opt_int("Max DPI: ", "Max DPI");
+        }
+        if (has_cat(CAT_KEYBOARD))
+            f.switch_type = read_line("Switch Type contains: ");
+        if (has_cat(CAT_MONITOR))
+        {
+            f.min_refresh = opt_int("Min Refresh Rate (Hz): ", "Min Refresh Rate");
+            f.max_refresh = opt_int("Max Refresh Rate (Hz): ", "Max Refresh Rate");
+        }
+        if (has_cat(CAT_PROCESSOR) || has_cat(CAT_RAM))
+        {
+            f.min_tdp = opt_int("Min TDP (W): ", "Min TDP");
+            f.max_tdp = opt_int("Max TDP (W): ", "Max TDP");
+        }
+        if (has_cat(CAT_PROCESSOR))
+        {
+            f.min_clock = opt_int("Min Clock Speed (MHz): ", "Min Clock Speed");
+            f.max_clock = opt_int("Max Clock Speed (MHz): ", "Max Clock Speed");
+        }
+        if (has_cat(CAT_RAM))
+        {
+            f.min_capacity = opt_int("Min RAM Capacity (GB): ", "Min RAM Capacity");
+            f.max_capacity = opt_int("Max RAM Capacity (GB): ", "Max RAM Capacity");
+        }
 
-        raw = read_line("Min Quantity on stock: ");
-        int min_qty = raw.empty() ? -1 : parse_int(raw, "Min Quantity");
-
-        std::string conn = read_line("Connection interface (peripherals, e.g. USB / Wireless / HDMI): ");
-
-        raw = read_line("Max TDP in Watts (internal hardware): ");
-        int max_tdp = raw.empty() ? -1 : parse_int(raw, "Max TDP");
-
-        print_table(std::cout, mgr.filter_by_attributes(cat_id, brand, min_price, max_price, min_qty, conn, max_tdp));
+        print_table(std::cout, mgr.filter_by_attributes(f));
         break;
     }
     default:

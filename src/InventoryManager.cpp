@@ -304,45 +304,95 @@ std::vector<const Component*> InventoryManager::filter_low_stock(int threshold) 
     return result;
 }
 
-// Камбінаваная фільтрацыя каталога па некалькіх атрыбутах тавару і яго падкласаў.
-std::vector<const Component*> InventoryManager::filter_by_attributes(
-    int category_id,
-    const std::string& manufacturer,
-    double min_price,
-    double max_price,
-    int min_qty,
-    const std::string& connection,
-    int max_tdp) const
+// Камбінаваная фільтрацыя каталога па любых атрыбутах тавару і яго падкласаў.
+std::vector<const Component*> InventoryManager::filter_by_attributes(const FilterCriteria& f) const
 {
-    if (min_price >= 0.0 && max_price >= 0.0 && min_price > max_price)
-        throw ValidationException("Minimum price cannot exceed maximum price.");
+    auto check_bounds = [](auto lo, auto hi, const char* label)
+    {
+        if (lo >= 0 && hi >= 0 && lo > hi)
+            throw ValidationException(std::string("Minimum ") + label + " cannot exceed maximum " + label + ".");
+    };
 
-    std::string brand_needle = lower(manufacturer);
-    std::string conn_needle = lower(connection);
+    check_bounds(f.min_price, f.max_price, "price");
+    check_bounds(f.min_qty, f.max_qty, "stock quantity");
+    check_bounds(f.min_dpi, f.max_dpi, "DPI");
+    check_bounds(f.min_refresh, f.max_refresh, "refresh rate");
+    check_bounds(f.min_tdp, f.max_tdp, "TDP");
+    check_bounds(f.min_clock, f.max_clock, "clock speed");
+    check_bounds(f.min_capacity, f.max_capacity, "RAM capacity");
+
+    std::string sku_needle    = lower(f.article);
+    std::string name_needle   = lower(f.name);
+    std::string brand_needle  = lower(f.manufacturer);
+    std::string conn_needle   = lower(f.connection);
+    std::string switch_needle = lower(f.switch_type);
     std::vector<const Component*> result;
 
     for (const auto& item : items_)
     {
-        if (category_id > 0 && item->category_id() != category_id)
+        if (!f.category_ids.empty() &&
+            std::find(f.category_ids.begin(), f.category_ids.end(), item->category_id()) == f.category_ids.end())
+            continue;
+        if (f.id >= 0 && item->id() != f.id)
+            continue;
+        if (!sku_needle.empty() && lower(item->article()).find(sku_needle) == std::string::npos)
+            continue;
+        if (!name_needle.empty() && lower(item->name()).find(name_needle) == std::string::npos)
             continue;
         if (!brand_needle.empty() && lower(item->manufacturer()).find(brand_needle) == std::string::npos)
             continue;
-        if (min_price >= 0.0 && item->price() < min_price)
+        if (f.min_price >= 0.0 && item->price() < f.min_price)
             continue;
-        if (max_price >= 0.0 && item->price() > max_price)
+        if (f.max_price >= 0.0 && item->price() > f.max_price)
             continue;
-        if (min_qty >= 0 && item->quantity() < min_qty)
+        if (f.min_qty >= 0 && item->quantity() < f.min_qty)
             continue;
+        if (f.max_qty >= 0 && item->quantity() > f.max_qty)
+            continue;
+
         if (!conn_needle.empty())
         {
             const auto* p = dynamic_cast<const PeripheralDevice*>(item.get());
             if (!p || lower(p->connection()).find(conn_needle) == std::string::npos)
                 continue;
         }
-        if (max_tdp >= 0)
+        if (f.min_dpi >= 0 || f.max_dpi >= 0)
+        {
+            const auto* m = dynamic_cast<const Mouse*>(item.get());
+            if (!m || (f.min_dpi >= 0 && m->dpi() < f.min_dpi) || (f.max_dpi >= 0 && m->dpi() > f.max_dpi))
+                continue;
+        }
+        if (!switch_needle.empty())
+        {
+            const auto* k = dynamic_cast<const Keyboard*>(item.get());
+            if (!k || lower(k->switch_type()).find(switch_needle) == std::string::npos)
+                continue;
+        }
+        if (f.min_refresh >= 0 || f.max_refresh >= 0)
+        {
+            const auto* mon = dynamic_cast<const Monitor*>(item.get());
+            if (!mon || (f.min_refresh >= 0 && mon->refresh_rate() < f.min_refresh) ||
+                (f.max_refresh >= 0 && mon->refresh_rate() > f.max_refresh))
+                continue;
+        }
+        if (f.min_tdp >= 0 || f.max_tdp >= 0)
         {
             const auto* h = dynamic_cast<const InternalHardware*>(item.get());
-            if (!h || h->tdp() > max_tdp)
+            if (!h || (f.min_tdp >= 0 && h->tdp() < f.min_tdp) || (f.max_tdp >= 0 && h->tdp() > f.max_tdp))
+                continue;
+        }
+        if (f.min_clock >= 0 || f.max_clock >= 0)
+        {
+            const auto* cpu = dynamic_cast<const Processor*>(item.get());
+            if (!cpu || (f.min_clock >= 0 && cpu->clock_mhz() < f.min_clock) ||
+                (f.max_clock >= 0 && cpu->clock_mhz() > f.max_clock))
+                continue;
+        }
+        if (f.min_capacity >= 0 || f.max_capacity >= 0)
+        {
+            const auto* ram = dynamic_cast<const RAM*>(item.get());
+            if (!ram || (f.min_capacity >= 0 && ram->capacity_gb() < f.min_capacity) ||
+                (f.max_capacity >= 0 && ram->capacity_gb() > f.max_capacity))
                 continue;
         }
         result.push_back(item.get());
