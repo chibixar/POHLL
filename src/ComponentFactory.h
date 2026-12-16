@@ -2,9 +2,8 @@
 #include "Component.h"
 #include <memory>
 
-// Фабрыка паліморфнага стварэння аб'ектаў камплектуючых па коду катэгорыі.
-class ComponentFactory
+class ComponentFactory                                          // Фабрыка паліморфнага стварэння камплектуючых.
 {
 public:
-    static std::unique_ptr<Component> create(int category_id);
+    static std::unique_ptr<Component> create(int category_id);  // Стварэнне аб'екта па ідэнтыфікатары катэгорыі.
 };

@@ -9,24 +9,24 @@
 
 namespace
 {
-// Стварэнне галоўнага меню: агульныя пункты ідуць першымі, адміністрацыйныя -- пасля іх.
 Menu<InventoryManager> build_menu()
 {
-    auto done = [](const char* text) { std::cout << UI::GREEN << text << UI::RESET << "\n"; };
+    auto done = [](const char* text) { std::cout << UI::GREEN << text << UI::RESET << "\n"; };  // Вывад пацвярджэння аперацыі.
 
-    Menu<InventoryManager> menu("MAIN MENU");
-    menu.add("Catalog & View Filters (Categories / Depts / Stock)", [](InventoryManager& m) { cli::show_filter_menu(m); });
+    Menu<InventoryManager> menu("MAIN MENU");                                                                                   // Ініцыялізацыя галоўнага меню праграмы.
+    menu.add("Catalog & View Filters (Categories / Depts / Stock)", [](InventoryManager& m) { cli::show_filter_menu(m); });     // Агульныя пункты прагляду і фільтрацыі.
     menu.add("Search Items (SKU, Name, Price, Brand)", [](InventoryManager& m) { cli::search(m); });
     menu.add("Sort Catalog (Custom vs STL)", [](InventoryManager& m) { cli::sort_menu(m); });
     menu.add("Display Binary Search Trees (SKU / Per-Category)", [](InventoryManager& m) { cli::show_tree_menu(m); });
     menu.add("Export Inventory Audit Report", [done](InventoryManager& m) {
-        m.write_report("inventory_report.txt");
+        m.write_report("inventory_report.txt");                                                                                 // Экспарт поўнай справаздачы ў файл.
         done("Report saved to inventory_report.txt");
     });
-    menu.add("Add New Product", [](InventoryManager& m) { cli::add_item(m); }, true);
+    menu.add("Work with Current Selection (Sort / Refine / Export)", [](InventoryManager& m) { cli::selection_menu(m); });
+    menu.add("Add New Product", [](InventoryManager& m) { cli::add_item(m); }, true);                                           // Адміністрацыйныя пункты кіравання каталогам.
     menu.add("Edit Product Details", [](InventoryManager& m) { cli::edit_item(m); }, true);
     menu.add("Remove Product", [done](InventoryManager& m) {
-        m.remove(cli::read_line("Enter SKU to remove: "));
+        m.remove(cli::read_line("Enter SKU to remove: "));                                                                      // Выдаленне тавару па ўведзеным артыкуле.
         done("Product removed.");
     }, true);
     menu.add("Undo Last Action", [done](InventoryManager& m) { m.undo(); done("Previous action reverted."); }, true);
@@ -38,68 +38,64 @@ Menu<InventoryManager> build_menu()
 
 int main(int argc, char* argv[])
 {
-    // Ініцыялізацыя рабочага каталога даных і файла журналіравання.
-    std::string dir = argc > 1 ? argv[1] : "data";
-    Logger::set_file(dir + "/logs.txt");
-    InventoryManager mgr(dir);
+    std::string dir = argc > 1 ? argv[1] : "data";  // Вызначэнне рабочага каталога даных.
+    Logger::set_file(dir + "/logs.txt");            // Наладка шляху файла журналіравання.
+    InventoryManager mgr(dir);                      // Стварэнне менеджара інвентару.
 
-    cli::print_banner();
+    cli::print_banner();    // Вывад загалоўка праграмы.
 
     try
     {
-        size_t bad = mgr.load_all();
+        size_t bad = mgr.load_all();    // Загрузка базы даных з дыска.
         if (bad > 0)
             std::cout << UI::YELLOW << "Warning: " << bad << " invalid records skipped during load.\n" << UI::RESET;
         else
             std::cout << UI::GREEN << "Database loaded successfully (" << mgr.size() << " records).\n" << UI::RESET;
 
-        // Выбар ролі карыстальніка для вызначэння даступных аперацый.
-        std::cout << "\nSelect Authentication Role:\n";
+        std::cout << "\nSelect Authentication Role:\n";                 // Запыт ролі доступу карыстальніка.
         std::cout << "  [1] Administrator (Full Management)\n";
         std::cout << "  [2] General User (Read-only)\n";
-        Role role = static_cast<Role>(cli::read_int("Role: ", 1, 2));
+        Role role = static_cast<Role>(cli::read_int("Role: ", 1, 2));   // Счытванне абранай ролі.
         Logger::set_role(role == Role::Admin ? "Administrator" : "StandardUser");
 
         bool admin = (role == Role::Admin);
-        Menu<InventoryManager> menu = build_menu();
+        Menu<InventoryManager> menu = build_menu();     // Фарміраванне меню з улікам ролі.
 
-        // Галоўны цыкл апрацоўкі каманд меню з лакальным перахопам памылак.
-        while (true)
+        while (true)    // Галоўны цыкл апрацоўкі каманд меню.
         {
             menu.print(admin);
             int max_choice = admin ? MENU_MAX : static_cast<int>(menu.count(false));
             int action = cli::read_int("\nSelect Action: ", MENU_EXIT, max_choice);
             if (action == MENU_EXIT)
-                break;
+                break;  // Выхад з галоўнага цыкла па камандзе.
 
             try
             {
-                menu.run(action, admin, mgr);
+                menu.run(action, admin, mgr);                                                   // Выкананне абранага пункта меню.
             }
             catch (const InventoryException& e)
             {
-                std::cout << UI::RED << "Operation Failed: " << e.what() << UI::RESET << '\n';
+                std::cout << UI::RED << "Operation Failed: " << e.what() << UI::RESET << '\n';  // Лакальны вывад памылкі аперацыі.
             }
         }
 
-        // Прапанова захаваць змены перад выхадам пры наяўнасці мадыфікацый.
-        if (admin && mgr.modified())
+        if (admin && mgr.modified())                                                    // Прапанова захаваць незахаваныя змены.
         {
             std::string ans = cli::read_line("Unsaved modifications exist. Save before exiting? (y/n): ");
             if (ans == "y" || ans == "Y")
             {
-                mgr.save_all();
+                mgr.save_all();                                                         // Захаванне ўсіх змен перад завяршэннем.
                 std::cout << UI::GREEN << "Saved. Good bye!\n" << UI::RESET;
             }
         }
     }
     catch (const EndOfInput&)
     {
-        std::cout << "\nInput stream closed. Program terminated.\n";
+        std::cout << "\nInput stream closed. Program terminated.\n";                    // Карэктнае завяршэнне пры EOF.
     }
     catch (const InventoryException& e)
     {
-        std::cerr << UI::RED << "Critical Error: " << e.what() << UI::RESET << '\n';
+        std::cerr << UI::RED << "Critical Error: " << e.what() << UI::RESET << '\n';    // Апрацоўка крытычнага выключэння.
         return 1;
     }
 

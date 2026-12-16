@@ -1,17 +1,19 @@
-No   Article   Name                              Manufacturer         Qty         Total
-1    M-001     G Pro Wireless                    Logitech              15       5257.50
-2    M-002     DeathAdder V2                     Razer                 22       3960.00
-3    M-003     Viper Mini                        Razer                 30       3300.00
-4    K-012     Apex Pro TKL                      SteelSeries            8       4800.00
-5    K-013     Alloy Origins                     HyperX                14       4340.00
-6    K-014     K120                              Logitech              50       2250.00
-7    MO-05     UltraGear 27                      LG                     5       4750.00
-8    MO-06     TUF Gaming VG249                  ASUS                  11       6820.00
-9    MO-07     Odyssey G5                        Samsung                7       5810.00
-10   CPU-9     Ryzen 5 5600X                     AMD                   20      11000.00
-11   CPU-10    Core i5-12400F                    Intel                 18       8820.00
-12   CPU-11    Ryzen 7 5800X3D                   AMD                    6       6300.00
-13   RAM-1     Vengeance LPX 16GB DDR4           Corsair               25       3000.00
-14   RAM-2     Fury Beast 32GB DDR5              Kingston              12       3120.00
-
-Итого позиций: 14, общая стоимость: 73527.50
++------+------------+------------+----------------------------------+----------------------+------------+--------+--------------+
+| No   | SKU        | Category   | Product Name                     | Manufacturer         |  Price ($) |    Qty |    Total ($) |
++------+------------+------------+----------------------------------+----------------------+------------+--------+--------------+
+| 1    | M-001      | Mouse      | G Pro Wireless                   | Logitech             |     350.50 |     15 |      5257.50 |
+| 2    | M-002      | Mouse      | DeathAdder V2                    | Razer                |     180.00 |     22 |      3960.00 |
+| 3    | M-003      | Mouse      | Viper Mini                       | Razer                |     110.00 |     30 |      3300.00 |
+| 4    | K-012      | Keyboard   | Apex Pro TKL                     | SteelSeries          |     600.00 |      8 |      4800.00 |
+| 5    | K-013      | Keyboard   | Alloy Origins                    | HyperX               |     310.00 |     14 |      4340.00 |
+| 6    | K-014      | Keyboard   | K120                             | Logitech             |      45.00 |     50 |      2250.00 |
+| 7    | MO-05      | Monitor    | UltraGear 27                     | LG                   |     950.00 |      5 |      4750.00 |
+| 8    | MO-06      | Monitor    | TUF Gaming VG249                 | ASUS                 |     620.00 |     11 |      6820.00 |
+| 9    | MO-07      | Monitor    | Odyssey G5                       | Samsung              |     830.00 |      7 |      5810.00 |
+| 10   | CPU-9      | Processor  | Ryzen 5 5600X                    | AMD                  |     550.00 |     20 |     11000.00 |
+| 11   | CPU-10     | Processor  | Core i5-12400F                   | Intel                |     490.00 |     18 |      8820.00 |
+| 12   | CPU-11     | Processor  | Ryzen 7 5800X3D                  | AMD                  |    1050.00 |      6 |      6300.00 |
+| 13   | RAM-1      | RAM        | Vengeance LPX 16GB DDR4          | Corsair              |     120.00 |     25 |      3000.00 |
+| 14   | RAM-2      | RAM        | Fury Beast 32GB DDR5             | Kingston             |     260.00 |     12 |      3120.00 |
++------+------------+------------+----------------------------------+----------------------+------------+--------+--------------+
+Total Inventory Units: 14 items | Gross Valuation: $73527.50
