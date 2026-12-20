@@ -114,17 +114,20 @@
     Змест разлікова-тлумачальнай запіскі (пералік пытанняў, якія падлягаюць распрацоўцы):
     #block(above: 0.25em, inset: (left: 0.5em))[
       #set par(leading: 0.32em, spacing: 0pt)
-      #stack(
-        spacing: 0.22em,
-        ..task.contents.enumerate().map(((i, (level, it))) => {
-          let prev = if i > 0 { task.contents.at(i - 1).at(0) } else { 0 }
-          let top-pad = if level == 1 and prev == 0 { 0.2em }
-            else if level == 0 and i >= 12 { 0.2em }
-            else { 0pt }
-          pad(top: top-pad, left: level * 1.8em,
-            underline(offset: 2pt, stroke: 0.5pt, evade: false, emph(it)))
-        }),
-      )
+      #context {
+        let sub-indent = measure(emph[1. ]).width
+        stack(
+          spacing: 0.22em,
+          ..task.contents.enumerate().map(((i, (level, it))) => {
+            let prev = if i > 0 { task.contents.at(i - 1).at(0) } else { 0 }
+            let top-pad = if level == 1 and prev == 0 { 0.2em }
+              else if level == 0 and i >= 12 { 0.2em }
+              else { 0pt }
+            pad(top: top-pad, left: level * sub-indent,
+              underline(offset: 2pt, stroke: 0.5pt, evade: false, emph(it)))
+          }),
+        )
+      }
     ]
   ]
 

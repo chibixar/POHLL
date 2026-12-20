@@ -39,7 +39,7 @@
     { "id": "r1", "points": [{ "node": "start", "side": "bottom" }, { "node": "open-cat", "side": "top" }], "arrow": true },
     { "id": "r2", "points": [{ "node": "open-cat", "side": "bottom" }, { "node": "cat-ok", "side": "top" }], "arrow": true },
     { "id": "r3", "points": [{ "node": "cat-ok", "side": "bottom" }, { "node": "throw-cat", "side": "top" }], "arrow": true },
-    { "id": "r4", "points": [{ "node": "throw-cat", "side": "left" }, { "colTrack": 1, "rowTrack": "F", "dx": -4 }, { "colTrack": 1, "rowTrack": "L", "dx": -4, "dy": 13 }, { "colTrack": 5, "rowTrack": "L", "dx": 8, "dy": 13 }, { "colTrack": 5, "rowTrack": "L", "dx": 8, "dy": -4.5 }, { "colTrack": 6, "rowTrack": "L", "dy": -4.5 }], "arrow": false },
+    { "id": "r4", "points": [{ "node": "throw-cat", "side": "left" }, { "colTrack": 1, "rowTrack": "F", "dx": -4 }, { "colTrack": 1, "rowTrack": "L", "dx": -4, "dy": 16 }, { "colTrack": 5, "rowTrack": "L", "dx": 8, "dy": 16 }, { "colTrack": 5, "rowTrack": "L", "dx": 8, "dy": -4.5 }, { "colTrack": 6, "rowTrack": "L", "dy": -4.5 }], "arrow": false },
     { "id": "r5", "points": [{ "node": "cat-ok", "side": "right" }, { "colTrack": 3, "rowTrack": "D" }, { "colTrack": 3, "rowTrack": "A" }, { "node": "clear-all", "side": "left" }], "arrow": true },
 
     { "id": "r6", "points": [{ "node": "clear-all", "side": "bottom" }, { "node": "cat-loop", "side": "top" }], "arrow": true },
@@ -49,14 +49,14 @@
     { "id": "r10", "points": [{ "node": "parse-cat", "side": "bottom" }, { "node": "cat-err", "side": "top" }], "arrow": true },
     { "id": "r11", "points": [{ "node": "cat-err", "side": "left" }, { "colTrack": 3, "rowTrack": "J" }, { "colTrack": 3, "rowTrack": "G" }, { "colTrack": 2, "rowTrack": "G" }, { "node": "bad-cat", "side": "top" }], "arrow": true },
     { "id": "r12", "points": [{ "node": "cat-err", "side": "bottom" }, { "colTrack": 4, "rowTrack": "K", "dy": -4 }, { "colTrack": 3, "rowTrack": "K", "dx": -6, "dy": -4 }, { "colTrack": 3, "rowTrack": "J", "dx": -6, "dy": 4 }, { "colTrack": 2, "rowTrack": "J", "dy": 4 }, { "node": "save-cat", "side": "top" }], "arrow": true },
-    { "id": "r13", "points": [{ "node": "save-cat", "side": "bottom" }, { "colTrack": 2, "rowTrack": "L" }, { "node": "cat-loop-end", "side": "left" }], "arrow": true },
+    { "id": "r13", "points": [{ "node": "save-cat", "side": "bottom" }, { "colTrack": 2, "rowTrack": "L" }, { "colTrack": 3, "rowTrack": "L", "dx": -2 }, { "colTrack": 3, "rowTrack": "K", "dx": -2, "dy": 3 }, { "colTrack": 4, "rowTrack": "K", "dy": 3 }], "arrow": false },
     { "id": "r14", "points": [{ "node": "bad-cat", "side": "left" }, { "colTrack": 1, "rowTrack": "H", "dx": 6 }, { "colTrack": 1, "rowTrack": "L", "dx": 6 }, { "colTrack": 2, "rowTrack": "L" }], "arrow": false },
-    { "id": "r15", "points": [{ "node": "cat-loop-end", "side": "right" }, { "colTrack": 5, "rowTrack": "L", "dx": 1 }, { "colTrack": 5, "rowTrack": "A", "dx": 1 }, { "colTrack": 6, "rowTrack": "A" }, { "node": "outer-loop", "side": "top" }], "arrow": true },
+    { "id": "r15", "points": [{ "node": "cat-loop-end", "side": "bottom" }, { "colTrack": 4, "rowTrack": "L", "dy": 12 }, { "colTrack": 5, "rowTrack": "L", "dx": 1, "dy": 12 }, { "colTrack": 5, "rowTrack": "A", "dx": 1 }, { "colTrack": 6, "rowTrack": "A" }, { "node": "outer-loop", "side": "top" }], "arrow": true },
 
     { "id": "r16", "points": [{ "node": "outer-loop", "side": "bottom" }, { "node": "open-in", "side": "top" }], "arrow": true },
     { "id": "r17", "points": [{ "node": "open-in", "side": "bottom" }, { "node": "in-ok", "side": "top" }], "arrow": true },
-    { "id": "r18", "points": [{ "node": "in-ok", "side": "right" }, { "colTrack": 7, "rowTrack": "F", "dx": -6 }, { "colTrack": 7, "rowTrack": "B", "dx": -6 }, { "node": "in-loop", "side": "left" }], "arrow": true },
-    { "id": "r19", "points": [{ "node": "in-ok", "side": "bottom" }, { "colTrack": 6, "rowTrack": "G", "dy": -4 }, { "colTrack": 7, "rowTrack": "G", "dx": 4, "dy": -4 }, { "colTrack": 7, "rowTrack": "F", "dx": 4 }, { "node": "log-miss", "side": "left" }], "arrow": true },
+    { "id": "r18", "points": [{ "node": "in-ok", "side": "right" }, { "colTrack": 7, "rowTrack": "F", "dx": -6 }, { "colTrack": 7, "rowTrack": "A", "dx": -6 }, { "colTrack": 10, "rowTrack": "A" }, { "node": "in-loop", "side": "top" }], "arrow": true },
+    { "id": "r19", "points": [{ "node": "in-ok", "side": "bottom" }, { "colTrack": 6, "rowTrack": "G", "dy": -4 }, { "colTrack": 7, "rowTrack": "G", "dx": 4, "dy": -4 }, { "colTrack": 7, "rowTrack": "E", "dx": 4 }, { "colTrack": 8, "rowTrack": "E" }, { "node": "log-miss", "side": "top" }], "arrow": true },
     { "id": "r20", "points": [{ "node": "log-miss", "side": "bottom" }, { "colTrack": 8, "rowTrack": "G", "dy": 3 }, { "colTrack": 6, "rowTrack": "G", "dy": 3 }, { "node": "outer-loop-end", "side": "top" }], "arrow": true },
     { "id": "r21", "points": [{ "node": "outer-loop-end", "side": "bottom" }, { "node": "finalize", "side": "top" }], "arrow": true },
     { "id": "r22", "points": [{ "node": "finalize", "side": "bottom" }, { "node": "finish", "side": "top" }], "arrow": true },
@@ -68,8 +68,8 @@
     { "id": "r27", "points": [{ "node": "item-err", "side": "left" }, { "node": "bad-item", "side": "right" }], "arrow": true },
     { "id": "r28", "points": [{ "node": "bad-item", "side": "bottom" }, { "node": "in-loop-end", "side": "top" }], "arrow": true },
     { "id": "r29", "points": [{ "node": "item-err", "side": "bottom" }, { "node": "push-item", "side": "top" }], "arrow": true },
-    { "id": "r30", "points": [{ "node": "push-item", "side": "left" }, { "node": "in-loop-end", "side": "right" }], "arrow": true },
-    { "id": "r31", "points": [{ "node": "in-loop-end", "side": "left" }, { "colTrack": 7, "rowTrack": "K" }, { "colTrack": 7, "rowTrack": "H" }, { "node": "outer-loop-end", "side": "right" }], "arrow": true }
+    { "id": "r30", "points": [{ "node": "push-item", "side": "left" }, { "colTrack": 9, "rowTrack": "K" }, { "colTrack": 9, "rowTrack": "J" }, { "colTrack": 8, "rowTrack": "J" }], "arrow": false },
+    { "id": "r31", "points": [{ "node": "in-loop-end", "side": "bottom" }, { "colTrack": 8, "rowTrack": "L", "dy": -3 }, { "colTrack": 7, "rowTrack": "L", "dy": -3 }, { "colTrack": 7, "rowTrack": "G", "dy": 3 }], "arrow": false }
   ],
   "labels": [
     { "id": "l1", "anchor": { "node": "cat-ok", "side": "right" }, "position": { "x": 6, "y": -5 }, "width": 12, "text": "Так" },
@@ -89,16 +89,15 @@
   "comments": [
     {
       "id": "c-stage2",
-      "position": { "x": 276, "y": 63 },
-      "side": "left",
+      "position": { "x": 272, "y": 63 },
+      "side": "right",
       "width": 76,
       "height": 16,
       "leader": [
-        { "node": "log-miss", "side": "top" },
-        { "x": 270, "y": 78 },
-        { "x": 234, "y": 78 },
-        { "x": 234, "y": 63 },
-        { "x": 238, "y": 63 }
+        { "node": "log-miss", "side": "right" },
+        { "x": 314, "alignY": "log-miss", "y": 0 },
+        { "x": 314, "y": 63 },
+        { "x": 310, "y": 63 }
       ],
       "text": "Абыход катэгорый і загрузка тавараў\nз файлаў праз ComponentFactory."
     },

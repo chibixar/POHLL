@@ -42,7 +42,7 @@
     { "id": "r13", "points": [{ "node": "get-view", "side": "bottom" }, { "node": "is-own", "side": "top" }], "arrow": true },
     { "id": "r14", "points": [{ "node": "is-own", "side": "bottom" }, { "node": "call-std", "side": "top" }], "arrow": true },
     { "id": "r15", "points": [{ "node": "call-std", "side": "bottom" }, { "node": "finish", "side": "top" }], "arrow": true },
-    { "id": "r16", "points": [{ "node": "is-own", "side": "right" }, { "colTrack": 7, "rowTrack": "D" }, { "colTrack": 7, "rowTrack": "B" }, { "node": "loop-i", "side": "left" }], "arrow": true },
+    { "id": "r16", "points": [{ "node": "is-own", "side": "right" }, { "colTrack": 7, "rowTrack": "D" }, { "colTrack": 7, "rowTrack": "A" }, { "colTrack": 8, "rowTrack": "A" }, { "node": "loop-i", "side": "top" }], "arrow": true },
 
     { "id": "r19", "points": [{ "node": "loop-i", "side": "bottom" }, { "node": "find-min", "side": "top" }], "arrow": true },
     { "id": "r20", "points": [{ "node": "find-min", "side": "bottom" }, { "node": "need-swap", "side": "top" }], "arrow": true },
